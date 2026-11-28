@@ -1,7 +1,7 @@
 {
- "version": "2.7.1",
+ "version": "2.7.2",
  "shell": "2.4.0",
- "notes": "말런·로망 놀이 버튼을 그림 밖, 날짜 옆으로 옮겼어요. 이제 말풍선을 가리지 않아요.",
+ "notes": "업데이트를 10분마다, 그리고 창을 다시 볼 때 확인해요.",
  "date": "2026-11-28",
  "files": [
   {
@@ -1146,8 +1146,8 @@
   },
   {
    "path": "index.html",
-   "size": 407781,
-   "sha256": "03bdda1940d7f5ab189d2993233b73ec0c94e6a5de1b54b8312fa152e30bafd2"
+   "size": 408173,
+   "sha256": "0edc9b652ea990b0a12684af0b66904d7543aabd6c36b43a71038730fbdfe352"
   },
   {
    "path": "js/confetti.js",
