@@ -1,7 +1,7 @@
 {
- "version": "2.5.1",
+ "version": "2.6.0",
  "shell": "2.4.0",
- "notes": "말런·로망 화면(호감도·뒷이야기·옷장·배지·주간 편지), 지금 하나만, 레퍼런스 보드, 한 해 픽셀 잔디, 월말 리포트, 휴대폰 위젯 보기가 생겼어요.",
+ "notes": "메뉴와 본문 윗줄을 맞추고, 포스트잇 안쪽 여백을 넓혔어요. 대시보드·원고 탭의 성 하늘이 아침·점심·저녁·새벽마다 바뀌고, 비와 눈이 랜덤으로 내려요. 말런·로망의 시간·날씨 대화가 늘었어요.",
  "date": "2026-11-28",
  "files": [
   {
@@ -745,6 +745,146 @@
    "sha256": "c3b7e0e706d1b31933ba63e75b88f1c27983dccf0ade04121151826f6737648f"
   },
   {
+   "path": "img/sky/gl-eve-clear.png",
+   "size": 2166,
+   "sha256": "ffc4f2d4c2d5a60b6578d2a41d336e35ab73e062f72a86d11096f7505ad93df7"
+  },
+  {
+   "path": "img/sky/gl-eve-rain.png",
+   "size": 2179,
+   "sha256": "89298c62b66c56c3c23d1681e879721c502c276c64287bf8d4b25ab31920d5c0"
+  },
+  {
+   "path": "img/sky/gl-eve-snow.png",
+   "size": 1974,
+   "sha256": "5d72bcc1ffb4fa606fe830a08816bd83b1fe6555347ae7c679685e41e3c7c24d"
+  },
+  {
+   "path": "img/sky/gl-morn-clear.png",
+   "size": 2172,
+   "sha256": "306b6c9b003c3634f58c6391e860d2e2dddbdd19b1f6a84835fc3cc2e4de1e5d"
+  },
+  {
+   "path": "img/sky/gl-morn-rain.png",
+   "size": 2023,
+   "sha256": "ab9f084b3f32c76d885d716c6c1e393cc290c756087537650781ce5369b8d20d"
+  },
+  {
+   "path": "img/sky/gl-morn-snow.png",
+   "size": 2083,
+   "sha256": "a8de50497ca60602cac79ddaa2b7fd44eceb852fa0bf9b4e0d63db472ceb2241"
+  },
+  {
+   "path": "img/sky/gl-night-clear.png",
+   "size": 2150,
+   "sha256": "7594bb7b5884afed1991b3550bb7f83038b3649bd98aff4422f5f1065a336d3c"
+  },
+  {
+   "path": "img/sky/gl-night-rain.png",
+   "size": 2049,
+   "sha256": "021c2c1b8bec665d63b6dc22ca0e2e98b11355dda6c4246dacdde46c380fe38b"
+  },
+  {
+   "path": "img/sky/gl-night-snow.png",
+   "size": 2084,
+   "sha256": "169e455dcf262d06c4cef6d67fad74b423c8ac4e4fa99570157feb4c5a2cc3a1"
+  },
+  {
+   "path": "img/sky/gl-noon-clear.png",
+   "size": 2220,
+   "sha256": "42473d1dac48e5dfdb4dd4d57f26dc4f53c94171d386b8679b2e206297b0e2fd"
+  },
+  {
+   "path": "img/sky/gl-noon-rain.png",
+   "size": 2123,
+   "sha256": "86fb784e3033f4f33f92ea7e4b105cec5ffe81f4d8749e578c1e155fcb44f8cc"
+  },
+  {
+   "path": "img/sky/gl-noon-snow.png",
+   "size": 2126,
+   "sha256": "c3f84088edb53bb5f2b8f1676cb8c1f9daeff326acd2576b460611d5185b7d11"
+  },
+  {
+   "path": "img/sky/oz-eve-clear.png",
+   "size": 1917,
+   "sha256": "a038f5cf45531927aab866977401e2fce7e0cf41c950ca61322509dcdbb43962"
+  },
+  {
+   "path": "img/sky/oz-eve-rain.png",
+   "size": 1955,
+   "sha256": "64be224fd3921c34b37e3c7dd00135d18870c682bccccef645442743fadf88d5"
+  },
+  {
+   "path": "img/sky/oz-eve-snow.png",
+   "size": 1771,
+   "sha256": "8fc100120b34f59ecb39212f41276cd4fa26235abb42dc56766ff0b0c6841574"
+  },
+  {
+   "path": "img/sky/oz-morn-clear.png",
+   "size": 1951,
+   "sha256": "5995dfefcc87bc2598ea10d88b52833bf920fb280d4dce186a62c678b7653db5"
+  },
+  {
+   "path": "img/sky/oz-morn-rain.png",
+   "size": 1773,
+   "sha256": "34d2dc507ed7f69f733550d1855c5d704d3255edd4d3479c6c5a543993be9064"
+  },
+  {
+   "path": "img/sky/oz-morn-snow.png",
+   "size": 1693,
+   "sha256": "ab202914c3d43d740b0024454727ef3c94b3f11fac5d75024233f041d956a819"
+  },
+  {
+   "path": "img/sky/oz-night-clear.png",
+   "size": 1834,
+   "sha256": "b318e1a6c41f666ab34e8766921654c2bb893d52f763b683190d88a9808627c9"
+  },
+  {
+   "path": "img/sky/oz-night-rain.png",
+   "size": 1847,
+   "sha256": "927a60795dfe4a08d4d0c7e177b07eef443b6653a692e7ceb78314267b2d8dfc"
+  },
+  {
+   "path": "img/sky/oz-night-snow.png",
+   "size": 1782,
+   "sha256": "7b2ba51973e76a67d362305f396fb0a958d19d65c05b731831cdae26b74f1551"
+  },
+  {
+   "path": "img/sky/oz-noon-clear.png",
+   "size": 1996,
+   "sha256": "d0ab61c49aec5da6dc890fb968e256740bba7b9f06a2bf85a9a8764429c6f7eb"
+  },
+  {
+   "path": "img/sky/oz-noon-rain.png",
+   "size": 1903,
+   "sha256": "e151c431414e653af6439048540002e6020cc4a6f7bbbc776e0dec8ed0483291"
+  },
+  {
+   "path": "img/sky/oz-noon-snow.png",
+   "size": 1694,
+   "sha256": "4a46e89d7b4b31f5b7c878d79efbbefecc8e0fc85fc74b1cf4421c9e4a5b4362"
+  },
+  {
+   "path": "img/sky/rain1.png",
+   "size": 150,
+   "sha256": "9c512f0eb145ab3098a808d2299aadb24cf5d03e9a7e452e0239e5b6051635c6"
+  },
+  {
+   "path": "img/sky/rain2.png",
+   "size": 125,
+   "sha256": "7b6dfcd04d5702555493763be84b7fe891d0fd528aaa7f0c869bee8827b84d92"
+  },
+  {
+   "path": "img/sky/snow1.png",
+   "size": 124,
+   "sha256": "d8257509f93e7945faae8e49456d8edba8db8940ef8ecd795cd23112efa45eb0"
+  },
+  {
+   "path": "img/sky/snow2.png",
+   "size": 113,
+   "sha256": "3058666b8658b00da37c8018a8445335a49aac7be5cfdfff9616c89178912497"
+  },
+  {
    "path": "img/ui/b-cream.png",
    "size": 122,
    "sha256": "605dbca8a0501a0b49cbcd88bf5a966e6585d79917f965217537743d6b90d3cd"
@@ -956,8 +1096,8 @@
   },
   {
    "path": "index.html",
-   "size": 376851,
-   "sha256": "d68cf8f98dc9b75032d100476e1cc8391f67e45b0a262831a715de26db6b8c57"
+   "size": 394091,
+   "sha256": "8403b385b8fe2d83e98d1eea1668f8642dbcd7c7682b51110bd6a2ab7ac55ea6"
   },
   {
    "path": "js/confetti.js",
@@ -1011,8 +1151,8 @@
   },
   {
    "path": "postit.html",
-   "size": 4507,
-   "sha256": "f7c83973fe4fb79d753426d2cad803ae55c7afab9bd2979529395c2e26e3559f"
+   "size": 4593,
+   "sha256": "7661954fc52e657b1f3d08889f656ef882e6cb809846c9536f1d1d21360cc5d8"
   }
  ]
 }

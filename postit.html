@@ -9,19 +9,19 @@
 :root{--g:#534f4c;--cr:#fffcda;--pk:#fdb2bf;--wi:#960b45;--mo:#629069;--fo:#2c5849;--dk:#413b2f;--br:#736954;--pc:#fffcda}
 *{box-sizing:border-box;margin:0}
 html,body{height:100%;overflow:hidden;background:var(--pc)}
-body{font:400 13px/1.6 'Galmuri11',sans-serif;color:var(--dk);border:22px solid transparent;border-image:url(img/ui/fr-pink.png) 11 round;image-rendering:pixelated;display:flex;flex-direction:column;-webkit-font-smoothing:none}
+body{font:400 13px/1.6 'Galmuri11',sans-serif;color:var(--dk);border:22px solid transparent;border-image:url(img/ui/fr-pink.png) 11 round;image-rendering:pixelated;display:flex;flex-direction:column;-webkit-font-smoothing:none;padding:8px 10px 6px}
 body.g{border-image-source:url(img/ui/fr-green.png)}
-header{display:flex;align-items:center;gap:2px;margin:-6px -6px 4px;padding:0 0 4px;border-bottom:2px dotted #d2ceb2;-webkit-app-region:drag;user-select:none;cursor:grab}
-header .ttl{flex:1;font:700 11px 'Galmuri11';color:var(--wi);padding-left:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{display:flex;align-items:center;gap:1px;margin:0 0 10px;padding:0 0 8px;border-bottom:2px dotted #d2ceb2;-webkit-app-region:drag;user-select:none;cursor:grab}
+header .ttl{flex:1;font:700 11px 'Galmuri11';color:var(--wi);padding-left:2px;margin-right:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 body.g header .ttl{color:var(--fo)}
-header button{-webkit-app-region:no-drag;border:0;background:transparent;width:24px;height:24px;display:grid;place-items:center;cursor:pointer;padding:0}
-header button img{width:18px;height:18px;image-rendering:pixelated}
+header button{-webkit-app-region:no-drag;border:0;background:transparent;width:22px;height:22px;display:grid;place-items:center;cursor:pointer;padding:0}
+header button img{width:16px;height:16px;image-rendering:pixelated}
 header button:hover{background:rgba(253,178,191,.45)}
 header button[aria-pressed=true]{background:var(--pk)}
 header .x{font:700 14px 'Galmuri11';color:var(--br)}
-textarea{flex:1;width:100%;border:0;resize:none;background:transparent;font:400 13.5px/1.65 'Galmuri11',sans-serif;color:var(--dk);outline:0;padding:2px 2px}
+textarea{flex:1;width:100%;border:0;resize:none;background:transparent;font:400 12px/1.9 'Galmuri11',sans-serif;letter-spacing:.02em;color:var(--dk);outline:0;padding:2px 4px}
 textarea::placeholder{color:#a3a783}
-footer{display:flex;justify-content:space-between;font:400 10px "Galmuri11";color:var(--br);margin:2px -4px 0;padding:0}
+footer{display:flex;justify-content:space-between;font:400 10px "Galmuri11";color:var(--br);margin:8px 0 0;padding:6px 2px 0;border-top:2px dotted #d2ceb2}
 .del.arm{background:#fdb2bf}
 </style>
 </head>

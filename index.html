@@ -1653,6 +1653,36 @@ body.wmode .island{top:6px}
 .wchi{width:100%;justify-content:flex-end;padding-top:0;min-height:84px}
 .wchi .tb1,.wchi .tb2{top:6px;left:0!important;right:auto!important;max-width:62%;font-size:11px}
 .wchi .tb1::after,.wchi .tb2::after{display:none}
+
+/* v8: 메뉴 열 맞춤 · 포스트잇 여백 · 하늘/날씨 */
+html body.glass.pix .idx{top:10px}
+html body.glass.pix .pi{padding:12px 12px 4px}
+html body.glass.pix .pi textarea{font:400 13px/1.85 var(--t);letter-spacing:.01em;padding:0 2px}
+html body.glass.pix .pi .pf{margin-top:8px;padding-top:6px;border-top:2px dotted var(--pa)}
+html body.glass.pix .rail .pi+.pi{margin-top:8px}
+.wxtag{position:absolute;top:8px;left:8px;z-index:5;display:flex;align-items:center;gap:4px;font:700 10px/1 var(--t);color:var(--wi);background:var(--pp);border:0;padding:4px 8px 4px 5px;box-shadow:0 0 0 2px var(--du),2px 3px 0 2px rgba(83,79,76,.22);cursor:pointer;white-space:nowrap}
+.wxtag img{width:14px;height:14px;image-rendering:pixelated}
+.wxtag:hover{background:var(--cr)}
+body[data-tod=night] .wxtag{color:var(--fo);box-shadow:0 0 0 2px var(--mo),2px 3px 0 2px rgba(19,51,45,.35)}
+.wxl{position:absolute;inset:0;pointer-events:none;z-index:3;display:none;image-rendering:pixelated;overflow:hidden}
+.wxl::after{content:"";position:absolute;inset:0;image-rendering:pixelated}
+body[data-wx=rain] .wxl,body[data-wx=snow] .wxl{display:block}
+body[data-wx=rain] .wxl{background:url(img/sky/rain1.png) 0 0/96px 96px;animation:wxr1 .6s steps(8) infinite}
+body[data-wx=rain] .wxl::after{background:url(img/sky/rain2.png) 40px 20px/96px 96px;animation:wxr2 .9s steps(8) infinite}
+@keyframes wxr1{to{background-position:-48px 96px}}
+@keyframes wxr2{to{background-position:-8px 116px}}
+body[data-wx=snow] .wxl{background:url(img/sky/snow1.png) 0 0/96px 96px;animation:wxs1 6s steps(48) infinite}
+body[data-wx=snow] .wxl::after{background:url(img/sky/snow2.png) 30px 10px/96px 96px;animation:wxs2 9s steps(72) infinite}
+@keyframes wxs1{25%{background-position:6px 24px}50%{background-position:0 48px}75%{background-position:-6px 72px}to{background-position:0 96px}}
+@keyframes wxs2{50%{background-position:36px 58px}to{background-position:30px 106px}}
+body.still .wxl,body.still .wxl::after{animation:none!important}
+.gstage .wxtag{top:auto;bottom:8px}
+html body.glass.pix[data-tod=night] .stage .ground{background:linear-gradient(var(--mo) 0 4px,var(--fo) 4px 6px,var(--br) 6px 100%);box-shadow:0 -2px 0 var(--dp)}
+html body.glass.pix[data-tod=night] .stage .ground::before{background:linear-gradient(90deg,var(--mo) 0 4px,transparent 4px 8px) 0 0/12px 4px repeat-x}
+html body.glass.pix[data-wx=snow] .stage .ground{background:linear-gradient(var(--pp) 0 4px,var(--pa) 4px 6px,var(--br) 6px 100%);box-shadow:0 -2px 0 var(--pa)}
+html body.glass.pix[data-wx=snow] .stage .ground::before{background:linear-gradient(90deg,var(--pp) 0 4px,transparent 4px 8px) 0 0/12px 4px repeat-x}
+html body.glass.pix[data-wx=snow][data-tod=night] .stage .ground{background:linear-gradient(var(--sg) 0 4px,var(--ol) 4px 6px,var(--br) 6px 100%)}
+html body.glass.pix[data-tod=night] .stage .bbl{opacity:.6}
 </style>
 </head>
 <body class="glass pix">
@@ -2126,7 +2156,7 @@ function vManu(){const t=T(),list=S.projects.slice().sort((a,b)=>(!!a.archived-!
  const center=`<section class="box pad"><div class="phead"><h3>${esc(p.title)}</h3><span class="dl ${c.status==='active'||c.status==='done'?'ok':''}">${c.status==='done'?'완료!':c.dd<0?`마감 ${-c.dd}일 지남`:c.dd===0?'오늘 마감':`마감까지 ${c.dd}일`}</span><button type="button" class="ghostb" data-act="editproj" data-id="${esc(p.id)}" aria-label="고치기">${ic('pencil-simple',18)}</button></div><div class="pbar"><i style="width:${c.pct}%"></i></div><div class="muted">총 ${c.total}컷 · 작업일 ${countWork(p.start,p.due,p.wd)}일 중 ${c.days}일 남음 · ${c.pct}% · ${md(p.start)} → ${md(p.due)}</div></section>
   <section class="box pad" style="margin-top:10px"><div class="bx-h"><h2>TODAY</h2><span class="ko">오늘 ${DOW[P(t).getDay()]}요일</span></div>
    <div class="big"><div class="bn"><span>${c.status==='done'?'다 끝났어요!':'오늘 한 컷'}</span><b class="ink" id="bigNum">${Math.floor(c.todayDone)}</b><small id="bigSub">${c.status==='done'?`전체 ${c.total}컷 완성`:c.goalToday?`오늘 목표 <b>${c.goalToday}</b>컷 · ${Math.floor(c.todayDone)>=c.goalToday?'목표 달성!':`<b>${c.goalToday-Math.floor(c.todayDone)}</b>컷 남음`}`:`오늘은 쉬는 날 · 작업일 하루 평균 <b>${c.avg}</b>컷`} · 전체 남은 ${c.remain}컷</small></div>
-   <div class="gstage" data-act="gtap" data-id="${esc(p.id)}" title="눌러서 말 걸기"><div class="gsay" id="gsay">${esc(gLine(p,'idle'))}</div>${chibi('r','gch')}</div><div class="bctl"><button type="button" class="btn ic" data-act="cut" data-id="${esc(p.id)}" data-n="-1" aria-label="한 컷 빼기">${ic('minus',18)}</button><button type="button" class="btn r big1" data-act="cut" data-id="${esc(p.id)}" data-n="1">${ic('plus',20)} 1컷</button><button type="button" class="btn b" data-act="cut" data-id="${esc(p.id)}" data-n="5">+5컷</button></div></div>
+   <div class="gstage" data-act="gtap" data-id="${esc(p.id)}" title="눌러서 말 걸기">${wxTagHTML()}<div class="gsay" id="gsay">${esc(gLine(p,'idle'))}</div>${chibi('r','gch')}</div><div class="bctl"><button type="button" class="btn ic" data-act="cut" data-id="${esc(p.id)}" data-n="-1" aria-label="한 컷 빼기">${ic('minus',18)}</button><button type="button" class="btn r big1" data-act="cut" data-id="${esc(p.id)}" data-n="1">${ic('plus',20)} 1컷</button><button type="button" class="btn b" data-act="cut" data-id="${esc(p.id)}" data-n="5">+5컷</button></div></div>
    <div class="plans">${pl('due','마감일에 맞춰',due)}${pl('mid','절충안',mid)}${pl('mine','내 작업 속도에 맞춰',mine)}</div>
    <div class="adv"><b>제안</b>${esc(adv[0])}${adv.length>1?`<details style="margin-top:6px"><summary class="muted" style="cursor:pointer">조언 ${adv.length-1}개 더 보기</summary><ul>${adv.slice(1).map(a=>`<li>${esc(a)}</li>`).join('')}</ul></details>`:''}</div></section>
   <section class="box pad" style="margin-top:10px"><div class="bx-h"><h2>PROGRESS</h2><span class="ko">진행 ${c.status==='over'?`· 마감 ${-c.dd}일 지남`:''}</span><span class="grow"></span><div class="seg">${[['graph','그래프'],['days','작업일'],['pat','작업 패턴']].map(([k,l])=>`<button type="button" data-act="ptab" data-k="${k}" aria-pressed="${ui.ptab===k}">${l}</button>`).join('')}</div></div>
@@ -2163,7 +2193,7 @@ function vSet(){const inApp=!!(notif.dk&&notif.dk.notification);return`<div clas
   <div class="row">${inApp?`<button type="button" class="btn r" data-act="notifon">${ic('bell-ringing',16)} 윈도우 알림 켜기</button>`:''}<span id="installBox"></span>${!inApp?`<button type="button" class="btn" data-act="notifon">${ic('bell',16)} 이 창에서 알림 받기</button>`:''}<button type="button" class="btn sm" data-act="notiftest">알림 시험</button>${notif.state==='denied'&&notif.dk&&notif.dk.permissions?`<button type="button" class="btn sm" data-act="notifmanage">권한 다시 설정</button>`:''}</div>`)}
 
 
- ${box('','VIEW','보기',`<div class="fld"><span>한 주 시작</span><div class="seg">${[[0,'일요일'],[1,'월요일']].map(([v,l])=>`<button type="button" data-act="ws" data-v="${v}" aria-pressed="${S.prefs.ws===v}">${l}</button>`).join('')}</div></div><div class="fld" style="margin-top:10px"><span>효과음</span><div class="seg"><button type="button" data-act="sfxon" aria-pressed="${S.prefs.sfx!==false}">켜기</button><button type="button" data-act="sfxoff" aria-pressed="${S.prefs.sfx===false}">끄기</button><button type="button" data-act="sfxtest">들어 보기</button></div></div><div class="fld" style="margin-top:10px"><span>집중이 흐트러지면</span><div class="seg"><button type="button" data-act="still" aria-pressed="${!!S.prefs.still}">움직임 줄이기</button><button type="button" data-act="big" aria-pressed="${!!S.prefs.big}">글자 크게</button></div></div><div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-act="labels">${ic('tag',15)} 태그와 색</button><button type="button" class="btn sm" data-act="view" data-v="routine">${ic('pill',15)} 루틴 고치기</button></div>`)}
+ ${box('','VIEW','보기',`<div class="fld"><span>한 주 시작</span><div class="seg">${[[0,'일요일'],[1,'월요일']].map(([v,l])=>`<button type="button" data-act="ws" data-v="${v}" aria-pressed="${S.prefs.ws===v}">${l}</button>`).join('')}</div></div><div class="fld" style="margin-top:10px"><span>효과음</span><div class="seg"><button type="button" data-act="sfxon" aria-pressed="${S.prefs.sfx!==false}">켜기</button><button type="button" data-act="sfxoff" aria-pressed="${S.prefs.sfx===false}">끄기</button><button type="button" data-act="sfxtest">들어 보기</button></div></div><div class="fld" style="margin-top:10px"><span>날씨</span><div class="seg">${[['auto','자동 (랜덤)'],['clear','맑음'],['rain','비'],['snow','눈']].map(([v,l])=>`<button type="button" data-act="wxset" data-v="${v}" aria-pressed="${(S.prefs.wx||'auto')===v}">${l}</button>`).join('')}</div></div><div class="fld" style="margin-top:10px"><span>집중이 흐트러지면</span><div class="seg"><button type="button" data-act="still" aria-pressed="${!!S.prefs.still}">움직임 줄이기</button><button type="button" data-act="big" aria-pressed="${!!S.prefs.big}">글자 크게</button></div></div><div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-act="labels">${ic('tag',15)} 태그와 색</button><button type="button" class="btn sm" data-act="view" data-v="routine">${ic('pill',15)} 루틴 고치기</button></div>`)}
  ${box('','CREDITS','꾸밈 재료 출처',`<ul class="list" style="font-size:13.5px">${[['Pretendard','한글 글꼴 · OFL'],['NES.css','픽셀 아이콘 · MIT'],['갈무리 Galmuri','픽셀 한글 글꼴 (quiple) · OFL'],['Fluent Emoji Flat','픽셀로 다시 찍은 스티커 (Microsoft) · MIT'],['pixelarticons','픽셀 아이콘 (Gerrit Halfmann) · MIT'],['Phosphor Icons','아이콘 · MIT'],['OpenMoji','스티커 · CC BY-SA 4.0'],['Rough.js · GSAP · canvas-confetti','손그림 선 · 움직임 · 색종이']].map(([a,b])=>`<li style="grid-template-columns:1fr;gap:0;cursor:default"><span class="d" style="text-align:left">${a}</span><span class="x">${b}</span></li>`).join('')}</ul>`)}
  ${APP&&APP.updCheck?box('','UPDATE','업데이트',`<div id="updBox" class="updbox"><p class="muted" style="margin:0 0 10px">GitHub(poisonlet/diary)에 새 버전이 올라오면 프로그램이 켜질 때와 6시간마다 알아서 받아요.</p><div class="row"><button type="button" class="btn r" id="updBtn">${ic('arrow-clockwise',15)} 지금 업데이트 확인</button></div><p id="updMsg" style="margin:10px 0 0"></p></div>`):''}
  ${box('','WIDGET','휴대폰 위젯',`<p style="margin:0 0 10px">휴대폰에서 Diary를 열면 오늘 할 일 · 컷 · 루틴만 모은 <b>위젯 보기</b>로 열려요. 브라우저 메뉴의 <b>홈 화면에 추가</b>를 누르면 앱처럼 아이콘이 생겨요.</p><div class="row"><button type="button" class="btn sm r" data-act="widgeton">위젯 보기 미리 보기</button></div>`)}
@@ -2635,7 +2665,7 @@ function showLetter(i,fresh){const L=F().letters[i];if(!L)return;if(fresh)sfx('b
 /* --- 말런·로망 화면 --- */
 function vFriends(){const f=F(),xp=f.xp,l=lvOf(xp),nx=LV_XP[l+1],cur=LV_XP[l],pct=nx?Math.round((xp-cur)/(nx-cur)*100):100,st=f.stats||{todos:0,cuts:0,projDone:0},sk=streakNow();
  const hearts=[...Array(10)].map((_,i)=>`<i class="${i<l?'on':''}"></i>`).join('');
- const stage=`<section class="box fstage"><div class="bx-h"><span class="ko">호감도 Lv.${l}</span></div><div class="fscene">${chibi('m','fch1',`data-act="talk" data-k="m"`)}${chibi('r','fch2',`data-act="talk" data-k="r"`)}<div class="tb1" id="tb1"></div><div class="tb2" id="tb2"></div><span class="heartfx" id="heartfx"></span></div>
+ const stage=`<section class="box fstage"><div class="bx-h"><span class="ko">호감도 Lv.${l}</span></div><div class="fscene">${wxTagHTML()}${chibi('m','fch1',`data-act="talk" data-k="m"`)}${chibi('r','fch2',`data-act="talk" data-k="r"`)}<div class="tb1" id="tb1"></div><div class="tb2" id="tb2"></div><span class="heartfx" id="heartfx"></span></div>
   <div class="hearts">${hearts}</div><div class="xpbar"><i style="width:${pct}%"></i></div><p class="muted">${nx?`다음 레벨까지 ${nx-xp} · 할 일 +3 · 루틴 +2 · 루틴 다 하면 +5 · 1컷 +1 · 원고 완성 +20`:'최고 레벨이에요! 둘이 정말 행복해 보여요.'}</p>
   <div class="fstat"><span><b>${st.todos}</b>끝낸 할 일</span><span><b>${st.cuts}</b>그린 컷</span><span><b>${st.projDone}</b>완성 원고</span><span><b>${sk}</b>일 루틴 연속</span></div></section>`;
  const story=box('','STORY','둘의 뒷이야기',`<ul class="slist">${STORY.map((s,i)=>i<l?`<li><button type="button" class="btn sm" data-act="story" data-k="${i}">${i+1}장 · ${esc(s.t)}</button></li>`:`<li class="lock"><span>${i+1}장 · 🔒 호감도 Lv.${i+1}에 열려요</span></li>`).join('')}</ul>`);
@@ -2789,7 +2819,7 @@ function dashTop(){const t=T(),d=P(t),tds=S.todos.filter(x=>x.date===t),tdone=td
  const st=(n,i)=>`<img class="sst s${i}" src="img/px/${n}.png" alt="">`;
  return`<div class="dtop"><div class="bwrap">${st('crown',1)}${st('rose',2)}${st('frog',3)}${st('bubbles',4)}${st('sparkles',5)}<span class="spx lg" style="top:-14px;left:-12px"></span><span class="spx" style="bottom:-12px;right:-10px;animation-delay:-.4s"></span><span class="spx lg" style="top:30%;right:-16px;animation-delay:-.7s"></span><div class="pban"><img src="img/banner.gif" alt="내 그림 배너" draggable="false"></div></div>
  <div class="hello"><div class="htop"><span class="hdate">${d.getMonth()+1}.${pad(d.getDate())} ${DOWE[d.getDay()]}</span><span class="hlv">LV.${d.getDate()}</span></div>
- <div class="stage">${st('sparkles',6)}${st('tulip',7)}${st('mushroom',8)}${st('cherry-blossom',9)}<div class="tb1" id="tb1"></div><div class="tb2" id="tb2"></div>${chibi('m','ch1','data-act="talk" data-k="m" title="말런"')}${chibi('r','ch2','data-act="talk" data-k="r" title="로망"')}<span class="heartfx" id="heartfx"></span><i class="bbl" style="left:22%"></i><i class="bbl" style="left:70%;animation-delay:-2s"></i><span class="ground"></span></div>
+ <div class="stage">${wxTagHTML()}${st('sparkles',6)}${st('tulip',7)}${st('mushroom',8)}${st('cherry-blossom',9)}<div class="tb1" id="tb1"></div><div class="tb2" id="tb2"></div>${chibi('m','ch1','data-act="talk" data-k="m" title="말런"')}${chibi('r','ch2','data-act="talk" data-k="r" title="로망"')}<span class="heartfx" id="heartfx"></span><i class="bbl" style="left:22%"></i><i class="bbl" style="left:70%;animation-delay:-2s"></i><span class="ground"></span></div>
  <div class="sbars">${bar('할 일','memo',tdone,tds.length,'g')}${bar('루틴','pill',rok,rs.length,'p')}${bar(p&&p.c.goalToday?'오늘 컷':'컷 목표','pencil',cd,cg,'y')}</div>
  <div class="hnext">${nx?`<img src="img/px/alarm-clock.png" alt=""><span>${nx.k===t?'오늘':md(nx.k)} ${esc(nx.e.time||'종일')}</span><b>${esc(nx.e.title)}</b>`:`<img src="img/px/spiral-calendar.png" alt=""><span>다가오는 일정 없음</span>`}${p?`<em>${esc(p.x.title)} ${p.c.dl}</em>`:''}</div></div></div>`}
 function wickedFx(){const box=$('#wfx');if(!box)return;if(document.body.classList.contains('pix')){if(box.dataset.px)return;box.dataset.px=1;let h='';for(let i=0;i<16;i++)h+=`<i class="pxs sp" style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;animation-delay:-${(Math.random()*1.2).toFixed(2)}s;animation-duration:${(.9+Math.random()*.8).toFixed(2)}s"></i>`;for(let i=0;i<7;i++)h+=`<i class="pxs bb" style="left:${(Math.random()*100).toFixed(1)}%;bottom:-40px;animation-delay:-${(Math.random()*14).toFixed(1)}s;animation-duration:${(12+Math.random()*10).toFixed(1)}s"></i>`;box.innerHTML=h;return;const fl=['sparkles','bubbles','cherry-blossom','glowing-star','pink-heart','green-heart','butterfly','four-leaf-clover','sparkles','tulip','crown','gem-stone'];fl.forEach((n,i)=>{h+=`<img class="pxf" src="img/px/${n}.png" alt="" style="left:${(i*8.3+Math.random()*5).toFixed(1)}%;top:${(6+Math.random()*86).toFixed(1)}%;--sz:${[24,32,40,48][i%4]}px;animation-duration:${(6+Math.random()*6).toFixed(1)}s;animation-delay:-${(Math.random()*6).toFixed(1)}s">`});box.innerHTML=h;return}const on=document.body.dataset.th==='wicked';if(!on){box.innerHTML='';return}if(box.childElementCount)return;
@@ -2970,6 +3000,90 @@ addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(VIEWS.some(
 addEventListener('beforeunload',()=>{if(ui.track){stopTrack()}});
 $('#cmdBtn').innerHTML=ic('magnifying-glass',19);$('#tmBtn').innerHTML=ic('timer',20);$('#decoBtn').innerHTML=ic('sticker',20);$('#thBtn').innerHTML=ic('palette',20);
 if(innerWidth<=1340&&S.prefs.rail&&!lsGet('madiary.railinit')){S.prefs.rail=false;lsSet('madiary.railinit',1)}
+/* ===== 시간대 하늘 · 날씨 (v2.6) ===== */
+const TODN={morn:'아침',noon:'점심',eve:'저녁',night:'새벽'},WXN={clear:'맑음',rain:'비',snow:'눈'};
+function todNow(d){const h=(d||new Date()).getHours();return h>=5&&h<11?'morn':h>=11&&h<17?'noon':h>=17&&h<22?'eve':'night'}
+function wxHash(s){let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return((h>>>0)%10000)/10000}
+function wxNow(d){d=d||new Date();const o=S.prefs.wx;if(o&&o!=='auto')return o;const m=d.getMonth()+1,r=wxHash(T()+':'+Math.floor(d.getHours()/4));
+ const[sn,rn]=[11,12,1,2].includes(m)?[.32,.18]:[3,10].includes(m)?[.08,.3]:[0,.36];return r<sn?'snow':r<sn+rn?'rain':'clear'}
+let SKY={t:null,w:null};
+function wxTagHTML(){const t=todNow(),w=wxNow(),ico={morn:'sun-with-face',noon:'sun-with-face',eve:'tulip',night:'crescent-moon'}[t];
+ return`<button type="button" class="wxtag" data-act="wxtalk" title="날씨 이야기 듣기"><img src="img/px/${w==='rain'?'bubbles':w==='snow'?'sparkles':ico}.png" alt="">${TODN[t]} · ${WXN[w]}</button><i class="wxl" aria-hidden="true"></i>`}
+function applySky(){const t=todNow(),w=wxNow(),b=document.body,ch=SKY.t&&(SKY.t!==t||SKY.w!==w);b.dataset.tod=t;b.dataset.wx=w;
+ let st=$('#skycss');if(!st){st=document.createElement('style');st.id='skycss';document.head.appendChild(st)}
+ st.textContent=`html body.glass.pix .stage,html body.glass.pix .fscene{background-image:url(img/sky/oz-${t}-${w}.png)!important}html body.glass.pix .gstage{background-image:url(img/sky/gl-${t}-${w}.png)!important}`;
+ document.querySelectorAll('.wxtag').forEach(el=>{const tmp=document.createElement('div');tmp.innerHTML=wxTagHTML();el.replaceWith(tmp.firstChild)});
+ const old=SKY;SKY={t,w};if(ch){island.flash(old.w!==w?(w==='rain'?'비가 오기 시작했어요':w==='snow'?'눈이 내리기 시작했어요':'날이 개었어요'):`${TODN[t]}이 되었어요`);setTimeout(()=>wxTalk(old.w!==w?'w':'t'),600)}}
+const TALKX={
+ morn:[[['m','좋은 아침입니다. 오늘 하늘이 분홍색이네요.'],['r','제 드레스 색에 맞춰 준 거죠. 하늘도 눈치가 있네요.'],['m','…그냥 해 뜨는 색입니다, 로망.']],
+  [['r','말로, 아침부터 표정이 왜 그래요?'],['m','원래 이 얼굴입니다.'],['r','알아요. 그래서 제가 아침마다 웃어 주는 거예요.']],
+  [['m','아침에 한 컷이라도 해 두면 하루가 편합니다.'],['r','저는 아침엔 거울부터 봐요. 그것도 중요한 일이에요.']],
+  [['r','커피 드셨어요? 안 드셨으면 제 미소로 대신하세요.'],['m','카페인은 없을 것 같습니다.'],['r','말로, 그건 마셔 봐야 알죠.']],
+  [['m','일어나셨네요. 오늘 할 일부터 한번 보시죠.'],['r','첫 번째 할 일은 저한테 인사하기예요. 방금 끝내셨어요.']],
+  [['r','아침 햇살이 저를 제일 먼저 비췄어요. 당연한 순서죠.'],['m','성에서 제일 높은 데 서 계셨잖아요.'],['r','그러니까요. 노력의 결과예요.']]],
+ noon:[[['m','점심은 드셨습니까?'],['r','말로가 남의 끼니를 챙기다니, 오늘 해가 쨍한 이유가 있었네요.'],['m','…밥은 드세요.']],
+  [['r','해가 머리 위에 있어요. 제 왕관이 제일 빛날 시간이죠.'],['m','눈부시니까 조금만 비켜 주세요.']],
+  [['m','오후는 집중이 잘 되는 시간입니다. 지금 몇 컷 해 두죠.'],['r','그럼 저는 옆에서 우아하게 졸고 있을게요.'],['m','응원은요?'],['r','꿈에서 할게요.']],
+  [['r','하늘이 민트색이에요. 말로 색이라 조금 분하네요.'],['m','가끔은 저도 이겨야죠.']],
+  [['m','식곤증이 오면 잠깐 스트레칭하세요.'],['r','저처럼 팔을 우아하게 올리면 돼요. 이렇게요. 반짝.']],
+  [['r','오후 세 시는 디저트 시간이에요. 반박은 안 받아요.'],['m','한 컷 끝내고 드시죠.'],['r','…말로는 정말 낭만이 없어요.']]],
+ eve:[[['r','노을 좀 보세요, 말로. 하늘이 저를 따라 했어요.'],['m','노을은 로망보다 먼저 있었습니다.'],['r','그럼 미래를 내다본 거네요.']],
+  [['m','저녁입니다. 오늘 한 것들 한번 돌아보시죠.'],['r','제 활약은 빼고 보셔도 돼요. 너무 길어지니까요.']],
+  [['r','저녁 메뉴는 정하셨어요? 저는 분홍색 음식이면 다 좋아요.'],['m','딸기 말고 밥을 드세요.']],
+  [['m','하루가 거의 끝났네요. 수고 많으셨습니다.'],['r','수고하셨어요. 제가 직접 말해 드리는 거니까 두 배로 기뻐하세요.']],
+  [['r','해 질 녘엔 제 실루엣이 제일 예뻐요.'],['m','그림자도 왕관 모양이네요.'],['r','눈썰미가 늘었네요, 말로.']],
+  [['m','남은 할 일이 있다면 지금 하나만 해 두죠.'],['r','하나만요. 그 이상은 저녁에 대한 예의가 아니에요.']]],
+ night:[[['m','새벽입니다. 이 시간엔 무리하지 마세요.'],['r','말로는 새벽에도 잔소리를 하네요. 별처럼 꾸준해요.']],
+  [['r','별이 떴어요. 저를 보러 나온 팬들이에요.'],['m','…저기 저 별은 제 팬으로 하죠.'],['r','제일 작은 거요? 좋아요, 양보할게요.']],
+  [['m','아직 안 주무셨네요.'],['r','마감 앞에선 잠도 줄을 서야죠. 그래도 너무 늦진 마세요.']],
+  [['r','말로, 무서운 거 아니죠? 성이 좀 어두워서요.'],['m','무서운 건 로망 쪽 같은데요.'],['r','아니거든요. …불 좀 켜 둘게요.']],
+  [['m','성 창문마다 불이 켜져 있네요. 다들 마감 중인가 봅니다.'],['r','에메랄드 시티에도 마감이 있다니, 세상은 공평하네요.']],
+  [['r','이 시간에 그린 그림은 아침에 다시 보면 달라 보여요.'],['m','그러니까 저장하고 주무세요.']]],
+ rain:[[['m','비가 오네요.'],['r','제 머리가 젖으면 안 되는데요. 말로, 모자 좀 빌려주세요.'],['m','이건 안 됩니다.']],
+  [['r','비 오는 날엔 집에서 그림 그리기 딱이에요.'],['m','오늘은 로망 말이 맞습니다.'],['r','오늘만이라고요?']],
+  [['m','빗소리 들으면서 작업하면 집중이 잘 됩니다.'],['r','저는 빗소리보다 제 목소리가 더 좋은데요.'],['m','…그럼 조금만 조용히 해 주세요.']],
+  [['r','말로, 물 싫어하잖아요. 괜찮아요?'],['m','창문 안쪽이라 괜찮습니다.'],['r','다행이에요. 말로 없으면 제가 심심하거든요.']],
+  [['m','혹시 나가실 거면 우산 챙기세요.'],['r','저는 비눗방울 타고 다녀서 괜찮아요.'],['m','그거 비 오면 터집니다.']],
+  [['r','분홍 우산을 쓰면 비 오는 거리도 제 무대가 돼요.'],['m','무대가 젖겠네요.']],
+  [['m','빗길 미끄러우니 조심하세요.'],['r','말로가 걱정을 다 하네요. 비 덕분이에요.']],
+  [['r','창문에 맺힌 물방울이 보석 같아요. 다 제 거예요.'],['m','전부 다요?'],['r','반짝이는 건 원래 다 제 거예요.']]],
+ snow:[[['r','눈이에요, 말로! 눈!'],['m','보고 있습니다.'],['r','더 놀란 표정을 지어 주세요. 첫눈일 수도 있잖아요.']],
+  [['m','눈이 오네요. 따뜻하게 입으세요.'],['r','저는 반짝이는 것만 입어요. 눈도 반짝이니까 괜찮아요.'],['m','안 괜찮습니다.']],
+  [['r','눈사람 만들 거예요. 왕관도 씌워 줄 거고요.'],['m','그럼 저는 모자를 씌우겠습니다.'],['r','둘이 합치면 꼭 우리 같네요.']],
+  [['m','눈 오는 날은 조용해서 작업하기 좋습니다.'],['r','제가 있으니까 완전히 조용하진 않겠지만요.']],
+  [['r','눈송이는 하나도 똑같은 게 없대요. 저처럼요.'],['m','로망 같은 건 하나면 충분합니다.'],['r','…그거 칭찬이죠?']],
+  [['m','손 시리면 핫팩 쥐고 그리세요.'],['r','말로는 다정한 말을 꼭 무뚝뚝하게 해요.']],
+  [['r','눈 쌓인 성이 꼭 케이크 같아요.'],['m','먹으면 안 됩니다.'],['r','알아요! …조금만요.']],
+  [['m','창밖이 하얗네요. 오늘은 나가지 말고 쉬엄쉬엄 하시죠.'],['r','찬성이에요. 따뜻한 코코아도 추가할게요.']]],
+ 'night-rain':[[['m','새벽 비라니, 잠이 잘 오겠습니다.'],['r','그러니까 이제 자러 가요. 빗소리가 자장가예요.']],[['r','천둥 치면 말로 뒤에 숨을 거예요.'],['m','…앞에 서 계셔도 됩니다.']]],
+ 'night-snow':[[['m','다들 자는 사이에 눈이 쌓이고 있네요.'],['r','아침에 제일 먼저 발자국 찍을 거예요. 저 혼자요.']],[['r','새벽 눈은 보는 사람이 없어서 아까워요.'],['m','지금 저희가 보고 있잖아요.'],['r','…그렇네요. 그럼 됐어요.']]],
+ 'morn-snow':[[['r','일어났더니 세상이 하얘요. 저를 위한 무대 같아요.'],['m','나가실 땐 길 조심하세요.']]],
+ 'morn-rain':[[['m','아침부터 비네요. 오늘은 천천히 시작하시죠.'],['r','비 오는 아침엔 저도 화장을 천천히 해요. 공평하네요.']]],
+ 'noon-rain':[[['r','점심에 비 오면 배달 기사님께 꼭 감사 인사를 해야 해요.'],['m','좋은 말씀입니다.']]],
+ 'noon-snow':[[['m','한낮인데도 눈이 그치질 않네요.'],['r','하늘도 저처럼 쉬지 않고 반짝이고 싶은 거예요.']]],
+ 'eve-rain':[[['m','저녁 비네요. 따뜻한 국물 드세요.'],['r','말로가 메뉴 추천을 하다니, 비가 사람을 바꾸네요.']]],
+ 'eve-snow':[[['r','노을 위로 눈이 내려요. 분홍색 눈 같아요.'],['m','오늘 하늘은 로망 편이네요.'],['r','하늘은 원래 제 편이에요.']]]};
+const TAPX={m:{morn:['아침 공기가 차네요. 물 한 잔 드세요.','좋은 아침입니다. 오늘도 같이 하죠.'],noon:['점심은 거르지 마세요.','해가 높네요. 잠깐 눈 좀 쉬세요.'],eve:['노을이 예쁘네요. 잠깐 보세요.','저녁 드시고 하시죠.'],night:['새벽입니다. 저장은 하셨어요?','늦었습니다. 오늘은 여기까지 해도 괜찮습니다.'],rain:['비 오는 날은 창문 닫고 하세요.','빗소리 좋네요. 저는 안쪽에 있겠습니다.'],snow:['눈이 와요. 손 시리지 않게 하세요.','길이 미끄러우니 오늘은 집에 계시죠.']},
+ r:{morn:['아침부터 저를 누르시다니, 하루가 반짝이겠네요.','좋은 아침이에요. 제 덕분에 더 좋아졌죠?'],noon:['점심 뭐 드셨어요? 분홍색이면 칭찬해 드릴게요.','해가 쨍해요. 제 왕관이 너무 빛나서 죄송해요.'],eve:['노을이 제 드레스 색이에요. 우연은 아니에요.','저녁이에요. 오늘의 주인공은 당연히 저였죠?'],night:['새벽에 저를 찾으시다니, 별보다 제가 좋으신가 봐요.','이제 자요. 내일도 예쁜 제가 기다릴게요.'],rain:['비 오는 날엔 제가 햇살 역할을 할게요.','제 머리 젖으면 책임지셔야 해요.'],snow:['눈이 와요! 제가 부른 거예요. 아마도요.','눈송이가 제 왕관에 앉았어요. 보세요.']}};
+Object.assign(GL,{t_morn:['아침 원고는 맑은 정신으로 그리는 거예요. 저처럼 맑게요.','아침부터 펜을 드시다니, 해도 놀랐겠어요.','좋은 아침이에요. 첫 컷은 제가 지켜볼게요.'],
+ t_noon:['점심 먹고 졸리면 제 얼굴을 보세요. 정신이 번쩍 들 거예요.','해가 높을 때 진도를 내 두면 저녁이 우아해져요.','오후의 컷은 제가 특별히 응원해 드릴게요.'],
+ t_eve:['노을 지는 동안 한 컷 더요. 분위기 있잖아요.','저녁이에요. 오늘 해낸 컷들, 제가 다 봤어요.','하루 마무리는 화려하게요. 저처럼요.'],
+ t_night:['새벽 원고라니, 투지는 인정해요. 그래도 너무 늦진 마세요.','별이 떴어요. 이 시간엔 한 컷도 대단한 거예요.','말로는 벌써 졸아요. 저는 끝까지 깨어 있을게요. 아마도요.'],
+ w_rain:['비가 와서 오늘은 집에서 원고하는 날이에요. 딱 좋죠?','빗소리 들으면서 그리면 선이 차분해진대요. 제가 지어낸 말이에요.','창밖은 비, 창 안은 저. 완벽한 작업 환경이네요.','비 오는 날엔 제 반짝임이 더 잘 보여요.'],
+ w_snow:['눈이 와요! 한 컷 끝내면 창밖 한 번 보기, 약속해요.','눈 오는 날 원고라니 낭만적이에요. 저만큼은 아니지만요.','손 시리면 잠깐 쉬어요. 녹여 드릴 순 없지만 응원은 해요.','하얀 눈처럼 하얀 원고를 채워 봐요.']});
+function wxPool(kind){const t=todNow(),w=wxNow();if(kind==='w'&&w!=='clear')return[...(TALKX[t+'-'+w]||[]),...TALKX[w]];if(kind==='t')return TALKX[t];
+ return[...TALKX[t],...(w!=='clear'?[...TALKX[w],...(TALKX[t+'-'+w]||[])]:[])]}
+function wxTalk(kind){if(!$('#tb1'))return;const v=talkCtx().v;playTalk(pick(wxPool(kind)),v,kind==='tap')}
+{const _tc=talkCtx;talkCtx=function(){const c=_tc(),w=wxNow(),t=todNow();c.pool.push(...TALKX[t]);if(w!=='clear')c.pool.push(...TALKX[w],...TALKX[w],...(TALKX[t+'-'+w]||[]),...(TALKX[t+'-'+w]||[]));return c}}
+{const _gl=gLine;gLine=function(p,kind){if((kind==='idle'||kind==='tap')&&Math.random()<.4){const w=wxNow();return pick(GL[w!=='clear'&&Math.random()<.6?'w_'+w:'t_'+todNow()])}return _gl(p,kind)}}
+{const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null;
+ if(a==='wxtalk'){if($('#tb1'))wxTalk('tap');else{const p=S.projects.find(x=>x.id===(($('.gstage')||{}).dataset||{}).id);if(p)gSay(p,'tap')}try{sfx('pop')}catch(_){}return}
+ if(a==='talk'&&Math.random()<.35){const k=el.dataset.k,w=wxNow(),src=TAPX[k][w!=='clear'&&Math.random()<.6?w:todNow()];playTalk([[k,pick(src)]],talkCtx().v,true);return}
+ if(a==='wxset'){S.prefs.wx=el.dataset.v;save();applySky();render();return}
+ return _a(el,e)}}
+{const _r=render;render=function(){const x=_r.apply(this,arguments);try{applySky()}catch(_){}return x}}
+setInterval(()=>{const t=todNow(),w=wxNow();if(t!==SKY.t||w!==SKY.w)applySky()},30000);
+
 initApp();initUpd();progressCheck(true);applyPrefs();render(true);setTimeout(checkLetter,2500);setInterval(()=>{if(new Date().getMinutes()===0)checkLetter()},60000);setInterval(tick,1000);tick();checkAlerts();initCloud();initAI();initVoice();notif.init();
 if(rolled)setTimeout(()=>island.flash(`어제까지 못 한 할 일 ${rolled}개를 오늘로 옮겼어요`),900);
 }
