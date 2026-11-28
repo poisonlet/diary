@@ -1,0 +1,244 @@
+// Diary — 데스크톱 프로그램 (Electron)
+// 자체 창(테두리 없는 창 + 앱이 그린 제목줄) · 창 바깥에 붙는 포스트잇 메모 창
+const { app, BrowserWindow, Tray, Menu, nativeImage, shell, session, ipcMain, screen, net } = require('electron');
+const path = require('path');
+const fs = require('fs');
+const crypto = require('crypto');
+
+/* ---------- 프로그램 안에서 업데이트 (GitHub poisonlet/diary) ----------
+   화면 파일(index.html · js · img · font …)은 GitHub에서 바로 받아 바꿔 끼우고,
+   프로그램 뼈대(main.js · preload.js)가 바뀐 버전이면 새 프로그램 받기 안내를 띄워요. */
+const REPO_RAW = process.env.DIARY_UPDATE_URL || 'https://raw.githubusercontent.com/poisonlet/diary/main/';
+const RELEASES = 'https://github.com/poisonlet/diary/releases/latest';
+const SHELL_VER = require('./package.json').version;
+const WWW = () => path.join(app.getPath('userData'), 'www');
+const cmpVer = (a, b) => { const x = String(a).split('.').map(Number), y = String(b).split('.').map(Number); for (let i = 0; i < 3; i++) { if ((x[i] || 0) !== (y[i] || 0)) return (x[i] || 0) - (y[i] || 0); } return 0; };
+function bundledManifest() { try { return JSON.parse(fs.readFileSync(path.join(__dirname, 'update.json'), 'utf8')); } catch (e) { return { version: SHELL_VER, files: [] }; } }
+function liveManifest() { try { const m = JSON.parse(fs.readFileSync(path.join(WWW(), 'update.json'), 'utf8')); if (fs.existsSync(path.join(WWW(), 'index.html'))) return m; } catch (e) {} return null; }
+// 지금 보여 줄 화면 폴더: 받아 둔 새 화면이 더 새 버전이면 그것, 아니면 프로그램에 들어 있는 것
+function uiDir() { const live = liveManifest(), b = bundledManifest(); if (live && cmpVer(live.version, b.version) > 0 && cmpVer(SHELL_VER, live.shell || '0') >= 0) return WWW(); return __dirname; }
+function uiVersion() { return uiDir() === __dirname ? bundledManifest().version : liveManifest().version; }
+async function getBuf(url) { const r = await net.fetch(url + (url.includes('?') ? '&' : '?') + 't=' + Date.now(), { cache: 'no-store' }); if (!r.ok) throw new Error(r.status + ' ' + url); return Buffer.from(await r.arrayBuffer()); }
+const sha = b => crypto.createHash('sha256').update(b).digest('hex');
+let updBusy = false, updState = { state: 'idle' };
+function updSend(st) { updState = st; if (win && !win.isDestroyed()) win.webContents.send('upd:status', st); }
+async function checkUpdate(manual) {
+  if (updBusy) return updState; updBusy = true;
+  try {
+    updSend({ state: 'checking', current: uiVersion() });
+    const remote = JSON.parse((await getBuf(REPO_RAW + 'update.json')).toString('utf8'));
+    const cur = uiVersion();
+    if (cmpVer(remote.version, cur) <= 0) { updBusy = false; updSend({ state: 'latest', current: cur, manual }); return updState; }
+    if (remote.shell && cmpVer(SHELL_VER, remote.shell) < 0) { updBusy = false; updSend({ state: 'shell', current: cur, version: remote.version, notes: remote.notes || '', url: RELEASES }); return updState; }
+    // 바뀐 파일만 받기 (같은 파일은 지금 쓰는 폴더에서 복사)
+    const tmp = path.join(app.getPath('userData'), 'www-new');
+    fs.rmSync(tmp, { recursive: true, force: true }); fs.mkdirSync(tmp, { recursive: true });
+    const from = uiDir(); let done = 0;
+    for (const f of remote.files) {
+      if (f.path.includes('..') || path.isAbsolute(f.path)) throw new Error('bad path');
+      const dst = path.join(tmp, f.path); fs.mkdirSync(path.dirname(dst), { recursive: true });
+      let buf = null; const local = path.join(from, f.path);
+      if (fs.existsSync(local)) { const b = fs.readFileSync(local); if (sha(b) === f.sha256) buf = b; }
+      if (!buf) { buf = await getBuf(REPO_RAW + f.path.split('/').map(encodeURIComponent).join('/')); if (sha(buf) !== f.sha256) throw new Error('파일이 깨졌어요: ' + f.path); }
+      fs.writeFileSync(dst, buf); done++;
+      if (done % 10 === 0) updSend({ state: 'downloading', current: cur, version: remote.version, done, total: remote.files.length });
+    }
+    fs.writeFileSync(path.join(tmp, 'update.json'), JSON.stringify(remote));
+    fs.rmSync(WWW(), { recursive: true, force: true }); fs.renameSync(tmp, WWW());
+    updBusy = false; updSend({ state: 'ready', current: cur, version: remote.version, notes: remote.notes || '' });
+  } catch (e) { updBusy = false; updSend({ state: 'error', current: uiVersion(), message: String(e && e.message || e), manual }); }
+  return updState;
+}
+ipcMain.handle('upd:check', () => checkUpdate(true));
+ipcMain.handle('upd:info', () => ({ ui: uiVersion(), shell: SHELL_VER, state: updState }));
+ipcMain.on('upd:apply', () => { if (win && !win.isDestroyed()) win.loadFile(path.join(uiDir(), 'index.html')); });
+ipcMain.on('upd:open', () => shell.openExternal(RELEASES));
+
+app.setAppUserModelId('Diary'); // 윈도우 알림에 'Diary'로 표시
+if (!app.requestSingleInstanceLock()) { app.quit(); }
+
+let win = null, tray = null, quitting = false;
+let notes = [], notesOn = true;          // 메인 화면이 보내 준 메모 목록 · 켜짐 여부
+const nwins = new Map();                 // 메모 id → 메모 창
+let placing = false, placeT = null;      // 프로그램이 직접 옮기는 중인지
+const icon = nativeImage.createFromPath(path.join(__dirname, 'icon.png'));
+const PRELOAD = path.join(__dirname, 'preload.js');
+const NOTE_W = 250, NOTE_H = 230, GAP = 8;
+
+function createWindow() {
+  win = new BrowserWindow({
+    width: 1500, height: 960, minWidth: 420, minHeight: 520,
+    frame: false, title: 'Diary', icon, backgroundColor: '#fffcda', show: false,
+    webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false, preload: PRELOAD }
+  });
+  win.loadFile(path.join(uiDir(), 'index.html'));
+  win.once('ready-to-show', () => { if (!process.argv.includes('--hidden')) win.show(); });
+  win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
+  win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) { e.preventDefault(); shell.openExternal(url); } });
+  // 닫기 = 트레이로 숨기기 (알림이 계속 오도록)
+  win.on('close', e => { if (!quitting) { e.preventDefault(); win.hide(); } });
+  const st = () => win && !win.isDestroyed() && win.webContents.send('win:state', { max: win.isMaximized() });
+  win.on('maximize', () => { st(); layoutNotes(); });
+  win.on('unmaximize', () => { st(); layoutNotes(); });
+  for (const ev of ['move', 'resize']) win.on(ev, layoutNotes);
+  for (const ev of ['minimize', 'hide']) win.on(ev, applyVisibility);
+  for (const ev of ['restore', 'show']) win.on(ev, () => { applyVisibility(); layoutNotes(); });
+}
+
+function show() { if (!win) createWindow(); win.show(); if (win.isMinimized()) win.restore(); win.focus(); }
+
+/* ---------- 포스트잇 창 ---------- */
+const mainReady = () => win && !win.isDestroyed();
+const visibleNow = () => notesOn && mainReady() && win.isVisible() && !win.isMinimized();
+
+function noteWin(n) {
+  let w = nwins.get(n.id);
+  if (w && !w.isDestroyed()) return w;
+  w = new BrowserWindow({
+    width: n.ww || NOTE_W, height: n.wh || NOTE_H, minWidth: 190, minHeight: 150,
+    frame: false, resizable: true, skipTaskbar: true, show: false, parent: win,
+    minimizable: false, maximizable: false, fullscreenable: false,
+    backgroundColor: '#fffcda', title: '포스트잇', icon,
+    webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false, preload: PRELOAD }
+  });
+  w.noteId = n.id;
+  w.loadFile(path.join(uiDir(), 'postit.html'), { query: { id: n.id } });
+  w.once('ready-to-show', () => { if (visibleNow()) w.showInactive(); });
+  let mt = null;
+  const moved = () => {                       // 사용자가 끌어서 옮기면 → 따로 떼어 둔 메모
+    if (placing) return;
+    clearTimeout(mt);
+    mt = setTimeout(() => {
+      if (w.isDestroyed()) return;
+      const b = w.getBounds();
+      const n2 = notes.find(x => x.id === w.noteId); if (n2) { n2.docked = false; n2.wx = b.x; n2.wy = b.y; }
+      if (mainReady()) win.webContents.send('note:edit', { id: w.noteId, patch: { docked: false, wx: b.x, wy: b.y } });
+    }, 350);
+  };
+  w.on('move', moved);
+  w.on('resize', () => {
+    if (placing) return;
+    clearTimeout(mt);
+    mt = setTimeout(() => {
+      if (w.isDestroyed()) return;
+      const b = w.getBounds();
+      if (mainReady()) win.webContents.send('note:edit', { id: w.noteId, patch: { ww: b.width, wh: b.height } });
+      layoutNotes();
+    }, 350);
+  });
+  w.on('closed', () => nwins.delete(n.id));
+  nwins.set(n.id, w);
+  return w;
+}
+
+function sendData(n) {
+  const w = nwins.get(n.id);
+  if (w && !w.isDestroyed()) w.webContents.send('note:data', n);
+}
+
+function reconcile() {
+  const ids = new Set(notes.map(n => n.id));
+  for (const [id, w] of nwins) if (!ids.has(id)) { if (!w.isDestroyed()) w.destroy(); nwins.delete(id); }
+  for (const n of notes) {
+    const w = noteWin(n);
+    w.setAlwaysOnTop(!!n.pin, 'floating');
+    sendData(n);
+  }
+  layoutNotes();
+  applyVisibility();
+}
+
+// 붙어 있는 메모는 메인 창 오른쪽 바깥에 차곡차곡 (자리가 없으면 왼쪽)
+function layoutNotes() {
+  if (!mainReady() || !nwins.size) return;
+  const b = win.getBounds();
+  const area = screen.getDisplayMatching(b).workArea;
+  const docked = notes.filter(n => n.docked !== false);
+  const wMax = Math.max(NOTE_W, ...docked.map(n => n.ww || NOTE_W));
+  let side = 'right';
+  if (b.x + b.width + GAP + wMax > area.x + area.width) side = (b.x - GAP - wMax >= area.x) ? 'left' : 'inside';
+  let col = 0, y = b.y + 44;
+  placing = true; clearTimeout(placeT);
+  for (const n of docked) {
+    const w = nwins.get(n.id); if (!w || w.isDestroyed()) continue;
+    const ww = n.ww || NOTE_W, wh = n.wh || NOTE_H;
+    if (y + wh > area.y + area.height && y > b.y + 44) { col++; y = b.y + 44; }
+    let x;
+    if (side === 'right') x = b.x + b.width + GAP + col * (wMax + GAP);
+    else if (side === 'left') x = b.x - GAP - ww - col * (wMax + GAP);
+    else x = b.x + b.width - ww - 24 - col * (wMax + GAP);
+    w.setBounds({ x: Math.round(x), y: Math.round(y), width: ww, height: wh });
+    y += wh + GAP;
+  }
+  for (const n of notes.filter(n => n.docked === false)) {
+    const w = nwins.get(n.id); if (!w || w.isDestroyed()) continue;
+    if (n.wx != null) w.setBounds({ x: n.wx, y: n.wy, width: n.ww || NOTE_W, height: n.wh || NOTE_H });
+  }
+  placeT = setTimeout(() => { placing = false; }, 400);
+}
+
+function applyVisibility() {
+  const v = visibleNow();
+  for (const w of nwins.values()) {
+    if (w.isDestroyed()) continue;
+    if (v && !w.isVisible()) w.showInactive();
+    else if (!v && w.isVisible()) w.hide();
+  }
+}
+
+/* ---------- 메인 화면 ↔ 프로그램 ---------- */
+ipcMain.on('win', (e, c) => {
+  if (!mainReady()) return;
+  if (c === 'min') win.minimize();
+  else if (c === 'max') win.isMaximized() ? win.unmaximize() : win.maximize();
+  else if (c === 'close') win.close();
+});
+ipcMain.handle('win:get', () => ({ max: mainReady() && win.isMaximized() }));
+
+ipcMain.on('notes:sync', (e, d) => {
+  if (!d) return;
+  notes = Array.isArray(d.notes) ? d.notes : [];
+  notesOn = d.show !== false;
+  reconcile();
+  if (d.focus) {
+    const w = nwins.get(d.focus);
+    if (w && !w.isDestroyed()) setTimeout(() => { if (visibleNow()) { w.show(); w.focus(); w.webContents.send('note:focus'); } }, 250);
+  }
+});
+
+// 메모 창에서 온 것 → 메인 화면으로 넘김 (메인 화면이 저장하고 다시 보내 줌)
+ipcMain.on('note:edit', (e, d) => {
+  const n = notes.find(x => x.id === d.id); if (n) Object.assign(n, d.patch);
+  if (mainReady()) win.webContents.send('note:edit', d);
+});
+ipcMain.on('note:cmd', (e, d) => {
+  if (d.cmd === 'hideAll') { notesOn = false; applyVisibility(); if (mainReady()) win.webContents.send('notes:shown', false); return; }
+  if (d.cmd === 'drag-end') { layoutNotes(); return; }
+  if (mainReady()) win.webContents.send('note:cmd', d);
+});
+ipcMain.on('note:ready', (e, id) => { const n = notes.find(x => x.id === id); if (n) sendData(n); });
+
+/* ---------- 시작 ---------- */
+app.on('second-instance', show);
+app.whenReady().then(() => {
+  session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(['notifications', 'clipboard-sanitized-write', 'clipboard-read'].includes(perm)));
+  session.defaultSession.setPermissionCheckHandler((wc, perm) => ['notifications', 'clipboard-sanitized-write'].includes(perm));
+  createWindow();
+  setTimeout(() => checkUpdate(false), 8000);
+  setInterval(() => checkUpdate(false), 6 * 3600e3);
+  tray = new Tray(icon.resize({ width: 16, height: 16 }));
+  tray.setToolTip('Diary');
+  const startup = () => app.getLoginItemSettings().openAtLogin;
+  const menu = () => Menu.buildFromTemplate([
+    { label: 'Diary 열기', click: show },
+    { label: '업데이트 확인', click: () => { show(); checkUpdate(true); } },
+    { label: '포스트잇 보이기/숨기기', click: () => { notesOn = !notesOn; applyVisibility(); if (mainReady()) win.webContents.send('notes:shown', notesOn); } },
+    { label: '윈도우 시작할 때 같이 켜기', type: 'checkbox', checked: startup(), click: m => { app.setLoginItemSettings({ openAtLogin: m.checked, args: ['--hidden'] }); tray.setContextMenu(menu()); } },
+    { type: 'separator' },
+    { label: '완전히 끄기', click: () => { quitting = true; app.quit(); } }
+  ]);
+  tray.setContextMenu(menu());
+  tray.on('click', show);
+});
+app.on('before-quit', () => { quitting = true; });
+app.on('window-all-closed', () => {});

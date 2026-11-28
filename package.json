@@ -1,0 +1,16 @@
+{
+  "name": "diary",
+  "productName": "Diary",
+  "version": "2.4.0",
+  "description": "Diary — 마감 다이어리",
+  "main": "main.js",
+  "author": "me",
+  "scripts": {
+    "start": "electron .",
+    "update": "node tools/make-update.js"
+  },
+  "private": true,
+  "devDependencies": {
+    "electron": "39.2.7"
+  }
+}
