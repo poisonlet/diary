@@ -1,7 +1,7 @@
 {
- "version": "2.4.0",
+ "version": "2.5.0",
  "shell": "2.4.0",
- "notes": "프로그램 안에서 업데이트할 수 있어요",
+ "notes": "말런·로망 화면(호감도·뒷이야기·옷장·배지·주간 편지), 지금 하나만, 레퍼런스 보드, 한 해 픽셀 잔디, 월말 리포트, 휴대폰 위젯 보기가 생겼어요.",
  "date": "2026-11-28",
  "files": [
   {
@@ -895,6 +895,56 @@
    "sha256": "5728ba7a616d9d36babfa20cb4517708e0cb89d80b6a1a279aaae4051dc79a6a"
   },
   {
+   "path": "img/wear/bow.png",
+   "size": 170,
+   "sha256": "b1ce15bf239de652154676d980683a1ee7ad019a100e13cea34422190e0449b9"
+  },
+  {
+   "path": "img/wear/earmuff.png",
+   "size": 157,
+   "sha256": "66db1eed586891dd0cf29039bf0085385a03066e7399dddc68fa91557391b6b1"
+  },
+  {
+   "path": "img/wear/flower.png",
+   "size": 231,
+   "sha256": "40cd146354107c360c92c92930cf0efaf2a30aa4d8b1031b794e96006b9eaa9f"
+  },
+  {
+   "path": "img/wear/glasses.png",
+   "size": 156,
+   "sha256": "4b64ef32d3116ad87efc93f1ff6ed1eb83a575a8d3fefb18efc636f45fa71915"
+  },
+  {
+   "path": "img/wear/holly.png",
+   "size": 186,
+   "sha256": "96ef43a6ad0f2d2ee90de3d099390924dbe0b18a97cc4d162ffb5c95e2e0a610"
+  },
+  {
+   "path": "img/wear/party.png",
+   "size": 199,
+   "sha256": "e4655f234c145d75ad4bcc8a3a572b0790b3ddcc14b2a50c90582bacb56d0264"
+  },
+  {
+   "path": "img/wear/santa.png",
+   "size": 226,
+   "sha256": "d48270bb71c3b958babe73e151a0f7c08739c4fa9d1ad3ec77e0e7afd2686c11"
+  },
+  {
+   "path": "img/wear/scarf-g.png",
+   "size": 184,
+   "sha256": "d96b72bc515f1fbff6f18321bec28f5939ee1296e944f7b5bfcfdc4c3ed6647d"
+  },
+  {
+   "path": "img/wear/scarf-p.png",
+   "size": 179,
+   "sha256": "1edac5de4a6beff8ce1d6fe6c9fe978fb9361efbae3567014f9c68a37a422cae"
+  },
+  {
+   "path": "img/wear/snowpin.png",
+   "size": 119,
+   "sha256": "838a1db12a91e81b0f40b8323940b9478b5d7d6e086d7a61d9565b6e88a8f202"
+  },
+  {
    "path": "img/witch-c.png",
    "size": 3037,
    "sha256": "dbddeaebe54e0223472c5326af7f86e0a969ea26461beee9c048a14f667503a7"
@@ -906,8 +956,8 @@
   },
   {
    "path": "index.html",
-   "size": 321990,
-   "sha256": "71ede0de2ac9b293143026b15afb1495784b76388791a1c92d7f5d459a806238"
+   "size": 376325,
+   "sha256": "4fd6656452a9bb5de9e8e113586e03742d82d00469bc40d2c08431c54557d6e3"
   },
   {
    "path": "js/confetti.js",
@@ -943,6 +993,11 @@
    "path": "js/paper-shaders.js",
    "size": 74293,
    "sha256": "a615dd0e352c4e5764320e188cb11b563e2fa13dec1ceb822f8833390850e65d"
+  },
+  {
+   "path": "js/report-assets.js",
+   "size": 386191,
+   "sha256": "c1f7791cfeede6cf1f79e70766869fbfa63f718fd01d10b13ce71b8781da411e"
   },
   {
    "path": "js/rough-notation.js",
