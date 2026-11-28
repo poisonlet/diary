@@ -1694,6 +1694,12 @@ html body.glass.pix .mtd .ck{width:13px;height:13px;min-width:13px;pointer-event
 html body.glass.pix .mtd .ck svg{width:10px;height:10px}
 .mtd .mtm{font:400 10px var(--t);color:var(--mo);padding-left:18px}
 .mtd.other{opacity:.5}
+
+/* v10: 프로그램 제목줄 아래로 창 내리기 */
+body.inapp .side{top:48px}
+body.inapp .mbg{top:48px;padding-top:12px}
+body.inapp .modal{max-height:calc(100vh - 48px - 28px)}
+body.inapp .cmdbg{top:48px}
 </style>
 </head>
 <body class="glass pix">
@@ -3005,7 +3011,7 @@ document.addEventListener('keydown',e=>{
   if(e.key==='m'||e.key==='M'){act({dataset:{act:'rail'}});return}}
  if(ui.deco&&ui.selStk&&(e.key==='Delete'||e.key==='Backspace')&&!typing){D.p[pageKey()]=(D.p[pageKey()]||[]).filter(s=>s.id!==ui.selStk);ui.selStk=null;saveDeco();renderStickers()}
  if(e.target.id==='island'&&(e.key==='Enter'||e.key===' ')){e.preventDefault();island.open=!island.open;island.draw(true);return}
- const t=e.target;if(e.key!=='Enter'||!t.dataset||!t.dataset.add||e.isComposing)return;const v=t.value.trim();if(!v)return;e.preventDefault();const k=t.dataset.k;const it={id:uid(),title:v,date:k,done:false};S.todos.push(it);ui.fresh=it.id;save();render();if(sidePanel.open)sidePanel(sidePanel.open);const n=$(`[data-add="daytodo"][data-k="${k}"]`);if(n)n.focus()});
+ const t=e.target;if(e.key!=='Enter'||!t.dataset||!t.dataset.add||e.isComposing)return;const v=t.value.trim();if(!v)return;e.preventDefault();t.value='';const k=t.dataset.k;const it={id:uid(),title:v,date:k,done:false};S.todos.push(it);ui.fresh=it.id;save();render();if(sidePanel.open)sidePanel(sidePanel.open);const n=$(`[data-add="daytodo"][data-k="${k}"]`);if(n)n.focus()});
 document.addEventListener('input',e=>{const t=e.target;
  if(t.dataset.memo){const n=S.notes.find(x=>x.id===t.dataset.memo);if(n){n[t.dataset.f]=t.value;n.u=Date.now();delete n.sample;save();autosize(t)}}
  else if(t.dataset.fee){const p=S.projects.find(x=>x.id===t.dataset.fee);if(p){p.fee=+t.value||0;save()}}});
@@ -3098,6 +3104,14 @@ function wxTalk(kind){if(!$('#tb1'))return;const v=talkCtx().v;playTalk(pick(wxP
 {const _r=render;render=function(){const x=_r.apply(this,arguments);try{applySky()}catch(_){}return x}}
 setInterval(()=>{const t=todNow(),w=wxNow();if(t!==SKY.t||w!==SKY.w)applySky()},30000);
 
+
+/* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
+document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
+ const it={id:uid(),title:v,date:t.dataset.k,done:false};S.todos.push(it);ui.fresh=it.id;save();island.flash('할 일을 저장했어요');
+ clearTimeout(window.__tdR);window.__tdR=setTimeout(()=>{const ae=document.activeElement,isTd=ae&&ae.dataset&&ae.dataset.add==='daytodo';
+  if(ae&&!isTd&&(ae.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)))return;
+  const k=isTd?ae.dataset.k:null,val=isTd?ae.value:'',inSide=isTd&&!!ae.closest('.side');window.__tdSkip=isTd;try{render();if(sidePanel.open)sidePanel(sidePanel.open)}finally{window.__tdSkip=false}
+  if(isTd){const n=$((inSide?'.side ':'')+`[data-add="daytodo"][data-k="${k}"]`);if(n){n.value=val;n.focus();try{n.setSelectionRange(val.length,val.length)}catch(_){}}}},220)});
 initApp();initUpd();progressCheck(true);applyPrefs();render(true);setTimeout(checkLetter,2500);setInterval(()=>{if(new Date().getMinutes()===0)checkLetter()},60000);setInterval(tick,1000);tick();checkAlerts();initCloud();initAI();initVoice();notif.init();
 if(rolled)setTimeout(()=>island.flash(`어제까지 못 한 할 일 ${rolled}개를 오늘로 옮겼어요`),900);
 }
