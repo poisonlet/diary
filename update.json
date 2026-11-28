@@ -1,7 +1,7 @@
 {
- "version": "2.6.3",
+ "version": "2.7.0",
  "shell": "2.4.0",
- "notes": "먼슬리 옆 창과 등록 창이 프로그램 제목줄에 가려지지 않아요. 할 일을 적고 Enter 없이 다른 곳을 눌러도 저장돼요.",
+ "notes": "비 오면 말런·로망이 우산을, 눈 오면 눈사람·눈꽃 지팡이를 들어요. 말런은 빗자루를 타고 개구리와 놀고, 로망은 요술 지팡이를 휘두르고 비눗방울을 타요. 무대 오른쪽 위 버튼으로 직접 시킬 수도 있어요.",
  "date": "2026-11-28",
  "files": [
   {
@@ -503,6 +503,56 @@
    "path": "img/pink.png",
    "size": 3282,
    "sha256": "23a5d06fd9b85330264bd076ede2f78cb09e0f453852fb0d982f9b485b9eb4e5"
+  },
+  {
+   "path": "img/prop/broom.png",
+   "size": 273,
+   "sha256": "8d2d2ab910e91edfa3face22a9bb08f1df993e5bb219b1c330f740e5ee82e3f0"
+  },
+  {
+   "path": "img/prop/bubble.png",
+   "size": 649,
+   "sha256": "60ea8ccee4e01b0ef41b58467c757318db85f72914bd6696ef97abf29fba8eb5"
+  },
+  {
+   "path": "img/prop/frog.png",
+   "size": 276,
+   "sha256": "014ad298eb4dc91f808378bb05086fc1deb35a3f8c6dae199a22578dc3e66c9e"
+  },
+  {
+   "path": "img/prop/snowcap-s.png",
+   "size": 128,
+   "sha256": "2f732dcd771d2f674c9c29d4ad95983ce6203c62dde0cef9aa257b1e83ffe6b0"
+  },
+  {
+   "path": "img/prop/snowcap.png",
+   "size": 159,
+   "sha256": "87b820ebf2f12f57cddc376f9ae8fa0850888ff65fbf1d4cc308fbcac79ed4cf"
+  },
+  {
+   "path": "img/prop/snowman.png",
+   "size": 406,
+   "sha256": "b23e4ad3baffe6e40906d46a622fa7337f47aea55b4c3598f9eece8b4407e983"
+  },
+  {
+   "path": "img/prop/umb-g.png",
+   "size": 532,
+   "sha256": "c938ae8ee06d34ff5fcd9bac6bf227a47121604151b63a591151bfd4d983eeb0"
+  },
+  {
+   "path": "img/prop/umb-p.png",
+   "size": 522,
+   "sha256": "bc118e63cd7c52e210bfde0657cf27debee31368fa93232bf732a44fb304975d"
+  },
+  {
+   "path": "img/prop/wand-snow.png",
+   "size": 263,
+   "sha256": "19850c951f19843ef5a9cf71af4be843c9cf6d4f9360590970cf37fb2b19aa6c"
+  },
+  {
+   "path": "img/prop/wand-star.png",
+   "size": 270,
+   "sha256": "ed5cdd0102c0ffcbe5e4c5fce06db6bf3b58a75d123d70fc1bdb93fd0000dd2e"
   },
   {
    "path": "img/px/alarm-clock.png",
@@ -1096,8 +1146,8 @@
   },
   {
    "path": "index.html",
-   "size": 397165,
-   "sha256": "55d8523d042e850fda0e3b3395b5224aef99e64366cef0889bd4e5721e2485f3"
+   "size": 407478,
+   "sha256": "709aaad40b3f28ae8f14e45b34f8ddf26c6c6c9297f33f95a94e288fcaf63b0a"
   },
   {
    "path": "js/confetti.js",
