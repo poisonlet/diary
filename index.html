@@ -2740,7 +2740,9 @@ async function makeReport(ym0){const s=monthStats(ym0);try{await document.fonts.
  g.textAlign='center';g.fillStyle='#736954';g.font=F1(20,400);g.fillText('DIARY · 말런과 로망의 마감 다이어리',W/2,H-62);
  return c.toDataURL('image/png')}
 async function openReport(){const ym0=ui.month||ym(T());island.think('리포트를 그리는 중…');const d=await makeReport(ym0);island.ai=null;island.draw(true);
- modal(`${ym0.replace('-','년 ')}월 리포트`,`<img src="${d}" alt="월말 리포트" style="width:100%;height:auto;display:block;image-rendering:auto;box-shadow:0 0 0 3px #534f4c"><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button><a class="btn r" href="${d}" download="Diary-${ym0}-리포트.png">${ic('image-square',15)} 이미지로 저장</a></div>`)}
+ modal(`${ym0.replace('-','년 ')}월 리포트`,`<img src="${d}" alt="월말 리포트" style="width:100%;height:auto;display:block;image-rendering:auto;box-shadow:0 0 0 3px #534f4c"><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button><button type="button" class="btn r" id="repSave">${ic('image-square',15)} 이미지로 저장</button></div>`,m=>{$('#repSave',m).onclick=async()=>{const fn=`Diary-${ym0}-리포트.png`;
+  try{if(window.claude&&claude.use){const dl=await claude.use('downloads');if(dl){const blob=await (await fetch(d)).blob();await dl.save({filename:fn,data:blob});island.flash('리포트를 저장했어요');return}}}catch(e){if(e&&e.name!=='TypeError'){island.flash('저장을 취소했어요');return}}
+  const a=document.createElement('a');a.href=d;a.download=fn;document.body.appendChild(a);a.click();a.remove();island.flash('리포트를 저장했어요')}})}
 
 /* --- 휴대폰 위젯 보기 (폭이 좁은 화면 기본) --- */
 const isPhone=()=>innerWidth<=560;
