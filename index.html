@@ -1684,6 +1684,16 @@ html body.glass.pix[data-wx=snow] .stage .ground{background:linear-gradient(var(
 html body.glass.pix[data-wx=snow] .stage .ground::before{background:linear-gradient(90deg,var(--pp) 0 4px,transparent 4px 8px) 0 0/12px 4px repeat-x}
 html body.glass.pix[data-wx=snow][data-tod=night] .stage .ground{background:linear-gradient(var(--sg) 0 4px,var(--ol) 4px 6px,var(--br) 6px 100%)}
 html body.glass.pix[data-tod=night] .stage .bbl{opacity:.6}
+
+/* v9: 먼슬리 할 일 */
+.mtd{position:relative;z-index:2;display:flex;flex-direction:column;gap:3px;padding:3px 5px 0;min-width:0;pointer-events:none}
+.mtd .mt{display:flex;align-items:center;gap:5px;min-width:0;font:400 11px/1.35 var(--t);color:var(--dk)}
+.mtd .mt span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mtd .mt.done span{text-decoration:line-through;color:var(--ol)}
+html body.glass.pix .mtd .ck{width:13px;height:13px;min-width:13px;pointer-events:auto;cursor:pointer;box-shadow:0 0 0 2px var(--g),inset 1px 1px 0 var(--sa)}
+html body.glass.pix .mtd .ck svg{width:10px;height:10px}
+.mtd .mtm{font:400 10px var(--t);color:var(--mo);padding-left:18px}
+.mtd.other{opacity:.5}
 </style>
 </head>
 <body class="glass pix">
@@ -2061,7 +2071,10 @@ function weekHTML(ws,curM){const t=T(),we=add(ws,6),days=[...Array(7)].map((_,i)
   if(it.kind==='p')return`<button type="button" class="bar span proj ${it.cl?'cl':''} ${it.cr?'cr':''}" style="grid-column:${it.a+1}/span ${it.b-it.a+1};grid-row:${it.L+2};--c:${esc(it.c)}" data-act="goproj" data-id="${esc(x.id)}">${esc(x.title)}${!it.cr?' <span class="end">· 마감</span>':''}</button>`;
   return`<button type="button" class="bar ${span?'span':''} ${it.cl?'cl':''} ${it.cr?'cr':''} ${x.done?'done':''} ${ym(it.s)!==curM&&ym(it.e)!==curM?'other':''}" style="grid-column:${it.a+1}/span ${it.b-it.a+1};grid-row:${it.L+2};--c:${esc(it.c)}" data-act="editev" data-id="${esc(x.id)}" data-ev="${esc(x.id)}">${x.time&&!it.cl?`<span class="tm">${esc(x.time)}</span>`:''}${esc(x.title)}</button>`}).join('');
  const more=hidden.map((n,i)=>n?`<span class="more" style="grid-column:${i+1};grid-row:${MAXL+2}">+${n}개 더</span>`:'').join('');
- return`<div class="wrow"><div class="wbg">${bg}</div>${nums}${bars}${more}</div>`}
+ const MT=3,rowOf=i=>{if(hidden[i])return MAXL+3;let m=-1;items.forEach(it=>{if(it.L>=0&&it.a<=i&&it.b>=i&&it.L>m)m=it.L});return m+3};
+ const mtds=days.map((k,i)=>{const TR=rowOf(i),tds=S.todos.filter(x=>x.date===k).sort((a,b)=>(a.done|0)-(b.done|0));if(!tds.length)return'';const sh=tds.slice(0,MT);
+  return`<div class="mtd ${ym(k)!==curM?'other':''}" style="grid-column:${i+1};grid-row:${TR}">${sh.map(x=>`<div class="mt ${x.done?'done':''}">${ck(x.done,'tdone',x.id)}<span>${esc(x.title)}</span></div>`).join('')}${tds.length>MT?`<span class="mtm">할 일 +${tds.length-MT}</span>`:''}</div>`}).join('');
+ return`<div class="wrow"><div class="wbg">${bg}</div>${nums}${bars}${more}${mtds}</div>`}
 function phraseLetters(curM){const out={},phr=S.phrases[curM];if(phr&&phr.text){let k=phr.start||`${curM}-01`;for(const ch of[...phr.text]){if(ym(k)!==curM)break;if(ch!==' ')out[k]=ch;k=add(k,1)}}return out}
 function vMonth(){
  const[y,m]=ui.month.split('-').map(Number),first=new Date(y,m-1,1),off=(first.getDay()-S.prefs.ws+7)%7,days=new Date(y,m,0).getDate(),weeks=Math.ceil((off+days)/7),ws0=add(`${y}-${pad(m)}-01`,-off);
