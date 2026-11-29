@@ -2172,6 +2172,53 @@ html body.glass.pix .stage,html body.glass.pix .fscene,html body.glass.pix .gsta
 html body.glass.pix.dk-stage .dks .stage{aspect-ratio:auto;flex:1;height:auto!important}
 html body.glass.pix .stage .ground{display:none!important}
 html body.glass.pix .stage.house .hroom{left:0!important;transform:none!important;width:100%!important;height:100%!important}
+
+/* v4.0 서체 · 이펙트 · 창 고정 · 아이콘 · 대사 기록 · 꽃비 */
+@font-face{font-family:'MabinogiClassicR';src:url(font/mabinogiclassicr-normal.woff2) format('woff2');font-display:swap}
+html body,html body *{font-family:'MabinogiClassicR','Galmuri11','Galmuri9',sans-serif!important}
+html body .stage .sst{display:none!important}
+@keyframes fxU256{from{translate:0 0}to{translate:0 -256px}}@keyframes fxU320{from{translate:0 0}to{translate:0 -320px}}@keyframes fxU384{from{translate:0 0}to{translate:0 -384px}}@keyframes fxU512{from{translate:0 0}to{translate:0 -512px}}
+@keyframes fxD256{from{translate:0 0}to{translate:0 256px}}@keyframes fxD320{from{translate:0 0}to{translate:0 320px}}@keyframes fxD384{from{translate:0 0}to{translate:0 384px}}@keyframes fxD512{from{translate:0 0}to{translate:0 512px}}
+@keyframes fxDg320{from{translate:0 0}to{translate:-320px 640px}}
+@keyframes fxSw{from{transform:translateX(-7px)}to{transform:translateX(7px)}}@keyframes fxSw2{from{transform:translateX(-18px)}to{transform:translateX(18px)}}
+@keyframes fxTw{0%,100%{opacity:.25}50%{opacity:1}}
+html body .dustfx::before,html body .dustfx::after,html body .dustfx .d3{content:"";position:absolute;left:-24px;right:-24px;top:0;image-rendering:pixelated;pointer-events:none;will-change:translate,transform}
+html body .dustfx::before{bottom:-256px;background:url(img/fx/dustA.png) 0 0/256px 256px;opacity:.8;animation:fxU256 18s linear infinite,fxSw 5s ease-in-out infinite alternate}
+html body .dustfx::after{bottom:-384px;background:url(img/fx/dustB.png) 40px 70px/384px 384px;opacity:.7;animation:fxU384 27s linear infinite,fxSw 7s ease-in-out infinite alternate-reverse}
+html body .dustfx .d3{bottom:-512px;background:url(img/fx/dustC.png) 0 0/512px 512px;animation:fxU512 40s linear infinite,fxTw 3.2s ease-in-out infinite}
+html body[data-tod=night] .dustfx::before{background-image:url(img/fx/dustA-n.png)}html body[data-tod=night] .dustfx::after{background-image:url(img/fx/dustB-n.png)}html body[data-tod=night] .dustfx .d3{background-image:url(img/fx/dustC-n.png)}
+html body .h-m .dustfx::before{background:url(img/fx/bubG.png) 0 0/320px 320px;bottom:-320px;opacity:.85;animation:fxU320 11s linear infinite,fxSw 2.6s ease-in-out infinite alternate}
+html body .h-m .dustfx::after{background:url(img/fx/glintG.png) 0 0/384px 384px;bottom:-384px;opacity:.9;animation:fxU384 30s linear infinite,fxTw 2.4s ease-in-out infinite}
+html body .h-m .dustfx .d3{background-image:url(img/fx/dustC-n.png)}
+html body .h-r .dustfx::after{background:url(img/fx/glintR.png) 0 0/384px 384px;bottom:-384px;opacity:1;animation:fxU384 34s linear infinite,fxTw 2s ease-in-out infinite}
+html body .h-r .dustfx::before{opacity:.6}
+html body[data-wx=snow] .wxl::before{background:url(img/fx/snowA.png) 0 0/256px 256px!important;top:-256px!important;left:-24px!important;right:-24px!important;bottom:0!important;opacity:.85;animation:fxD256 11s linear infinite,fxSw 4s ease-in-out infinite alternate!important}
+html body[data-wx=snow] .wxl::after{background:url(img/fx/snowB.png) 50px 20px/320px 320px!important;top:-320px!important;left:-24px!important;right:-24px!important;bottom:0!important;animation:fxD320 8s linear infinite,fxSw2 5s ease-in-out infinite alternate-reverse!important}
+html body[data-wx=snow] .wxl .spl{display:block;top:-512px;left:-30px;right:-30px;bottom:0;height:auto;background:url(img/fx/snowC.png) 0 0/512px 512px;animation:fxD512 10s linear infinite,fxSw2 6.5s ease-in-out infinite alternate}
+html body[data-wx=snow] .wxl .mst{display:block;top:-384px;left:0;right:0;bottom:0;height:auto;opacity:1;background:url(img/fx/snowG.png) 0 0/384px 384px;animation:fxD384 26s linear infinite,fxTw 2.8s ease-in-out infinite}
+html body[data-wx=flower] .wxl{display:block}
+html body[data-wx=flower] .wxl::before{content:"";background:url(img/fx/petA.png) 0 0/320px 320px;top:-640px;left:-20px;right:-340px;bottom:0;animation:fxDg320 16s linear infinite,fxSw 3s ease-in-out infinite alternate}
+html body[data-wx=flower] .wxl::after{content:"";background:url(img/fx/petB.png) 0 0/512px 512px;top:-512px;left:-30px;right:-30px;bottom:0;animation:fxD512 11s linear infinite,fxSw2 3.6s ease-in-out infinite alternate-reverse}
+html body[data-wx=flower] .wxl .spl{display:block;top:-384px;left:-30px;right:-30px;bottom:0;height:auto;background:url(img/fx/petC.png) 0 0/384px 384px;animation:fxD384 14s linear infinite,fxSw2 4.4s ease-in-out infinite alternate}
+html body[data-wx=flower] .stage.house .hwin .wxl{display:block!important}
+body.still .dustfx::before,body.still .dustfx::after,body.still .dustfx .d3,body.still .wxl::before,body.still .wxl::after,body.still .wxl .spl,body.still .wxl .mst{animation:none!important}
+html body .stage.h-m .chw>img:not(.emo):not(.blush){filter:brightness(1.1) sepia(.28) hue-rotate(68deg) saturate(1.3) drop-shadow(0 0 6px rgba(152,221,156,.65))!important}
+html:has(body.dk-stage),html body.dk-stage{overflow:hidden!important;height:100vh!important}
+html body.dk-stage #wbar{position:sticky;top:0;z-index:60}
+html body.dk-stage .dks{height:calc(100vh - 52px)!important;min-height:0!important;overflow:hidden!important}
+html body.dk-stage .dks>*:not(.stage){flex-shrink:0}
+html body.dk-stage .dkshd{flex-wrap:nowrap!important;white-space:nowrap;overflow:hidden;min-height:30px}
+html body.dk-stage .dks .stage{min-height:120px!important}
+html body .cacts.chips{display:flex;flex-wrap:wrap;gap:5px;position:static}
+html body .chip,html body .htool .cacts .chip,html body .cacts .chip{display:inline-flex!important;align-items:center;gap:4px;width:auto!important;height:26px!important;padding:0 9px 0 6px!important;margin:0;border:0!important;border-radius:0;background:var(--c1)!important;color:var(--c3)!important;font-size:12px;line-height:1;box-shadow:inset 0 0 0 2px var(--c2),0 2px 0 var(--c2)!important;cursor:pointer}
+html body .chip img{width:16px!important;height:16px!important;image-rendering:pixelated;margin:0!important}
+html body .chip.g{--c1:#6fbf8c;--c2:#2f6b4f;--c3:#fffcf2}html body .chip.p{--c1:#f7a0b4;--c2:#c0506f;--c3:#fffcf2}html body .chip.c{--c1:#fff2d8;--c2:#c79a5a;--c3:#6b4a2e}html body .chip.b{--c1:#cfe6fb;--c2:#5f8fbf;--c3:#2f4f6f}
+html body .chip:hover{filter:brightness(1.07)}html body .chip:active{transform:translateY(1px);box-shadow:inset 0 0 0 2px var(--c2)!important}
+.tlog{max-height:56vh;overflow:auto;display:flex;flex-direction:column;gap:6px;padding:2px}
+.tlog .tl{display:grid;grid-template-columns:44px 1fr auto;gap:8px;align-items:start;padding:7px 9px;background:#fffaf2;box-shadow:inset 3px 0 0 var(--bc)}
+.tlog .tl.m{--bc:#6fbf8c}.tlog .tl.r{--bc:#f7a0b4}
+.tlog .tl b{font-size:12px;color:var(--bc)}.tlog .tl span{font-size:13px;line-height:1.5}.tlog .tl i{font-style:normal;font-size:10px;opacity:.55}
+.tlog .none{padding:20px;text-align:center;opacity:.6}
 </style>
 </head>
 <body class="glass pix">
@@ -2974,9 +3021,9 @@ function playTalk(script,v,snd){const b1=$('#tb1'),b2=$('#tb2');if(!b1||!b2)retu
   const[who,txt0]=script[i],txt=txt0.replace(/\{(\w+)\}/g,(_,k)=>v&&v[k]!=null?v[k]:''),me=who==='m'?B1:B2,ot=who==='m'?B2:B1,ch=$(who==='m'?'.stage .ch1':'.stage .ch2');
   ot.classList.remove('on');me.textContent=txt;me.classList.remove('on');void me.offsetWidth;me.classList.add('on');
   if(ch){ch.classList.remove('jmp','lean');void ch.offsetWidth;ch.classList.add(i%2?'lean':'jmp')}
-  if(snd&&i===0)try{sfx(who==='m'?'blip':'pop')}catch(e){}
+  if(snd)try{chVoice(who,txt)}catch(e){}
   if(/고맙|칭찬|대단|좋아|기념일|반짝|화이팅/.test(txt)&&i===script.length-1)heartFx();
-  i++;talkT=setTimeout(step,Math.min(4200,1400+txt.length*55))};step()}
+  i++;talkT=setTimeout(step,Math.min(6800,2500+txt.length*80))};step()}
 function heartFx(){const h=$('#heartfx');if(!h||!motion())return;h.classList.remove('on');void h.offsetWidth;h.classList.add('on')}
 function startTalk(force){if(!$('#tb1')||(talkBusy&&!force))return;const{pool,v}=talkCtx();playTalk(pool[Math.floor(Math.random()*pool.length)],v)}
 function talkLoop(){clearInterval(talkIdle);talkIdle=setInterval(()=>{if(document.hidden||!$('#tb1')||talkBusy)return;if(Math.random()<.55)startTalk()},9000);setTimeout(()=>startTalk(),1800)}
@@ -4047,9 +4094,9 @@ playTalk=function(script,v,snd){const b1=$('#tb1'),b2=$('#tb2');if(!b1||!b2)retu
   ot.classList.remove('on');me.textContent=txt;me.classList.remove('on');void me.offsetWidth;me.classList.add('on');
   if(ch&&!emo){ch.classList.remove('jmp','lean');void ch.offsetWidth;ch.classList.add(i%2?'lean':'jmp')}
   emote(who,emo,ch);
-  if(snd&&i===0)try{sfx(who==='m'?'blip':'pop')}catch(e){}
+  if(snd)try{chVoice(who,txt)}catch(e){}
   if(emo==='love'&&i===script.length-1)heartFx();
-  i++;talkT=setTimeout(step,Math.min(4200,1400+txt.length*55))};step()};
+  i++;talkT=setTimeout(step,Math.min(6800,2500+txt.length*80))};step()};
 /* 상황별 30개씩 붙이기 */
 TALK.any.push(...T30P('idle'));TALK.dl.push(...T30P('dl'));TALKX.rain.push(...T30P('rain'));TALKX.snow.push(...T30P('snow'));TALKX.clear=T30P('clear');
 for(const k of['broom','frog','wand','bubble'])ACTX[k].push(...T30P(k));
@@ -4546,6 +4593,54 @@ HOUSE2.r.spots=[['mirror','거울 보기',[84,25,9,30]],['wardrobe','옷 고르�
  const _a=applySky;applySky=function(){const r=_a.apply(this,arguments);upd();return r};
  const _r=render;render=function(){const r=_r.apply(this,arguments);upd();return r};
  setTimeout(upd,300)}
+
+/* v4.0 말소리: 말런은 낮고 둔하게, 로망은 보글보글 거품 */
+function chVoice(who,txt){if(S.prefs.sfx===false)return;try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const n=Math.min(6,Math.max(2,Math.round((txt||'').length/7)));let t=AC.currentTime+.02;
+ for(let i=0;i<n;i++){const o=AC.createOscillator(),g=AC.createGain();
+  if(who==='m'){const f=100+Math.random()*38;o.type='triangle';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*.82,t+.13);const lp=AC.createBiquadFilter();lp.type='lowpass';lp.frequency.value=480;o.connect(lp);lp.connect(g);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.2,t+.02);g.gain.exponentialRampToValueAtTime(.001,t+.15);o.start(t);o.stop(t+.17);t+=.13+Math.random()*.05}
+  else{const f=380+Math.random()*220;o.type='sine';o.frequency.setValueAtTime(f,t);o.frequency.exponentialRampToValueAtTime(f*2.8,t+.06);o.connect(g);g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(.13,t+.006);g.gain.exponentialRampToValueAtTime(.001,t+.085);o.start(t);o.stop(t+.1);t+=.075+Math.random()*.06}
+  g.connect(AC.destination)}}catch(_){}}
+/* v4.0 대사 덜 자주 */
+talkLoop=function(){clearInterval(talkIdle);talkIdle=setInterval(()=>{if(document.hidden||!$('#tb1')||talkBusy)return;if(Math.random()<.4)startTalk()},20000);setTimeout(()=>startTalk(),2400)};
+/* v4.0 꽃비 날씨 */
+WXN.flower='꽃비';
+{const _w=wxNow;wxNow=function(d){const o=S.prefs.wx;if(o&&o!=='auto')return o;const r=_w(d);if(r==='clear'){d=d||new Date();const m=d.getMonth()+1,h=wxHash('fl:'+T()+':'+Math.floor(d.getHours()/4));if(h<([3,4,5].includes(m)?.35:.12))return'flower'}return r}}
+{const _t=wxTagHTML;wxTagHTML=function(){const h=_t();return wxNow()==='flower'?h.replace(/img\/px\/[\w-]+\.png/,'img/px/cherry-blossom.png'):h}}
+TALKX.flower=[
+ [['r','꽃잎이 내려요! 말로, 제 머리 위에 떨어진 거 보세요. 왕관 같죠?#love'],['m','…잘 어울립니다.#shy']],
+ [['m','꽃비네요. 작업 끝나면 같이 걸어요.'],['r','말로가 먼저 산책하자고 한 거예요? 기록해 둘게요.#love'],['m','산책입니다. 그냥 산책.#sweat']],
+ [['r','꽃잎이 저를 따라와요. 인기란 어쩔 수 없나 봐요.'],['m','바람이 그쪽으로 부는 겁니다.']],
+ [['m','어깨에 꽃잎이 붙었어요, 로망.'],['r','떼지 마세요. 말로가 봐 준 거니까 그대로 둘래요.#shy']],
+ [['r','이런 날 원고하면 그림도 분홍빛이 될 거예요.'],['m','한 컷만 하고 창밖 보죠.']],
+ [['m','꽃잎이 찻잔에 떨어졌습니다.'],['r','그럼 꽃차예요. 말로 것도 하나 띄워 줄게요.']],
+ [['r','말로, 꽃잎 잡으면 소원이 이뤄진대요.'],['m','…잡았습니다.#surprise'],['r','무슨 소원 빌었어요? 아, 말하지 마요. 알 것 같으니까.#love']],
+ [['m','바람이 부드럽네요. 오늘은 무리하지 맙시다.'],['r','말로가 그러자면 그래야죠. 오늘만요.']],
+ [['r','꽃비 맞는 제 모습, 그림으로 남겨 줘요.'],['m','이미 마음속엔 남겨 뒀습니다.#shy'],['r','…방금 그 말, 반칙이에요.#shy']],
+ [['m','꽃잎이 길을 덮었어요. 발밑 조심하세요.'],['r','말로 손 잡으면 안 미끄러지겠네요.']]];
+['morn','noon','eve','night'].forEach(t=>{TALKX[t+'-flower']=TALKX[t+'-flower']||[]});
+GL.w_flower=['꽃잎이 내려요. 오늘 원고는 분명 예쁠 거예요.','꽃비 오는 날엔 한 컷 끝내고 창밖 한 번 보기, 약속해요.','꽃잎이 화면에 앉으면 그건 제 응원이에요.','바람이 분홍색이에요. 저처럼요.'];
+/* v4.0 로망 방 새 핫스팟 */
+HOUSE2.r.spots=[['mirror','거울 보기',[29.4,46.7,8.4,19.4]],['wardrobe','옷 고르기',[67,30.6,12,23]],['piano','피아노 치기',[63.4,54,19.7,14]],['tea','티파티',[79,60.6,16,35]],['flower','꽃 꽂기',[35.5,30,5,22]],['bed','낮잠',[13.4,30,15,48]]];
+{const _h=houseHTML;houseHTML=function(k){let h=_h(k);if(k==='r')h=h.replace(/(<i class="hwin" style=")[^"]*/,'$1left:38.4%;top:31.1%;width:23.1%;height:38%');return h}}
+/* v4.0 상단 아이콘: 테마색 칩 */
+{const IC={broom:['broom','빗자루','g','말런 빗자루 태우기'],frog:['frog','개구리','g','말런이랑 개구리 놀기'],wand:['wand','지팡이','p','로망 요술 지팡이'],bubble:['bubble','비눗방울','p','로망 비눗방울 타기'],snowman:['snowman','눈사람','b','같이 눈사람 만들기'],snowfight:['snowball','눈싸움','b','눈싸움하기'],feed:['feed','밥','c','밥 주기'],home:['home','집','c','집에 놀러 가기']};
+ cactsHTML=function(kinds){const ks=kinds.includes('broom')&&wxNow()==='snow'?[...kinds,'snowman','snowfight']:kinds;
+  return`<div class="cacts chips">${ks.filter(k=>IC[k]).map(k=>{const[i,l,c,t]=IC[k];return`<button type="button" class="chip ${c}" data-act="cact" data-k="${k}" title="${t}" aria-label="${t}"><img src="img/ic/${i}.png" alt="">${l}</button>`}).join('')}</div>`};
+ const LB='<button type="button" class="dkbk chip c" data-act="talklog" title="지난 대사 보기"><img src="img/ic/log.png" alt="">대사</button>';
+ const fix=()=>{document.querySelectorAll('[data-act=storylist]:not(.chip),[data-act=letters]:not(.chip),[data-act=giftstory]:not(.chip)').forEach(b=>{const L=b.dataset.act==='letters'?['letter','편지']:['story','이야기'];b.className='dkbk chip c';b.innerHTML=`<img src="img/ic/${L[0]}.png" alt="">${L[1]}`});
+  document.querySelectorAll('[data-act=letters]').forEach(b=>{if(!b.parentElement.querySelector('[data-act=talklog]'))b.insertAdjacentHTML('afterend',LB)})};
+ const _r=render;render=function(){const r=_r.apply(this,arguments);try{fix()}catch(_){}return r};setTimeout(fix,0)}
+/* v4.0 대사 기록 */
+{const KEY='madiary.tlog';let LOG=[];try{LOG=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){}
+ const rec=(w,t)=>{t=(t||'').trim();if(!t)return;const last=LOG[LOG.length-1];if(last&&last.t===t&&Date.now()-last.ts<10000)return;LOG.push({w,t,ts:Date.now()});if(LOG.length>300)LOG=LOG.slice(-300);try{localStorage.setItem(KEY,JSON.stringify(LOG))}catch(_){}};
+ new MutationObserver(ms=>{for(const m of ms){const el=m.target;if(!el.classList||!(el.classList.contains('tb1')||el.classList.contains('tb2')))continue;if(el.classList.contains('on')&&!/(^|\s)on(\s|$)/.test(m.oldValue||''))rec(el.classList.contains('tb1')?'m':'r',el.textContent)}}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+ const _a=act;act=function(el,e){const a=el&&el.dataset&&el.dataset.act;
+  if(a==='talklog'){const rows=LOG.slice().reverse().map(x=>{const d=new Date(x.ts);return`<div class="tl ${x.w}"><b>${x.w==='m'?'말런':'로망'}</b><span>${esc(x.t)}</span><i>${d.getMonth()+1}.${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}</i></div>`}).join('');modal('지난 대사',`<div class="tlog">${rows||'<div class="none">아직 나눈 대사가 없어요.</div>'}</div>`);return}
+  const r=_a.apply(this,arguments);
+  if(a==='wxtalk'&&DWK==='stage'){setTimeout(()=>{const g=document.querySelector('.wxpick');if(g&&!g.querySelector('[data-v=flower]')){const cur=S.prefs.wx||'auto';g.insertAdjacentHTML('beforeend',`<button type="button" class="btn ${cur==='flower'?'r':''}" data-act="wxpick" data-v="flower"><img src="img/px/cherry-blossom.png" alt=""> 꽃비</button>`)}},0)}
+  return r}}
+/* v4.0 빛먼지 3번째 겹 */
+{const f=()=>document.querySelectorAll('.dustfx:not(.df)').forEach(e=>{e.classList.add('df');e.innerHTML='<b class="d3"></b>'});const _r=render;render=function(){const r=_r.apply(this,arguments);try{f()}catch(_){}return r};setTimeout(f,0);setInterval(f,2500)}
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
  const it={id:uid(),title:v,date:t.dataset.k,done:false};S.todos.push(it);ui.fresh=it.id;save();island.flash('할 일을 저장했어요');
