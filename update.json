@@ -1,8 +1,8 @@
 {
- "version": "3.4.2",
+ "version": "3.5.0",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "뒷이야기 창과 위젯 안 창의 여백을 넉넉하게 바꿨어요.",
+ "notes": "눈사람 만들기·눈싸움 대사가 각각 30가지로 늘었어요.",
  "date": "2026-11-29",
  "files": [
   {
@@ -1357,8 +1357,8 @@
   },
   {
    "path": "index.html",
-   "size": 502345,
-   "sha256": "45f056aa2b7033acff124002f0f75ad1e5534802af07c8fb3d2571cd12d6f917"
+   "size": 508566,
+   "sha256": "23f0c9732d2011f3881fee85529726d4f1e5884de3d6a8c4bf3b55355dd90532"
   },
   {
    "path": "js/confetti.js",
