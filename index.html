@@ -1901,6 +1901,66 @@ html body.glass.pix .dkadd input{border:0!important;border-image:none!important;
 .dksw[aria-checked=true] i{background:var(--gr);box-shadow:inset 0 0 0 2px var(--mo)}
 .dksw[aria-checked=true] i::after{left:21px;box-shadow:0 0 0 2px var(--mo)}
 .dkopt{grid-column:2/4;display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
+/* v14: 감정 표현 · 말런·로망 위젯 · 최적화 */
+.chw{transform-origin:50% 100%}
+.chw .emo{position:absolute;z-index:7;width:34%;filter:drop-shadow(0 0 0 #fff5f8) drop-shadow(2px 2px 0 rgba(83,79,76,.25));height:auto;image-rendering:pixelated;pointer-events:none;transform-origin:50% 100%;animation:emoPop 2.6s steps(26) forwards}
+.who-m .emo{left:64%;top:-16%}.who-r .emo{left:66%;top:-12%}
+.who-m .emo-sweat{left:72%;top:30%;width:27%}.who-r .emo-sweat{left:76%;top:36%;width:27%}
+.who-m .emo-tear{left:28%;top:64%;width:12%}.who-r .emo-tear{left:22%;top:64%;width:12%}
+.chw .emo-sleep{animation:emoFloat 2.6s steps(26) forwards}
+@keyframes emoPop{0%{transform:scale(0)}8%{transform:scale(1.3)}14%{transform:scale(1)}80%{transform:scale(1);opacity:1}100%{transform:translateY(-6px);opacity:0}}
+@keyframes emoFloat{0%{transform:translate(0,6px);opacity:0}15%{opacity:1}100%{transform:translate(6px,-14px);opacity:0}}
+.chw .blush{position:absolute;z-index:3;width:17%;height:auto;image-rendering:pixelated;pointer-events:none;animation:blushIn 2.6s steps(10) forwards}
+.who-m .b1{left:30%;top:72%}.who-m .b2{left:57%;top:72%}
+.who-r .b1{left:22%;top:68%}.who-r .b2{left:63%;top:68%}
+@keyframes blushIn{0%{opacity:0}12%,85%{opacity:1}100%{opacity:0}}
+.chw.e-joy:not(.ride):not(.bubon),.chw.e-love:not(.ride):not(.bubon){animation:eHop .7s steps(7) 2!important}
+.chw.e-surprise:not(.ride):not(.bubon),.chw.e-idea:not(.ride):not(.bubon),.chw.e-boom:not(.ride):not(.bubon){animation:eJump .5s steps(5)!important}
+.chw.e-sweat:not(.ride):not(.bubon){animation:eShake .3s steps(3) 4!important}
+.chw.e-angry:not(.ride):not(.bubon){animation:eShake .18s steps(2) 8!important}
+.chw.e-shy:not(.ride):not(.bubon){animation:eShy 1.3s steps(6) 2!important}
+.chw.e-music:not(.ride):not(.bubon),.chw.e-dizzy:not(.ride):not(.bubon){animation:eSway .9s steps(6) 3!important}
+.chw.e-sleep:not(.ride):not(.bubon){animation:eNod 2.6s steps(10)!important}
+.chw.e-tear:not(.ride):not(.bubon){animation:eSad 2.6s steps(8)!important}
+.chw.e-question:not(.ride):not(.bubon){animation:eTilt 1.2s steps(4)!important}
+@keyframes eHop{50%{transform:translateY(-9px)}}
+@keyframes eJump{40%{transform:translateY(-14px)}70%{transform:translateY(-4px)}}
+@keyframes eShake{33%{transform:translateX(-2px)}66%{transform:translateX(2px)}}
+@keyframes eShy{50%{transform:translateX(-3px) rotate(-3deg)}}
+@keyframes eSway{25%{transform:rotate(-4deg)}75%{transform:rotate(4deg)}}
+@keyframes eNod{30%,70%{transform:translateY(3px) rotate(2deg)}}
+@keyframes eSad{20%,80%{transform:translateY(4px) scaleY(.97)}}
+@keyframes eTilt{30%,80%{transform:rotate(-6deg)}}
+body.still .chw .emo,body.still .chw .blush{animation-duration:0s;animation:none}
+/* 말런·로망 위젯 창 */
+body.dk-stage .layout{padding:0!important;max-width:none!important}
+body.dk-stage #view,body.dk-stage .page{padding:0!important;margin:0!important}
+.dks{margin:0 8px 8px;border:11px solid transparent;border-image:url(img/ui/fr-pink.png) 11 round;background:var(--pp) padding-box;box-shadow:4px 5px 0 rgba(83,79,76,.22);display:flex;flex-direction:column;gap:6px;padding:4px 6px 6px;height:calc(100vh - 52px);box-sizing:border-box}
+.dkshd{display:flex;align-items:center;gap:8px;flex-wrap:nowrap;min-width:0}
+.dkshd .hdate{font:700 14px 'Galmuri11';color:var(--fo);white-space:nowrap}
+.dkshd .wxtag{position:static;padding:3px 6px 3px 4px}
+.dkshd .cacts{position:static;gap:3px}
+.dkshd .cacts button{width:22px;height:22px}.dkshd .cacts img{width:16px;height:16px}
+.dkshd .hlv{margin-left:auto;font:700 10px 'Galmuri11';color:var(--wi);background:var(--pk);padding:3px 7px;box-shadow:0 0 0 2px var(--ro);white-space:nowrap}
+html body.glass.pix.dk-stage .dks .stage{flex:1;min-height:0!important;margin:0}
+/* 최적화: 비·눈은 화면 합성으로만 움직이게 */
+body[data-wx=rain] .wxl,body[data-wx=snow] .wxl{background:none!important;animation:none!important}
+.wxl::before,.wxl::after{content:"";position:absolute;left:0;top:-96px;right:-96px;bottom:0;will-change:transform;image-rendering:pixelated;background-position:0 0}
+body[data-wx=rain] .wxl::before{background:url(img/sky/rain1.png) 0 0/96px 96px;animation:wxT1 .6s steps(8) infinite}
+body[data-wx=rain] .wxl::after{background:url(img/sky/rain2.png) 40px 20px/96px 96px;animation:wxT1 .9s steps(8) infinite}
+body[data-wx=snow] .wxl::before{background:url(img/sky/snow1.png) 0 0/96px 96px;animation:wxT2 6s steps(48) infinite}
+body[data-wx=snow] .wxl::after{background:url(img/sky/snow2.png) 30px 10px/96px 96px;animation:wxT2 9s steps(72) infinite}
+@keyframes wxT1{from{transform:translate(0,0)}to{transform:translate(-48px,96px)}}
+@keyframes wxT2{from{transform:translate(0,0)}to{transform:translate(0,96px)}}
+/* 최적화: 창을 안 보고 있을 땐 장식 멈춤 */
+html body.glass.pix.fxidle :is(.pxs,.bbl,.spx,.sst,.peek,.gi,.here,.qt,.sp,.bwrap i,.bwrap img){animation-play-state:paused!important}
+html body.glass.pix.fxidle:not(.deskw) *::before,html body.glass.pix.fxidle:not(.deskw) *::after,html body.glass.pix.fxidle :is(.here,.qt,.gi,.bwrap,.dnum)::before,html body.glass.pix.fxidle :is(.here,.qt,.gi,.bwrap,.dnum)::after,html body.glass.pix.fxidle:not(.deskw) :is(.chw,.prop,.wxl),html body.glass.pix.fxidle:not(.deskw) .wxl::before,html body.glass.pix.fxidle:not(.deskw) .wxl::after{animation-play-state:paused!important}
+
+/* 최적화: 반짝이를 합성 애니메이션으로 */
+@keyframes spr{0%{transform:scale(.25);opacity:0}34%{transform:scale(.5);opacity:1}67%{transform:scale(.75);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes spr3{0%{transform:scale(.25);opacity:0}34%{transform:scale(.5);opacity:1}67%{transform:scale(.75);opacity:1}100%{transform:scale(1);opacity:1}}
+html body.glass.pix .ix[aria-current=page] .gi::after,html body.glass.pix .rbtn[data-s="1"]::after,html body.glass.pix .prog .pb i::after,html body.glass.pix .spx,html body.glass.pix .bctl .big1::after{background-position:-54px 0!important}
+html body.glass.pix .spx.lg,.pxs.sp{background-position:-81px 0!important}
 </style>
 </head>
 <body class="glass pix">
@@ -2732,8 +2792,7 @@ function initApp(){if(!APP)return;document.body.classList.add('inapp');
  bar.innerHTML=`<img class="ai" src="img/px/magic-wand.png" alt=""><b>Diary</b><span class="sub">말런 · 로망의 마감 다이어리</span><span class="grow"></span>
   <button type="button" class="ab memo" id="atbMemo" data-act="rail"><img src="img/px/memo.png" alt=""><span>포스트잇</span></button>
   <button type="button" class="ab" id="atbNew" data-act="newnote" title="새 포스트잇"><img src="img/px/love-letter.png" alt=""><span>새 메모</span></button>
-  <button type="button" class="ab" data-act="deskw" data-k="month" title="먼슬리 위젯 켜기/끄기" style="${APP.wdgCmd?'':'display:none'}"><img src="img/px/spiral-calendar.png" alt=""><span>먼슬리 위젯</span></button>
-  <button type="button" class="ab" data-act="deskw" data-k="timer" title="컷 타이머 위젯 켜기/끄기" style="${APP.wdgV?'':'display:none'}"><img src="img/px/alarm-clock.png" alt=""><span>타이머 위젯</span></button>
+  <button type="button" class="ab" data-act="dkpop" title="바탕화면 위젯 켜고 끄기" style="${APP.wdgCmd?'':'display:none'}"><img src="img/px/spiral-calendar.png" alt=""><span>위젯</span></button>
   <button type="button" class="ab" id="atbDock" title="포스트잇 창 옆에 다시 붙이기"><img src="img/px/key.png" alt=""><span>다시 붙이기</span></button>
   <span class="wbtn"><button type="button" class="wb" id="wMin" aria-label="최소화">–</button><button type="button" class="wb" id="wMax" aria-label="최대화">□</button><button type="button" class="wb x" id="wClose" aria-label="닫기">×</button></span>`;
  document.body.prepend(bar);
@@ -3044,10 +3103,10 @@ function dashTop(){const t=T(),d=P(t),tds=S.todos.filter(x=>x.date===t),tdone=td
  const st=(n,i)=>`<img class="sst s${i}" src="img/px/${n}.png" alt="">`;
  return`<div class="dtop"><div class="bwrap">${st('crown',1)}${st('rose',2)}${st('frog',3)}${st('bubbles',4)}${st('sparkles',5)}<span class="spx lg" style="top:-14px;left:-12px"></span><span class="spx" style="bottom:-12px;right:-10px;animation-delay:-.4s"></span><span class="spx lg" style="top:30%;right:-16px;animation-delay:-.7s"></span><div class="pban"><img src="img/banner.gif" alt="내 그림 배너" draggable="false"></div></div>
  <div class="hello"><div class="htop"><span class="hdate">${d.getMonth()+1}.${pad(d.getDate())} ${DOWE[d.getDay()]}</span>${cactsHTML(['broom','frog','wand','bubble'])}<span class="hlv" title="말런·로망 호감도">호감도 Lv.${lvOf(F().xp)}</span></div>
- <div class="stage"><i class="wxl" aria-hidden="true"></i>${st('sparkles',6)}${st('tulip',7)}${st('mushroom',8)}${st('cherry-blossom',9)}<div class="tb1" id="tb1"></div><div class="tb2" id="tb2"></div>${chibi('m','ch1','data-act="talk" data-k="m" title="말런"')}${chibi('r','ch2','data-act="talk" data-k="r" title="로망"')}<span class="heartfx" id="heartfx"></span><i class="bbl" style="left:22%"></i><i class="bbl" style="left:70%;animation-delay:-2s"></i><span class="ground"></span></div>
+ ${stageHTML()}
  <div class="sbars">${bar('할 일','memo',tdone,tds.length,'g')}${bar('루틴','pill',rok,rs.length,'p')}${bar(p&&p.c.goalToday?'오늘 컷':'컷 목표','pencil',cd,cg,'y')}</div>
  <div class="hnext">${nx?`<img src="img/px/alarm-clock.png" alt=""><span>${nx.k===t?'오늘':md(nx.k)} ${esc(nx.e.time||'종일')}</span><b>${esc(nx.e.title)}</b>`:`<img src="img/px/spiral-calendar.png" alt=""><span>다가오는 일정 없음</span>`}${p?`<em>${esc(p.x.title)} ${p.c.dl}</em>`:''}</div></div></div>`}
-function wickedFx(){const box=$('#wfx');if(!box)return;if(document.body.classList.contains('pix')){if(box.dataset.px)return;box.dataset.px=1;let h='';for(let i=0;i<16;i++)h+=`<i class="pxs sp" style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;animation-delay:-${(Math.random()*1.2).toFixed(2)}s;animation-duration:${(.9+Math.random()*.8).toFixed(2)}s"></i>`;for(let i=0;i<7;i++)h+=`<i class="pxs bb" style="left:${(Math.random()*100).toFixed(1)}%;bottom:-40px;animation-delay:-${(Math.random()*14).toFixed(1)}s;animation-duration:${(12+Math.random()*10).toFixed(1)}s"></i>`;box.innerHTML=h;return;const fl=['sparkles','bubbles','cherry-blossom','glowing-star','pink-heart','green-heart','butterfly','four-leaf-clover','sparkles','tulip','crown','gem-stone'];fl.forEach((n,i)=>{h+=`<img class="pxf" src="img/px/${n}.png" alt="" style="left:${(i*8.3+Math.random()*5).toFixed(1)}%;top:${(6+Math.random()*86).toFixed(1)}%;--sz:${[24,32,40,48][i%4]}px;animation-duration:${(6+Math.random()*6).toFixed(1)}s;animation-delay:-${(Math.random()*6).toFixed(1)}s">`});box.innerHTML=h;return}const on=document.body.dataset.th==='wicked';if(!on){box.innerHTML='';return}if(box.childElementCount)return;
+function wickedFx(){const box=$('#wfx');if(!box)return;if(document.body.classList.contains('pix')){if(box.dataset.px)return;box.dataset.px=1;let h='';for(let i=0;i<8;i++)h+=`<i class="pxs sp" style="left:${(Math.random()*100).toFixed(1)}%;top:${(Math.random()*100).toFixed(1)}%;animation-delay:-${(Math.random()*1.2).toFixed(2)}s;animation-duration:${(.9+Math.random()*.8).toFixed(2)}s"></i>`;for(let i=0;i<4;i++)h+=`<i class="pxs bb" style="left:${(Math.random()*100).toFixed(1)}%;bottom:-40px;animation-delay:-${(Math.random()*14).toFixed(1)}s;animation-duration:${(12+Math.random()*10).toFixed(1)}s"></i>`;box.innerHTML=h;return;const fl=['sparkles','bubbles','cherry-blossom','glowing-star','pink-heart','green-heart','butterfly','four-leaf-clover','sparkles','tulip','crown','gem-stone'];fl.forEach((n,i)=>{h+=`<img class="pxf" src="img/px/${n}.png" alt="" style="left:${(i*8.3+Math.random()*5).toFixed(1)}%;top:${(6+Math.random()*86).toFixed(1)}%;--sz:${[24,32,40,48][i%4]}px;animation-duration:${(6+Math.random()*6).toFixed(1)}s;animation-delay:-${(Math.random()*6).toFixed(1)}s">`});box.innerHTML=h;return}const on=document.body.dataset.th==='wicked';if(!on){box.innerHTML='';return}if(box.childElementCount)return;
  const star='<svg viewBox="0 0 20 20"><path d="M10 0C11 7 13 9 20 10 13 11 11 13 10 20 9 13 7 11 0 10 7 9 9 7 10 0z" fill="currentColor"/></svg>';let h='';
  for(let i=0;i<14;i++){const sz=18+Math.random()*58;h+=`<i class="bub" style="left:${Math.random()*100}%;width:${sz}px;height:${sz}px;--dx:${(Math.random()*120-60).toFixed(0)}px;animation-duration:${(16+Math.random()*18).toFixed(1)}s;animation-delay:-${(Math.random()*30).toFixed(1)}s"></i>`}
  for(let i=0;i<22;i++){const c=['#e0b12e','#16a35a','#f2559f','#ffd34d'][i%4];h+=`<span class="spk" style="left:${Math.random()*100}%;top:${Math.random()*100}%;--s:${8+Math.random()*14}px;--c:${c};animation-duration:${(2.4+Math.random()*3).toFixed(1)}s;animation-delay:-${(Math.random()*4).toFixed(1)}s">${star}</span>`}
@@ -3419,7 +3478,7 @@ if(APP&&APP.onWdg){APP.onWdg(st=>paintW(st))}
 {const _r=render;render=function(){if(DESKW)ui.view='widget';const x=_r.apply(this,arguments);try{paintW()}catch(_){}return x}}
 
 /* ===== 바탕화면 위젯 두 개: 먼슬리 · 컷 타이머 (v2.9) ===== */
-const DWK=(()=>{const m=location.search.match(/[?&]deskw=(\w+)/);return m?(m[1]==='timer'?'timer':'month'):null})();
+const DWK=(()=>{const m=location.search.match(/[?&]deskw=(\w+)/);return m?(['timer','stage'].includes(m[1])?m[1]:'month'):null})();
 function dkRoutines(t){const all=todayRoutines(t),pick3=(S.prefs.dwRout||[]).map(id=>all.find(r=>r.id===id)).filter(Boolean);return(pick3.length?pick3:all).slice(0,3)}
 function vDeskMonth(){const t=T(),mo=ui.dkM||ym(t),sel=ui.dkSel||t,[y,m]=mo.split('-').map(Number),first=new Date(y,m-1,1),off=(first.getDay()-S.prefs.ws+7)%7,ws0=add(`${y}-${pad(m)}-01`,-off),nd=new Date(y,m,0).getDate(),rows=Math.ceil((off+nd)/7);
  let dow='';for(let i=0;i<7;i++){const d=(i+S.prefs.ws)%7;dow+=`<span class="${d===0?'sun':d===6?'sat':''}">${'일월화수목금토'[d]}</span>`}
@@ -3449,8 +3508,8 @@ function vDeskTimer(){const act=S.projects.filter(x=>!x.archived&&calc(x).status
   <div class="dkbt">${!c?`<button type="button" class="btn r dkgo" data-act="ctstart" data-id="${esc(p.id)}">▶ 시작</button>`:`<button type="button" class="btn r dkgo" data-act="ctdone">✓ 완료 +1컷</button><button type="button" class="btn dksm" data-act="ctpause">${c.pausedAt?'▶':'❚❚'}</button><button type="button" class="btn dksm" data-act="ctstop" title="그만">■</button>`}</div>
   <div class="dkft">${chibi('r','dkch')}<div class="dkbub" id="gsay">${st==='over'?'시간 됐어요! 완료 눌러요.':st==='run'?'집중, 집중. 제가 지켜볼게요.':'준비되면 시작해요.'}</div><div class="dkcnt"><b id="bigNum">${Math.floor(cc.todayDone)}</b><small>오늘 컷${cc.goalToday?` / ${cc.goalToday}`:''}</small></div></div>
  </div>`}
-if(DWK){vWidget=DWK==='timer'?vDeskTimer:vDeskMonth;document.body.classList.add('dk-'+DWK);
- const ttl=$('#wbar b');if(ttl)ttl.textContent=DWK==='timer'?'컷 타이머':'먼슬리';
+if(DWK){vWidget=DWK==='timer'?vDeskTimer:DWK==='stage'?vDeskStage:vDeskMonth;document.body.classList.add('dk-'+DWK);
+ const ttl=$('#wbar b');if(ttl)ttl.textContent=DWK==='timer'?'컷 타이머':DWK==='stage'?'말런 · 로망':'먼슬리';
  $('#wbar')&&$('#wbar').addEventListener('click',e=>{const b=e.target.closest('[data-wb]');if(b){e.stopImmediatePropagation();try{sfx('pop')}catch(_){}APP.wdgCmd(APP.wdgV?{k:DWK,c:b.dataset.wb}:b.dataset.wb)}},true)}
 document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('[data-dkproj]');if(s){S.prefs.ctPid=s.value;save();render()}});
 {const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null;
@@ -3469,21 +3528,337 @@ if(APP&&APP.wdgGet)APP.wdgGet().then(paintW).catch(()=>{});
 
 /* 설정: 위젯 따로 켜고 끄기 */
 let SHELLV=null;if(APP&&APP.updInfo)APP.updInfo().then(i=>{SHELLV=i&&i.shell;if(ui.view==='set')render()}).catch(()=>{});
-function dkSetHTML(){if(!APP)return'';const okM=!!APP.wdgCmd,okT=!!APP.wdgV,ws=WST.month||WST.timer?WST:{month:WST,timer:{}};
- const row=(k,label,img,ok,desc)=>{const st=ws[k]||{},on=!!st.open;return`<div class="dkset ${on?'on':''} ${ok?'':'na'}"><img src="img/px/${img}.png" alt=""><div class="dksn"><b>${label}</b><small>${ok?desc:'새 프로그램 v2.9.0이 필요해요'}</small></div>
+function dkSetHTML(){if(!APP)return'';const okM=!!APP.wdgCmd,okT=!!APP.wdgV,okS=(APP.wdgV||0)>=3,ws=WST.month||WST.timer?WST:{month:WST,timer:{}};
+ const row=(k,label,img,ok,desc)=>{const st=ws[k]||{},on=!!st.open;return`<div class="dkset ${on?'on':''} ${ok?'':'na'}"><img src="img/px/${img}.png" alt=""><div class="dksn"><b>${label}</b><small>${ok?desc:'새 프로그램 v'+(k==='stage'?'3.0.0':'2.9.0')+'이 필요해요'}</small></div>
   ${ok?`<button type="button" class="dksw" role="switch" aria-checked="${on}" data-act="deskw" data-k="${k}" aria-label="${label} 켜기/끄기"><i></i><span>${on?'켜짐':'꺼짐'}</span></button>`:''}
   ${ok&&okT&&on?`<div class="dkopt"><button type="button" class="chip" data-act="dkopt" data-k="${k}" data-c="top" aria-pressed="${!!st.top}">맨 위에 두기</button><button type="button" class="chip" data-act="dkopt" data-k="${k}" data-c="lock" aria-pressed="${!!st.lock}">자리 고정</button><button type="button" class="chip" data-act="dkopt" data-k="${k}" data-c="raise">앞으로 꺼내기</button></div>`:''}</div>`};
  return`<p style="margin:0 0 10px">바탕화면 위젯은 메인 창을 닫아도 남아 있고, 다음에 켤 때도 그 자리에 다시 떠요.${SHELLV?` <span class="muted">(지금 프로그램 v${esc(SHELLV)})</span>`:''}</p>
-  ${row('month','먼슬리 위젯','spiral-calendar',okM,'달력 · 루틴 3개 · 그날 할 일')}${row('timer','컷 타이머 위젯','alarm-clock',okT,'15·20·35분 · 1시간 컷 타이머')}
+  ${row('month','먼슬리 위젯','spiral-calendar',okM,'달력 · 루틴 3개 · 그날 할 일')}${row('timer','컷 타이머 위젯','alarm-clock',okT,'15·20·35분 · 1시간 컷 타이머')}${row('stage','말런 · 로망 위젯','sparkles',okS,'두 캐릭터 무대만 따로 · 날씨 · 놀이')}${okS&&APP.wdgShortcut?`<div class="row" style="margin:4px 0 4px"><button type="button" class="btn sm" data-act="dkshort"><img src="img/stage-icon.png" alt="" style="width:16px;height:16px;image-rendering:pixelated"> 바탕화면에 ‘말런 · 로망’ 바로가기 만들기</button></div><p class="muted" style="margin:0 0 4px;font-size:11px">바로가기로 켜면 다이어리 창 없이 말런 · 로망만 떠요.</p>`:''}
   ${okT&&S.routines.length?`<p class="muted" style="margin:12px 0 6px;font-size:11px">먼슬리 위젯 옆에 둘 루틴 (3개까지 · 안 고르면 오늘 루틴 앞의 3개)</p><div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:14px">${S.routines.map(r=>`<button type="button" class="chip" data-act="dwrout" data-id="${esc(r.id)}" aria-pressed="${(S.prefs.dwRout||[]).includes(r.id)}">${esc(r.name)}</button>`).join('')}</div>`:'<div style="height:12px"></div>'}`}
 function dkRaise(k){if(!APP||!APP.wdgV)return;const st=(WST[k]||{});if(st.top)return;APP.wdgCmd({k,c:'top'});setTimeout(()=>APP.wdgCmd({k,c:'top'}),300)}
 {const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null;
- if(a==='deskw'&&APP&&APP.wdgCmd&&!DESKW){const k=el.dataset.k||'month';if(k==='timer'&&!APP.wdgV){island.flash('컷 타이머 위젯은 새 프로그램 v2.9.0이 필요해요');return}
+ if(a==='deskw'&&APP&&APP.wdgCmd&&!DESKW){const k=el.dataset.k||'month';if(k==='timer'&&!APP.wdgV){island.flash('컷 타이머 위젯은 새 프로그램 v2.9.0이 필요해요');return}if(k==='stage'&&(APP.wdgV||0)<3){island.flash('말런 · 로망 위젯은 새 프로그램 v3.0.0이 필요해요');return}
   const was=!!((WST.month||WST.timer?WST:{month:WST})[k]||{}).open;sfx('pop');APP.wdgCmd(APP.wdgV?{k,c:'toggle'}:'toggle');
   if(!was){island.flash(k==='timer'?'컷 타이머 위젯을 켰어요':'먼슬리 위젯을 켰어요');setTimeout(()=>dkRaise(k),1500)}return}
  if(a==='dkopt'){const k=el.dataset.k,c=el.dataset.c;sfx('blip');if(c==='raise'){APP.wdgCmd({k,c:'open'});dkRaise(k)}else APP.wdgCmd({k,c});return}
  return _a(el,e)}}
 {const _p=paintW;paintW=function(st){_p(st);if(st&&!DESKW&&ui.view==='set'){const ae=document.activeElement;if(!(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)))render()}}}
+
+/* ===== 상황별 대화 30개씩 (v3.0) — 'm:대사#감정|r:대사#감정' ===== */
+const T30={
+rain:['m:비가 꽤 오네요.|r:제 우산 예쁘죠? 비도 저를 피해 가요.#joy|m:…그냥 우산이 막아 주는 겁니다.#sweat',
+'r:말로, 우산 같이 쓸래요?#shy|m:제 것도 있습니다.|r:…그런 뜻이 아니었는데요.#angry',
+'m:빗소리가 일정하네요. 작업하기 좋은 소리입니다.#music|r:제 콧노래가 더 일정해요.#music',
+'r:비 오는 날엔 머리가 부풀어요. 말로는 모자라서 좋겠어요.#sweat|m:모자 안도 습합니다.',
+'m:창문에 물방울이 맺혔어요.|r:하나하나가 저를 비추고 있어요. 작은 거울들이에요.#love|m:…해석이 독특하네요.#sweat',
+'r:말로, 물이 무서워요?#question|m:무섭진 않습니다. 싫을 뿐이에요.|r:그게 그거예요.#joy',
+'m:우산 끝으로 물이 떨어지네요.|r:제 우산 끝엔 리본이 달려 있어서 물도 우아하게 떨어져요.#shy',
+'r:천둥 치면 말로 뒤에 숨어도 돼요?#sweat|m:언제든지요.|r:…역시 말로예요.#shy',
+'m:오늘은 산책 대신 스트레칭이 좋겠습니다.|r:실내 스트레칭은 제가 시범 보일게요. 반짝!#joy',
+'r:빗방울 소리가 박수 소리 같지 않아요?#music|m:로망한테는 모든 소리가 박수죠.#sweat',
+'m:비 오는 날엔 따뜻한 차 한 잔 하세요.|r:저는 분홍색 차요. 없으면 만들어 주세요.|m:…딸기 우유는 어떻습니까.#idea',
+'r:제 우산에 개구리가 올라탔어요!#surprise|m:비 오는 날엔 그 녀석이 신납니다.',
+'m:빗길이 미끄럽습니다. 나가실 땐 조심하세요.|r:저는 비눗방울 타고 다니니까 괜찮아요.|m:그거 비 맞으면 터집니다.#sweat',
+'r:비 오는 날 원고는 촉촉한 감성이 나와요.#love|m:종이가 눅눅해지는 건 조심하시고요.',
+'m:비가 그치면 무지개가 뜰지도 모르겠네요.#idea|r:무지개는 저한테 인사하러 오는 거예요.#joy',
+'r:말로 모자에서 물이 뚝뚝 떨어져요.#surprise|m:…알고 있습니다.#sweat|r:제가 닦아 줄까요?#shy',
+'m:비 덕분에 오늘은 조용하네요.|r:제가 있는데 조용할 리가요.#joy',
+'r:비 오면 왜 이렇게 졸릴까요….#sleep|m:기압 때문입니다. 잠깐 눈 붙이셔도 돼요.',
+'m:우산이 좀 작네요.|r:말로 머리가 큰 거예요. 모자 때문에요.#angry|m:…모자는 벗지 않겠습니다.',
+'r:비 오는 날엔 핫초코가 법이에요.|m:그 법은 처음 듣습니다.#question|r:방금 제가 만들었어요.#joy',
+'m:창밖 보시느라 손이 멈췄네요.#question|r:비를 감상하는 것도 작업의 일부예요.#shy',
+'r:우산 돌리면 물방울이 사방으로 튀어요. 보세요!#joy|m:로망, 저한테 다 튀었습니다.#angry',
+'m:비가 와도 할 일은 그대로네요.|r:그래도 비 오는 날 하는 일은 조금 더 낭만적이에요.#love',
+'r:장화 신고 싶어요. 분홍색 장화요.|m:웅덩이엔 들어가지 마세요.|r:…벌써 들어갔어요.#sweat',
+'m:빗소리 들으면서 한 컷만 더 해 보죠.|r:그럼 저는 빗소리 반주에 맞춰 응원할게요.#music',
+'r:말로, 혹시 비 오는 날 좋아해요?#question|m:…작업하기엔 좋습니다.|r:좋아한다는 뜻이죠?#joy',
+'m:비 오는 날엔 마음도 차분해집니다.|r:저는 비 와도 반짝여요. 날씨랑 상관없어요.#joy',
+'r:우산 안에서 말하니까 목소리가 울려요. 아—아—#music|m:…조금만 조용히 해 주세요.#sweat',
+'m:비 오는 날엔 끼니를 놓치기 쉽습니다. 밥 챙기세요.|r:말로가 엄마 같아요.#shy|m:…아닙니다.#sweat',
+'r:비가 오니까 오늘은 제가 해님 할게요.#joy|m:눈부시니까 적당히 해 주세요.#sweat'],
+snow:['r:눈이에요, 말로! 첫눈일까요?#surprise|m:기록상으론 두 번째입니다.|r:제 마음속 첫눈이에요.#love',
+'m:눈이 쌓이고 있네요.|r:제 왕관 위에도 쌓였어요. 진짜 크리스털 왕관이 됐네요.#joy',
+'r:눈사람 만들 거예요. 이름은 로망 2호예요.#joy|m:1호는요?#question|r:저요.#shy',
+'m:손 시리시면 잠깐 녹이고 하세요.|r:말로 손은 원래 차가워요?#question|m:…초록색이라 그렇게 보이는 겁니다.#sweat',
+'r:눈송이가 혀에 닿았어요! 차가워요!#surprise|m:드시지 마세요.#sweat',
+'m:눈 오는 날은 소리가 줄어듭니다.|r:그래서 제 목소리가 더 잘 들리는 거죠.#music',
+'r:눈싸움해요, 말로!#joy|m:작업 끝나고요.|r:…그럼 빨리 끝내요. 지금 당장!#angry',
+'m:눈이 오니 개구리가 제 모자 속으로 들어왔습니다.|r:따뜻한가 봐요. 저도 들어가도 돼요?#shy|m:안 됩니다.#sweat',
+'r:눈 오는 날엔 분홍 목도리가 필수예요.#love|m:초록 목도리는요?|r:말로한테만 허락할게요.#joy',
+'m:창문에 성에가 꼈네요.|r:손가락으로 하트 그렸어요. 보세요.#love|m:…잘 그리셨네요.#shy',
+'r:눈 쌓인 성이 꼭 케이크 같아요.#love|m:드시면 안 됩니다.|r:알아요! …한 입만요.#sweat',
+'m:길이 얼었을 수 있습니다. 오늘은 집에 계시죠.|r:집에서 원고하기 딱 좋은 날이네요. 계획대로예요.#idea',
+'r:말로, 눈 속에서도 초록색이 잘 보여요.#joy|m:로망은 분홍이라 더 잘 보입니다.|r:당연하죠.#shy',
+'m:눈 오는 날은 코코아입니다.|r:마시멜로 다섯 개요.|m:두 개만 하세요.#angry',
+'r:눈사람한테 왕관 씌웠어요. 저랑 닮았죠?#joy|m:…코가 더 단정하네요.#sweat|r:지금 뭐라고 했어요?#angry',
+'m:눈이 오면 마음이 조금 들뜨네요.#shy|r:말로도 들뜰 줄 알아요?#surprise',
+'r:눈송이는 하나도 똑같은 게 없대요. 저처럼요.#love|m:로망 같은 건 하나로 충분합니다.|r:…칭찬이죠?#question',
+'m:손 시리면 핫팩 쥐고 그리세요.|r:말로는 다정한 말을 꼭 무뚝뚝하게 해요.#shy',
+'r:눈 위에 천사 모양 찍을래요.#joy|m:등 젖습니다.|r:천사는 젖어도 우아해요.',
+'m:눈 오는 소리가 들리는 것 같습니다.|r:그건 제 심장 소리예요. 설레서요.#love',
+'r:추워요, 말로….#sweat|m:담요 가져오겠습니다.|r:…역시 말로예요.#shy',
+'m:눈이 오면 길이 하얗게 지워지네요.|r:새 원고지 같아요. 오늘 뭐 그릴까요?#idea',
+'r:눈사람이 녹으면 슬퍼요.#tear|m:내년에 또 만들면 됩니다.|r:약속이에요.#love',
+'m:눈 치우는 건 나중에 하죠.|r:저는 마법으로 치울 수 있어요. 반짝!#joy|m:…그대로네요.#sweat',
+'r:눈 오는 날 원고는 하얀 마음으로 그려요.#love|m:선이 깨끗해지면 좋겠네요.',
+'m:개구리가 겨울잠을 자려나 봅니다.#sleep|r:제 왕관 위에서도 재워 줄 수 있어요.',
+'r:말로, 눈 맞으니까 모자가 하얘졌어요.#joy|m:로망도 왕관이 하얗습니다.|r:우리 둘 다 눈사람 같네요.#surprise',
+'m:눈 오는 날엔 일찍 쉬는 것도 좋습니다.|r:그럼 오늘은 세 컷만 하고 쉬어요. 제가 허락할게요.#idea',
+'r:눈이 반짝반짝해요. 제 반짝임이랑 대결이에요.#angry|m:누가 이깁니까.|r:당연히 저죠.#joy',
+'m:창밖이 하얗네요. 오늘은 쉬엄쉬엄 하시죠.|r:찬성이에요. 따뜻한 코코아도 추가할게요.#love'],
+clear:['r:오늘 날씨 완벽해요. 저처럼요.#joy|m:…날씨는 좋네요.',
+'m:하늘이 맑네요.|r:제가 아침에 하늘한테 부탁했어요.#shy|m:그런 건 안 들어줄 것 같은데요.#sweat',
+'r:햇빛이 왕관에 반사돼서 눈부셔요.#joy|m:저한테도 반사되고 있습니다.#angry',
+'m:바람이 좋네요. 창문 조금 열어 두세요.|r:제 머리카락이 바람에 날리는 모습, 감상하세요.#love',
+'r:이런 날엔 산책해야 해요. 말로도요.|m:원고 끝나고요.|r:말로는 맨날 원고 끝나고래요.#angry',
+'m:날이 좋으니 기분도 좀 나아지네요.#shy|r:말로가 기분 얘기를 하다니! 오늘 기념일이에요.#surprise',
+'r:구름이 하나도 없어요. 다 저 보러 오느라 바빠서요.#joy|m:…구름은 바람 따라 간 겁니다.#sweat',
+'m:햇볕 좀 쬐세요. 비타민 D가 필요합니다.|r:저는 반짝임으로 충전해요.#joy',
+'r:말로, 그림자 놀이 해요. 토끼!#joy|m:그건 개구리처럼 보입니다.|r:…그럼 개구리예요.#sweat',
+'m:날이 좋으면 집중이 잘 됩니다.|r:저는 날이 좋으면 예뻐져요. 둘 다 좋네요.#love',
+'r:선글라스 쓰고 싶어요. 너무 빛나서요. 제가요.#joy|m:…거울을 치우시죠.#sweat',
+'m:빨래하기 좋은 날입니다.#idea|r:말로가 빨래 얘기를 하니까 갑자기 현실 같아요.#sweat',
+'r:햇살 아래서 보니까 말로 피부가 에메랄드 같아요.#love|m:…감사합니다.#shy',
+'m:맑은 날엔 창밖을 한 번씩 보세요. 눈이 쉽니다.|r:저를 보면 눈이 더 쉬어요.#joy',
+'r:꽃이 피었어요! 제 미모에 반응한 거예요.#love|m:철도 아닌데 신기하네요.#question',
+'m:오늘은 일이 잘 풀릴 것 같습니다.#idea|r:말로가 예감을 말하다니, 진짜 잘 풀리겠네요.#joy',
+'r:소풍 가고 싶어요. 도시락은 말로가 싸 줘요.|m:…샌드위치 정도는 됩니다.|r:와! 약속했어요!#joy',
+'m:해가 길어졌네요.|r:제가 더 오래 반짝일 수 있다는 뜻이에요.#joy',
+'r:하늘이 파래서 제 분홍이 더 돋보여요.#love|m:하늘이 배경 역할을 잘하네요.#sweat',
+'m:날씨가 좋아서 개구리도 일광욕 중입니다.|r:개구리도 선크림 발라야 할까요?#question|m:…필요 없습니다.#sweat',
+'r:맑은 날엔 제 노래가 멀리 퍼져요. 라라라~#music|m:이웃에게도 퍼집니다.#sweat',
+'m:오늘 같은 날은 계획을 조금 넉넉하게 잡아도 됩니다.|r:그럼 디저트 시간도 넉넉하게요.#idea',
+'r:말로, 햇볕에 모자 뜨거워요?#question|m:조금요. 검은색이라서요.|r:분홍색으로 바꿔 드릴까요?#joy|m:괜찮습니다.#sweat',
+'m:바람에 종이 날아가지 않게 조심하세요.|r:날아가면 제가 비눗방울 타고 잡으러 갈게요!#joy',
+'r:오늘은 반짝이 지수 100%예요.#joy|m:그런 지수는 처음 들어 봅니다.#question',
+'m:날씨가 좋으면 하루가 짧게 느껴지네요.|r:그러니까 지금 한 컷 해 둬요. 제가 응원할게요.#love',
+'r:햇빛 한 줌 모아서 말로 주머니에 넣었어요.#shy|m:…주머니가 따뜻하네요.#shy',
+'m:창가 자리가 제일 좋은 날이네요.|r:창가는 제 자리예요. 말로는 그 옆이요.#joy',
+'r:파란 하늘에 비눗방울 띄우면 예쁠 거예요.#idea|m:너무 멀리 가지는 마세요.',
+'m:좋은 날씨에 좋은 작업 하시죠.|r:좋은 날씨, 좋은 작업, 그리고 좋은 저. 완벽해요.#love'],
+broom:['m:잠깐 바람 좀 쐬고 오겠습니다.|r:실내 비행 금지라고 했잖아요!#angry',
+'r:말로, 저도 태워 줘요.#shy|m:빗자루는 1인용입니다.|r:…치사해요.#angry',
+'m:한 바퀴만 돌고 오죠.|r:제 머리 날리지 않게 조심하세요!#sweat',
+'r:빗자루 탄 말로는 인정해요. 조금 멋있어요.#shy|m:…방금 뭐라고 하셨습니까?#surprise|r:아무 말도 안 했어요.#sweat',
+'m:오래 앉아 있었더니 몸이 굳었네요.|r:그럼 스트레칭을 해요. 날지 말고요.#angry',
+'r:어머, 천장에 부딪힐 뻔했어요!#surprise|m:…계산대로입니다.#sweat',
+'m:위에서 보니 책상 정리가 안 된 게 보이네요.#question|r:그건 말로 책상이잖아요.#joy|m:…내려가서 치우겠습니다.#sweat',
+'r:말로 빗자루는 몇 살이에요?|m:저보다 형입니다.|r:빗자루한테도 존댓말 써요?#surprise',
+'m:날고 나면 머리가 맑아집니다.#idea|r:저는 거울 보면 맑아져요.#joy',
+'r:빗자루 끝에 리본 달아 줄까요?#love|m:공기 저항이 생깁니다.|r:귀여움이 더 중요해요.#angry',
+'m:아래를 보니 조금 어지럽네요.#dizzy|r:말로도 어지러울 때가 있어요?#surprise',
+'r:빗자루 타는 마녀는 역시 말로가 최고예요.#love|m:다른 마녀를 아십니까.#question|r:아니요. 그래서 최고예요.#joy',
+'m:개구리도 같이 탔습니다.|r:개구리 안전벨트는요?#sweat',
+'r:말로, 위에서 원고 진도 보여요?#question|m:잘 보입니다. 아직 갈 길이 멀어요.#sweat',
+'m:착륙하겠습니다.|r:점수는 10점 만점에 8점이요. 우아함이 부족해요.#joy|m:…다음엔 노력하죠.#sweat',
+'r:빗자루로 청소도 해요?#question|m:비행용과 청소용은 따로입니다.|r:빗자루 세계도 복잡하네요.#dizzy',
+'m:조금 더 높이 올라가 보겠습니다.|r:말로! 너무 높아요! 내려와요!#surprise',
+'r:빗자루 소리가 휙휙 멋있어요.#music|m:바람 소리입니다.',
+'m:비행 중엔 말 걸지 마세요.|r:비행 중인 말로한테만 하는 말인데요… 멋있어요.#shy|m:…집중이 안 됩니다.#sweat',
+'r:말로가 날 때 망토 펄럭이는 거 좋아요.#love|m:망토는 원래 펄럭입니다.#shy',
+'m:빗자루가 조금 삐걱거리네요.#question|r:나이가 많아서 그래요. 형이라면서요.#joy',
+'r:저도 언젠가 빗자루 탈 수 있을까요?|m:비눗방울이 더 어울리십니다.|r:…맞아요. 제가 생각해도요.#shy',
+'m:한 바퀴 돌았더니 졸음이 깼습니다.#idea|r:저도 깨워 주세요. 태워서요.#shy',
+'r:빗자루 위에서 커피 마시면 안 쏟아져요?#question|m:쏟아집니다. 해 봤어요.#sweat',
+'m:오늘은 바람이 제 편이네요.|r:바람은 원래 제 편인데 오늘만 빌려준 거예요.#joy',
+'r:말로가 날아다니면 저도 같이 신나요.#joy|m:…다행입니다.#shy',
+'m:작업실 위를 날면 다들 열심이에요.|r:제일 열심인 분은 여기 이 분이죠.#love',
+'r:비행 금지 구역은 제 화장대 위예요.#angry|m:알고 있습니다.#sweat',
+'m:빗자루 타는 법, 알려 드릴까요?|r:정말요? …아, 무서우니까 나중에요.#sweat',
+'r:착륙 축하해요! 짝짝짝!#joy|m:그냥 내려온 것뿐입니다.#shy'],
+frog:['m:개구리가 왔네요.|r:말로 친구예요? 초록색끼리 닮았네요.#joy|m:…칭찬으로 듣겠습니다.#sweat',
+'r:개구리가 말로 모자 위에 올라갔어요!#surprise|m:알고 있습니다. 가만히 있어 주세요.#sweat',
+'m:이 녀석, 제 모자를 집으로 아나 봅니다.|r:모자가 넓으니까요. 저라도 살겠어요.#joy',
+'r:개구리한테 왕관 씌워 줘도 돼요?#love|m:안 됩니다. 놀랍니다.#angry',
+'m:개굴아, 작업하는 동안은 조용히 하자.|r:개구리한테는 반말하네요? 의외예요.#surprise',
+'r:개구리 이름 지어 줬어요?#question|m:…개굴이입니다.|r:말로 작명 센스는 저랑 반대네요.#sweat',
+'m:개구리가 하품했습니다.#sleep|r:개구리도 마감이 힘든가 봐요.#sweat',
+'r:개굴아, 로망 언니라고 해 봐.#love|m:개구리는 말을 못 합니다.|r:개굴. 언니 맞대요.#joy',
+'m:개구리가 파리를 잡았네요.|r:꺄악! 제 앞에선 먹지 마세요!#surprise',
+'r:개구리가 저를 빤히 봐요. 제가 예쁜 걸 아나 봐요.#shy|m:그냥 눈이 커서 그렇습니다.#sweat',
+'m:개구리가 제 어깨로 올라오네요.|r:말로 어깨가 개구리 놀이터예요.#joy',
+'r:개구리 피부랑 말로 피부가 같은 색이에요.#question|m:…자주 듣습니다.#sweat',
+'m:개구리는 물을 좋아합니다. 저랑 반대죠.|r:그래도 둘이 잘 지내요. 신기해요.#love',
+'r:개구리랑 말로랑 사진 찍어요! 하나, 둘—#joy|m:개구리가 도망갔습니다.#sweat',
+'m:개구리가 폴짝 뛰었습니다. 기분이 좋은가 봐요.#music|r:제 칭찬을 들어서 그래요.',
+'r:개구리한테 뽀뽀하면 왕자가 된대요.#love|m:하지 마세요.#angry|r:…농담이에요.#sweat',
+'m:이 녀석 오늘 좀 무거워졌네요.#question|r:말로가 간식 줬죠? 다 알아요.#angry',
+'r:개구리가 원고 위에 앉았어요!#surprise|m:개굴아, 거기는 안 돼.#sweat',
+'m:개구리 소리가 일정하네요. 메트로놈 같습니다.#music|r:그 박자에 맞춰 그려 봐요.',
+'r:개구리도 호감도가 있어요?#question|m:저한테는 최대치입니다.#shy',
+'m:개구리가 로망 쪽으로 가네요.|r:어머, 저한테 반했나 봐요.#love|m:…비눗방울이 궁금한 겁니다.#sweat',
+'r:개구리 목욕시켜 줄까요?#idea|m:개구리는 늘 젖어 있습니다.',
+'m:개구리가 제 모자 안에서 잠들었습니다.#sleep|r:쉿, 조용히 해요. 깨면 안 돼요.#shy',
+'r:개구리 옷 만들어 줄래요. 분홍 드레스요.#love|m:…개구리가 싫어할 겁니다.#sweat',
+'m:이 녀석이 처음 온 날도 비가 왔습니다.|r:둘의 이야기, 더 들려줘요.#love',
+'r:개구리가 말로 코에 앉았어요! 하하!#joy|m:…움직일 수가 없습니다.#sweat',
+'m:개구리는 겨울잠을 잡니다. 이 녀석은 예외지만요.|r:말로 모자 안이 따뜻해서 그래요.#idea',
+'r:개구리랑 경주해요! 준비, 시작!#joy|m:개구리가 이깁니다. 늘요.',
+'m:개굴아, 로망한테 인사해.|r:…개굴. 방금 인사했어요!#love',
+'r:말로는 개구리 얘기할 때 표정이 부드러워져요.#shy|m:…기분 탓입니다.#shy'],
+wand:['r:반짝반짝! 오늘 할 일이 조금 쉬워지는 마법이에요.#joy|m:효과는 검증됐습니까?#question|r:믿으면 돼요.',
+'r:말로를 분홍색으로 바꿔 볼까요?#idea|m:하지 마세요.#angry',
+'r:지팡이 한 번이면 집중력이 올라가요. 아마도요.#joy|m:아마도가 제일 불안합니다.#sweat',
+'r:제 지팡이는 별 모양이라 더 잘 들어요.|m:근거가 없습니다.|r:근거는 귀여움이에요.#love',
+'r:원고에 반짝이를 뿌렸어요. 오늘 컷은 다 예쁘게 나올 거예요.#joy|m:그건 그리는 분 덕입니다.|r:…그것도 맞네요.#shy',
+'r:어머, 지팡이에서 하트가 나왔어요.#surprise|m:평소엔 별이 나오지 않습니까?|r:오늘은 기분이 좋아서요.#shy',
+'r:말로 모자에 마법 걸었어요. 이제 반짝여요.#joy|m:…눈에 띄어서 곤란합니다.#sweat',
+'r:지팡이 휘두르다가 손목 삐끗했어요.#tear|m:쉬세요. 마법도 휴식이 필요합니다.',
+'r:반짝반짝 별님아— 아, 이건 노래였죠.#sweat|m:주문과 노래는 구분해 주세요.',
+'r:반짝이 가루가 바닥에 다 떨어졌어요.#sweat|m:…청소는 누가 합니까.|r:빗자루 가진 분이요.#joy',
+'r:마법으로 커피를 만들었어요. 분홍색이에요.#joy|m:마셔도 되는 겁니까?#question|r:아마도요.',
+'r:지팡이 끝이 제일 반짝일 때는 제가 웃을 때예요.#love|m:그럼 자주 웃으세요.#shy',
+'r:말로 기분 좋아지는 마법! 반짝!#joy|m:…효과가 있는 것 같기도 합니다.#shy',
+'r:마감이 사라지는 마법은 없을까요?#question|m:있으면 제가 먼저 썼을 겁니다.#sweat',
+'r:지팡이로 개구리를 왕자로….#idea|m:안 됩니다!#angry',
+'r:오늘 지팡이 컨디션 최고예요. 별이 세 개나 나왔어요.#joy|m:평소엔 몇 개입니까?|r:두 개요.',
+'r:주문 연습 중이에요. 반짝-반짝-반짝!#music|m:주문이 단순하네요.#question',
+'r:펜에도 마법 걸어 드릴게요. 선이 매끄러워지는 마법이요.#love|m:그건 좀 탐나네요.#idea',
+'r:지팡이를 떨어뜨렸어요! 어디 갔지?#surprise|m:로망 발밑에 있습니다.#sweat',
+'r:말로도 지팡이 써 볼래요?|m:저는 빗자루로 충분합니다.|r:빗자루는 지팡이의 큰형이죠.#joy',
+'r:반짝이를 너무 많이 뿌렸어요. 앞이 안 보여요.#dizzy|m:…조금만 뿌리세요.#sweat',
+'r:오늘의 마법: 할 일 하나 끝나면 기분 좋아지는 마법.#idea|m:그건 마법 없이도 됩니다.',
+'r:지팡이가 제 손을 제일 좋아해요.#love|m:다른 손에 잡혀 본 적이 없잖아요.',
+'r:말로 웃게 하는 마법을 걸었는데 안 웃네요.#angry|m:…지금 참고 있는 겁니다.#shy',
+'r:마법으로 시간을 멈출 수 있으면 좋겠어요.|m:그럼 마감도 멈추겠네요.#idea|r:바로 그거예요!#joy',
+'r:지팡이 손잡이에 리본 새로 달았어요.#love|m:잘 어울립니다.|r:알아요.#joy',
+'r:비 그치게 하는 마법… 실패!#tear|m:날씨는 마법보다 셉니다.',
+'r:말로 모자에서 꽃이 피는 마법이에요!#joy|m:…꽃가루가 날립니다.#sweat',
+'r:마법은 믿는 만큼 이뤄진대요. 저는 저를 백 퍼센트 믿어요.#love|m:그건 확실히 대단합니다.',
+'r:지팡이 한 번에 오늘 하루도 반짝! 끝!#joy|m:깔끔한 마무리네요.'],
+bubble:['r:잠깐 비눗방울 타고 산책 다녀올게요.#joy|m:천장에 부딪히지 마세요.',
+'r:높이 올라가니까 다 보여요. 열심히 하고 계시네요!#love|m:로망, 내려오세요.|r:싫어요. 여기가 제일 잘 보여요.',
+'r:말로도 타 볼래요?#question|m:물로 만든 건 사양하겠습니다.#sweat',
+'m:또 비눗방울입니까.|r:등장은 언제나 화려해야 하니까요.#joy',
+'r:비눗방울 안에선 마감 소리가 안 들려요.#music|m:그래도 마감은 옵니다.#sweat',
+'r:어머, 비눗방울이 흔들려요!#surprise|m:재채기는 참으세요.',
+'r:비눗방울 안은 무지갯빛이에요. 저랑 잘 어울리죠.#love|m:…예쁘긴 하네요.#shy',
+'m:비눗방울에 개구리가 매달렸습니다.#surprise|r:무임승차예요! 내려요!#angry',
+'r:둥실둥실 떠다니니까 기분도 둥실해요.#music|m:착지는 조심하세요.',
+'r:비눗방울 터지면 어떡해요?#sweat|m:제가 받겠습니다.|r:…말로, 멋있어요.#shy',
+'m:비눗방울이 햇빛에 반짝입니다.|r:비눗방울이 아니라 제가 반짝이는 거예요.#joy',
+'r:위에서 원고 보니까 컷 몇 개 남았는지 다 보여요.#idea|m:…알려 주지 마세요.#sweat',
+'r:비눗방울에서 내려오기 싫어요.|m:밥 먹을 시간입니다.|r:…내려갈게요.#sweat',
+'m:비눗방울은 어떻게 만듭니까?#question|r:마법과 비누와 자신감이요.#joy',
+'r:비눗방울 안에서 노래하면 울려요. 라라라~#music|m:밖에서도 다 들립니다.#sweat',
+'r:비눗방울이 말로 쪽으로 가요!#surprise|m:오지 마세요. 물은 사양합니다.#sweat',
+'r:오늘은 비눗방울 두 개 겹쳐서 탔어요. 2층이에요.#joy|m:…구조적으로 불안합니다.#question',
+'r:하늘에서 보니까 말로 모자가 제일 커요.#joy|m:모자는 원래 큽니다.#sweat',
+'m:비눗방울 타고 어디 가십니까?|r:말로 머리 위요. 응원하러요.#love',
+'r:비눗방울이 꽃잎처럼 떨어져요. 예쁘죠?#love|m:바닥이 미끄러워집니다.#sweat',
+'r:비눗방울 안은 따뜻해요. 제 온기 덕분이에요.#joy|m:…온실 효과입니다.',
+'m:로망이 떠다니니까 방이 밝아지네요.#shy|r:그거 칭찬이죠? 확실하죠?#love',
+'r:비눗방울이 터졌어요! 착지 성공!#surprise|m:무사해서 다행입니다.#sweat',
+'r:비눗방울 하나 선물할게요. 작은 거요.#shy|m:…감사합니다. 금방 터지네요.#tear',
+'r:비눗방울로 무지개도 만들 수 있어요.#idea|m:그건 좀 보고 싶네요.|r:다음에 꼭 보여 줄게요.#love',
+'m:비눗방울 탈 때 무섭지 않습니까?|r:높은 데서 내려다보는 건 제 특기예요.#joy',
+'r:바람 불면 멀리 날아갈 것 같아요.#sweat|m:창문 닫겠습니다.',
+'r:비눗방울 타고 말로한테 착지!#joy|m:…무겁습니다.#sweat|r:지금 뭐라고 했어요?#angry',
+'m:비눗방울이 동그랗고 단단하네요.|r:제 자존감만큼이요.#joy',
+'r:오늘의 비행 끝! 다음 비행은 컷 하나 끝나고요.#love|m:좋은 약속입니다.'],
+dl:['m:‘{title}’ 마감이 {dday}입니다.|r:숫자는 무섭지만 우리가 더 무서워요. 할 수 있어요.#joy',
+'r:마감이 다가와요. 말로, 표정이 굳었어요.#sweat|m:원래 이 얼굴입니다.',
+'m:오늘 {left}컷만 하면 계획대로입니다.|r:{left}컷이요? 제 응원이면 금방이에요.#love',
+'r:마감 전날 밤엔 제가 별을 켜 둘게요.#love|m:전날까지 미루지 않으면 됩니다.#sweat',
+'m:마감은 피할 수 없지만 나눌 수는 있습니다.#idea|r:나눠서 하면 우아하게 끝낼 수 있어요.',
+'r:‘{title}’… 제목부터 벌써 명작이에요.#love|m:내용도 명작으로 만들죠.',
+'m:지금 하나만 끝내 두죠. 나머지는 그다음입니다.|r:하나만요. 그게 제일 쉬워요.#joy',
+'r:마감이라는 말이 싫어요. 피날레라고 불러요.#angry|m:피날레가 {dday}입니다.#sweat',
+'m:어제보다 조금만 더 하면 됩니다.|r:조금씩 하는 사람이 결국 이겨요. 제가 봤어요.#idea',
+'r:말로, 마감 앞에서 손이 떨려요.#sweat|m:손 한번 털고 물 한 잔 드세요.',
+'m:지금 속도면 맞출 수 있습니다.|r:들었어요? 맞출 수 있대요! 말로는 거짓말 안 해요.#joy',
+'r:마감 끝나면 파티해요. 분홍 케이크로요.#love|m:파티를 위해서라도 지금 하시죠.',
+'m:급할수록 쉬는 시간을 챙기세요.|r:5분 쉬고 와요. 제가 시간 재 둘게요.#idea',
+'r:{dday}… 숫자가 줄어들 때마다 심장이 뛰어요.#surprise|m:제 심장도 뜁니다.#sweat',
+'m:마감이 가까울수록 단순하게 가세요.|r:선 하나도 자신 있게요. 저처럼요.#joy',
+'r:마감 전엔 SNS 금지예요. 제 사진 보는 것만 허락할게요.#angry|m:…그것도 금지입니다.#sweat',
+'m:원고는 완벽보다 완성입니다.#idea|r:하지만 저는 완벽하고 완성됐죠.#joy',
+'r:말로, 오늘 몇 컷 했어요?#question|m:로망 응원 덕분에 조금 했습니다.#shy|r:조금이요? 많이 했다고 해요.#angry',
+'m:밤샘은 다음 날을 빼앗아 갑니다. 너무 늦지 마세요.|r:잠도 원고의 일부예요.#sleep',
+'r:마감 직전의 집중력은 마법보다 세요.#idea|m:그래도 미리 하는 게 낫습니다.#sweat',
+'m:{left}컷 남았습니다. 하나씩 하죠.|r:한 컷 끝날 때마다 제가 박수 쳐 줄게요. 짝!#joy',
+'r:마감 날엔 특별 응원 드레스 입을게요.#love|m:…드레스보다 커피가 필요합니다.#sweat',
+'m:보낼 파일은 미리 정리해 두세요.#idea|r:파일 이름도 예쁘게요. 최종_진짜최종 말고요.#sweat',
+'r:무서울 땐 저를 보세요. 저는 하나도 안 무서워요.#joy|m:로망은 원고를 안 하시니까요.#sweat',
+'m:오늘 목표를 끝내면 남은 시간은 쉬셔도 됩니다.|r:쉬는 시간엔 저랑 놀아요.#love',
+'r:‘{title}’ 끝나면 저 주인공으로 한 편 그려 줘요.#shy|m:그건 마감 끝나고 생각하시죠.',
+'m:한 번에 다 하려고 하지 마세요.|r:한 컷, 한 컷. 계단 오르듯 우아하게요.#music',
+'r:마감 앞에서도 웃는 사람이 진짜 프로예요.#joy|m:…웃어 보겠습니다.#sweat|r:그건 웃는 게 아니에요.#angry',
+'m:막히면 다음 컷으로 넘어갔다가 돌아오세요.#idea|r:말로는 가끔 진짜 똑똑해요.#surprise',
+'r:마감, 이겨 봐요. 우리 셋이서요.#love|m:셋이요?#question|r:말로, 저, 그리고 작가님이요.#joy'],
+idle:['r:말로, 심심해요.#sleep|m:할 일 목록을 보시죠.|r:…더 심심해졌어요.#sweat',
+'m:로망, 오늘 왕관이 반짝이네요.|r:매일 반짝여요. 오늘 알아챈 거예요.#joy',
+'r:말로는 왜 맨날 검은 모자예요?#question|m:손이 제일 자주 가서요.|r:분홍 모자도 손이 가게 해 줄게요.#love',
+'m:잠깐 조용히 있어 볼까요.|r:…|r:3초 지났어요. 못 참겠어요.#sweat',
+'r:말로, 저 예뻐요?#shy|m:…늘 그렇게 물으시네요.|r:대답은요?#angry|m:…예쁩니다.#shy',
+'m:졸리네요.#sleep|r:제 어깨 빌려줄 수도 있어요. 잠깐만요.#shy',
+'r:우리 처음 만난 날 기억나요?#love|m:비가 왔습니다.|r:정확해요. 감동이에요.#joy',
+'m:물 마실 시간입니다.|r:저는 장미수요.|m:…수돗물입니다.#sweat',
+'r:심심하니까 말로 모자 써 볼래요.#idea|m:안 됩니다.#angry|r:한 번만요!#tear',
+'m:개구리가 또 졸고 있네요.#sleep|r:우리 셋 중에 제일 팔자 좋아요.#joy',
+'r:거울아 거울아, 누가 제일 예쁘니?#love|m:…거울이 아니라 모니터입니다.#sweat',
+'m:허리 펴세요. 오래 앉아 계셨습니다.|r:저처럼 꼿꼿하게요. 우아함은 자세에서 나와요.#joy',
+'r:말로, 저 노래 하나 불러도 돼요?#music|m:…짧게요.|r:라~ 끝!#joy',
+'m:오늘 하루는 어땠습니까?|r:말로가 먼저 물어봐 줘서 좋아졌어요.#shy',
+'r:하암… 아, 들켰어요?#sleep|m:우아한 하품이었습니다.|r:역시 보는 눈이 있어요.#joy',
+'m:책상 정리 한번 하실까요.#idea|r:정리는 말로가, 응원은 제가 할게요.#joy',
+'r:말로 손 차가워요. 제가 잡아 줄까요?#shy|m:…괜찮습니다.#shy',
+'m:창밖에 새가 지나갔습니다.|r:저 보러 온 거예요. 확실해요.#joy|m:…그렇겠죠.#sweat',
+'r:말로, 우리 친구 맞죠?#question|m:당연한 걸 왜 물으십니까.|r:대답 듣고 싶어서요.#love',
+'m:스트레칭 한 번 하죠. 팔을 위로.|r:팔을 위로, 그리고 반짝!#joy',
+'r:배고파요. 디저트 시간 아니에요?#question|m:아직 한 시간 남았습니다.|r:시계가 틀렸어요.#angry',
+'m:잠깐 눈 감고 쉬세요. 1분만요.#sleep|r:1분 지나면 제가 노래로 깨워 드릴게요.#music',
+'r:말로는 웃을 때 입꼬리가 1픽셀 올라가요.#joy|m:…세어 보셨습니까?#surprise',
+'m:로망은 지치지도 않네요.|r:반짝임은 무한 에너지예요.#joy',
+'r:심심해서 말로 칭찬 열 개 생각했어요.#shy|m:…들어 보겠습니다.|r:비밀이에요.#joy',
+'m:할 일 하나 끝내면 쉬는 시간입니다.|r:하나요? 그럼 제가 골라 줄게요. 제일 쉬운 걸로요.#idea',
+'r:말로 모자 안에 뭐 들었어요?#question|m:개구리와 비밀입니다.|r:비밀이 더 궁금해요.#surprise',
+'m:…|r:말로, 지금 멍 때렸죠?#joy|m:…생각 중이었습니다.#sweat',
+'r:오늘도 저 덕분에 행복하죠?#love|m:…반은 맞습니다.|r:반이요?! 나머지 반은요?#angry',
+'m:같이 있어서 좋네요.#shy|r:…갑자기 그런 말 하면 반칙이에요.#shy']};
+const T30P=k=>T30[k].map(c=>c.split('|').map(x=>[x[0],x.slice(2)]));
+/* ===== 감정 표현 · 상황별 대화 · 말런·로망 위젯 · 최적화 (v3.0) ===== */
+const EMO={sweat:'sweat-droplets',angry:'anger-symbol',surprise:'red-exclamation-mark',question:'red-question-mark',love:'sparkling-heart',sleep:'zzz',idea:'light-bulb',dizzy:'dizzy',music:'musical-notes',tear:'droplet',boom:'collision',heart:'growing-heart'};
+const EMOC=['joy','shy','sweat','angry','surprise','question','love','sleep','idea','dizzy','music','tear','boom','heart'].map(x=>'e-'+x);
+function autoEmo(t){if(/^…|…$/.test(t))return'sweat';if(/안 됩니다|하지 마|치사|아니거든|틀렸/.test(t))return'angry';if(/예쁘|귀여|멋있|고마|좋아해|칭찬|반칙/.test(t))return'shy';
+ if(/졸|하품|자러|잠이|자요/.test(t))return'sleep';if(/^(어머|꺄|헉|와)|!!/.test(t))return'surprise';if(/반짝|라라|노래/.test(t))return'music';if(/\?$/.test(t)&&Math.random()<.5)return'question';if(/!$/.test(t)&&Math.random()<.5)return'joy';return null}
+{const _c=chibi;chibi=function(who,cls,extra){return _c(who,cls,extra).replace(' chw"',' chw who-'+who+'"')}}
+function chOf(who){return who==='m'?($('.stage .ch1')||$('.fscene .fch1')||$('.wchi .wc1')):($('.stage .ch2')||$('.fscene .fch2')||$('.gch')||$('.wchi .wc2')||$('.dkft .chw'))}
+function emote(who,emo,el){el=el||chOf(who);if(!el||!emo)return;el.querySelectorAll(':scope>.emo,:scope>.blush').forEach(x=>x.remove());el.classList.remove(...EMOC);
+ if(!motion()&&!EMO[emo]&&emo!=='shy'&&emo!=='love')return;void el.offsetWidth;el.classList.add('e-'+emo);
+ let h='';if(EMO[emo])h+=`<img class="emo emo-${emo}" src="img/emo/${EMO[emo]}.png" alt="">`;if(emo==='shy'||emo==='love')h+='<img class="blush b1" src="img/emo/blush.png" alt=""><img class="blush b2" src="img/emo/blush.png" alt="">';
+ if(h)el.insertAdjacentHTML('beforeend',h);clearTimeout(el._emoT);el._emoT=setTimeout(()=>{el.classList.remove('e-'+emo);el.querySelectorAll(':scope>.emo,:scope>.blush').forEach(x=>x.remove())},2700)}
+playTalk=function(script,v,snd){const b1=$('#tb1'),b2=$('#tb2');if(!b1||!b2)return;clearTimeout(talkT);talkBusy=true;let i=0;
+ const step=()=>{const B1=$('#tb1'),B2=$('#tb2');if(!B1||!B2){talkBusy=false;return}
+  if(i>=script.length){talkT=setTimeout(()=>{[B1,B2].forEach(b=>b.classList.remove('on'));talkBusy=false},2600);return}
+  const who=script[i][0];let txt=script[i][1].replace(/\{(\w+)\}/g,(_,k)=>v&&v[k]!=null?v[k]:''),emo=null;const mm=txt.match(/#(\w+)$/);if(mm){emo=mm[1];txt=txt.slice(0,-mm[0].length)}else emo=autoEmo(txt);
+  const me=who==='m'?B1:B2,ot=who==='m'?B2:B1,ch=chOf(who);
+  ot.classList.remove('on');me.textContent=txt;me.classList.remove('on');void me.offsetWidth;me.classList.add('on');
+  if(ch&&!emo){ch.classList.remove('jmp','lean');void ch.offsetWidth;ch.classList.add(i%2?'lean':'jmp')}
+  emote(who,emo,ch);
+  if(snd&&i===0)try{sfx(who==='m'?'blip':'pop')}catch(e){}
+  if(emo==='love'&&i===script.length-1)heartFx();
+  i++;talkT=setTimeout(step,Math.min(4200,1400+txt.length*55))};step()};
+/* 상황별 30개씩 붙이기 */
+TALK.any.push(...T30P('idle'));TALK.dl.push(...T30P('dl'));TALKX.rain.push(...T30P('rain'));TALKX.snow.push(...T30P('snow'));TALKX.clear=T30P('clear');
+for(const k of['broom','frog','wand','bubble'])ACTX[k].push(...T30P(k));
+{const _tc=talkCtx;talkCtx=function(){const c=_tc();if(wxNow()==='clear')c.pool.push(...TALKX.clear);return c}}
+{const _wp=wxPool;wxPool=function(kind){const r=_wp(kind);return wxNow()==='clear'&&kind!=='t'?r.concat(TALKX.clear):r}}
+/* 혼자서 하는 작은 표정 */
+setInterval(()=>{if(document.hidden||talkBusy||!motion())return;const w=Math.random()<.5?'m':'r',el=chOf(w);if(!el||Math.random()>.35)return;
+ const wx=wxNow(),h=new Date().getHours();emote(w,pick(h>=23||h<5?['sleep','sleep','music']:wx==='rain'?['sweat','music','question']:wx==='snow'?['love','surprise','music']:['music','idea','love','question','joy']))},16000);
+/* 말런·로망 위젯 */
+function stageHTML(){const st=(n,i)=>`<img class="sst s${i}" src="img/px/${n}.png" alt="">`;return`<div class="stage"><i class="wxl" aria-hidden="true"></i>${st('sparkles',6)}${st('tulip',7)}${st('mushroom',8)}${st('cherry-blossom',9)}<div class="tb1" id="tb1"></div><div class="tb2" id="tb2"></div>${chibi('m','ch1','data-act="talk" data-k="m" title="말런"')}${chibi('r','ch2','data-act="talk" data-k="r" title="로망"')}<span class="heartfx" id="heartfx"></span><i class="bbl" style="left:22%"></i><i class="bbl" style="left:70%;animation-delay:-2s"></i><span class="ground"></span></div>`}
+function vDeskStage(){const d=P(T());return`<div class="page" id="page"><div class="dks"><div class="dkshd"><span class="hdate">${d.getMonth()+1}.${pad(d.getDate())} ${DOWE[d.getDay()]}</span>${wxTagHTML()}${cactsHTML(['broom','frog','wand','bubble'])}<span class="hlv" title="말런·로망 호감도">Lv.${lvOf(F().xp)}</span></div>${stageHTML()}</div></div>`}
+/* 성능: 창을 안 보고 있을 땐 장식 움직임 멈춤 */
+{const idle=on=>document.body.classList.toggle('fxidle',on);window.addEventListener('blur',()=>idle(true));window.addEventListener('focus',()=>idle(false));document.addEventListener('visibilitychange',()=>idle(document.hidden||!document.hasFocus()));if(!document.hasFocus())idle(true)}
+
+
+{const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null;
+ if(a==='dkpop'){sfx('pop');modal('바탕화면 위젯',`<div id="dkpop">${dkSetHTML()}</div><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`);return}
+ if(a==='dkshort'){if(!APP||!APP.wdgShortcut)return;APP.wdgShortcut().then(r=>{if(r&&r.ok){sfx('fanfare');island.flash('바탕화면에 ‘말런 · 로망’ 바로가기를 만들었어요')}else island.flash('바로가기를 못 만들었어요'+(r&&r.error?': '+r.error:''))});return}
+ return _a(el,e)}}
+{const _p=paintW;paintW=function(st){_p(st);const box=$('#dkpop');if(st&&box)box.innerHTML=dkSetHTML()}}
 
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';

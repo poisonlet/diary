@@ -1,7 +1,7 @@
 {
   "name": "diary",
   "productName": "Diary",
-  "version": "2.9.0",
+  "version": "3.0.0",
   "description": "Diary — 마감 다이어리",
   "main": "main.js",
   "author": "me",

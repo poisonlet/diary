@@ -1,7 +1,7 @@
 {
- "version": "2.9.1",
+ "version": "3.0.0",
  "shell": "2.4.0",
- "notes": "설정에서 먼슬리 위젯과 컷 타이머 위젯을 따로 켜고 끌 수 있어요. 켜면 위젯이 다른 창 뒤에 숨지 않고 앞으로 나와요.",
+ "notes": "말런·로망 위젯, 감정 표현(땀방울·홍조 등), 상황별 대화 270개, 가벼워진 움직임",
  "date": "2026-11-29",
  "files": [
   {
@@ -495,6 +495,71 @@
    "sha256": "11a971b54a4a64051fc53a6761985a7e1c384b11cfb9a4a9ea16a50d1e4c3755"
   },
   {
+   "path": "img/emo/anger-symbol.png",
+   "size": 303,
+   "sha256": "0ab0f14daffcd9cbc040bda3d7fde0aacf7e8e9b70f127c7088be97bf796b154"
+  },
+  {
+   "path": "img/emo/blush.png",
+   "size": 109,
+   "sha256": "c103d2a9a54466af6fa5761563322593d64f27fd2d84fb6abb852c5c0668dfd5"
+  },
+  {
+   "path": "img/emo/collision.png",
+   "size": 326,
+   "sha256": "aa58b0a309b0d4fbc3e8841b853ccbe14061e78bf081b2512331616ab055fc0f"
+  },
+  {
+   "path": "img/emo/dizzy.png",
+   "size": 337,
+   "sha256": "b00ac240ef71190527a23147de8993c88a512e86be0df3658b39e626349f81d6"
+  },
+  {
+   "path": "img/emo/droplet.png",
+   "size": 218,
+   "sha256": "a17bee97d05ab9cc632e4b45ac4b92e94fde5b7a3a794a7dbab81646bf7c0b71"
+  },
+  {
+   "path": "img/emo/growing-heart.png",
+   "size": 363,
+   "sha256": "5f15bf6f83483c35c386df066531ebfefb66d2748d59263309afeb460bb30d50"
+  },
+  {
+   "path": "img/emo/light-bulb.png",
+   "size": 333,
+   "sha256": "268423829f0bd80ab2245eeec05a66582713c22fa5d3c720be52055853b2c1b7"
+  },
+  {
+   "path": "img/emo/musical-notes.png",
+   "size": 274,
+   "sha256": "fbe8d7737f77b4e99c2ada01d60eb5efccc96fb336e7347c9cd1200d985ee015"
+  },
+  {
+   "path": "img/emo/red-exclamation-mark.png",
+   "size": 166,
+   "sha256": "b9dbe4e21c964c87605d090241f2096caa86de7a71b16ab81ed7ba8b6e0ff1b9"
+  },
+  {
+   "path": "img/emo/red-question-mark.png",
+   "size": 263,
+   "sha256": "581af9d6f2a1f3de1051a3edd9d6afe9aad3b7c0cdadc9e89220f1e93b024786"
+  },
+  {
+   "path": "img/emo/sparkling-heart.png",
+   "size": 328,
+   "sha256": "ac832f0cb1bad4ed92d8aa2ad0967df9191d1795094206171b67a27a66c7d755"
+  },
+  {
+   "path": "img/emo/sweat-droplets.png",
+   "size": 347,
+   "sha256": "780ae2cad247200dab1ffae3a27654ecf2968f61a9a34124ad439248013e0d7c"
+  },
+  {
+   "path": "img/emo/zzz.png",
+   "size": 313,
+   "sha256": "bd0aa7a488a51b8a369361e62c8e856ca38cc3bcc309522daf641c678cabd203"
+  },
+  {
    "path": "img/pink-c.png",
    "size": 3100,
    "sha256": "24f1a4b55f629ba2b9c8fe94ddb98204e243b65f447f4d076a946e82cbff1e83"
@@ -935,6 +1000,11 @@
    "sha256": "3058666b8658b00da37c8018a8445335a49aac7be5cfdfff9616c89178912497"
   },
   {
+   "path": "img/stage-icon.png",
+   "size": 3130,
+   "sha256": "786e27404e1fe8640f8938580e0784d31f145fde424eaf17286fe5f4042758c5"
+  },
+  {
    "path": "img/ui/b-cream.png",
    "size": 122,
    "sha256": "605dbca8a0501a0b49cbcd88bf5a966e6585d79917f965217537743d6b90d3cd"
@@ -1146,8 +1216,8 @@
   },
   {
    "path": "index.html",
-   "size": 439984,
-   "sha256": "b0ecd41fd17bc9eaa49f960d861a2d9f7150bb9d6cb44b9743156bbe85945f39"
+   "size": 482669,
+   "sha256": "c100903806a5b437f36b67ce25cd4c0244cbb08bd1d2949abc6c5078a2e23901"
   },
   {
    "path": "js/confetti.js",
@@ -1203,6 +1273,11 @@
    "path": "postit.html",
    "size": 4593,
    "sha256": "7661954fc52e657b1f3d08889f656ef882e6cb809846c9536f1d1d21360cc5d8"
+  },
+  {
+   "path": "stage.ico",
+   "size": 30752,
+   "sha256": "bc95688cbbdf8204b4f5eb4fe24858d271f6029c6e61430375cf5848ee301a67"
   }
  ]
 }

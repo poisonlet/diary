@@ -72,7 +72,7 @@ function createWindow() {
     webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false, preload: PRELOAD }
   });
   win.loadFile(path.join(uiDir(), 'index.html'));
-  win.once('ready-to-show', () => { if (!process.argv.includes('--hidden')) win.show(); });
+  win.once('ready-to-show', () => { if (!process.argv.includes('--hidden') && !process.argv.includes('--stage')) win.show(); });
   win.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
   win.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) { e.preventDefault(); shell.openExternal(url); } });
   // 닫기 = 트레이로 숨기기 (알림이 계속 오도록)
@@ -219,9 +219,9 @@ ipcMain.on('note:cmd', (e, d) => {
 ipcMain.on('note:ready', (e, id) => { const n = notes.find(x => x.id === id); if (n) sendData(n); });
 
 /* ---------- 바탕화면 위젯 (먼슬리 · 컷 타이머) ---------- */
-const KINDS = { month: { w: 660, h: 470, mw: 500, mh: 380, title: 'Diary 먼슬리' }, timer: { w: 290, h: 420, mw: 250, mh: 360, title: 'Diary 컷 타이머' } };
+const KINDS = { month: { w: 660, h: 470, mw: 500, mh: 380, title: 'Diary 먼슬리' }, timer: { w: 290, h: 420, mw: 250, mh: 360, title: 'Diary 컷 타이머' }, stage: { w: 460, h: 330, mw: 330, mh: 250, title: '말런 · 로망' } };
 const WDG_FILE = () => path.join(app.getPath('userData'), 'widget.json');
-let wcfg = { month: { open: false, top: false, lock: false, b: null }, timer: { open: false, top: false, lock: false, b: null } };
+let wcfg = { month: { open: false, top: false, lock: false, b: null }, timer: { open: false, top: false, lock: false, b: null }, stage: { open: false, top: false, lock: false, b: null } };
 try {
   const old = JSON.parse(fs.readFileSync(WDG_FILE(), 'utf8'));
   if (old.month || old.timer) { for (const k of Object.keys(KINDS)) wcfg[k] = Object.assign(wcfg[k], old[k] || {}); }
@@ -233,12 +233,12 @@ const wAlive = k => wwins[k] && !wwins[k].isDestroyed();
 function wState() { const o = {}; for (const k of Object.keys(KINDS)) o[k] = { open: wAlive(k), top: !!wcfg[k].top, lock: !!wcfg[k].lock }; return o; }
 function sendW() { const st = wState(); for (const w of [win, ...Object.values(wwins)]) if (w && !w.isDestroyed()) w.webContents.send('wdg:state', st); if (tray && trayMenu) tray.setContextMenu(trayMenu()); }
 function onScreen(b) { return b && b.x != null && screen.getAllDisplays().some(d => { const r = d.workArea; return b.x < r.x + r.width - 40 && b.x + b.width > r.x + 40 && b.y >= r.y - 10 && b.y < r.y + r.height - 40; }); }
-function openWidget(k) {
+function openWidget(k, user) {
   if (!KINDS[k]) return;
-  if (wAlive(k)) { wwins[k].showInactive(); return; }
+  if (wAlive(k)) { const x = wwins[k]; if (user) { x.show(); x.moveTop(); } else x.showInactive(); return; }
   const K = KINDS[k], c = wcfg[k], wa = screen.getPrimaryDisplay().workArea;
   let b = onScreen(c.b) ? c.b : null;
-  if (!b) b = k === 'month' ? { width: K.w, height: K.h, x: wa.x + wa.width - K.w - 24, y: wa.y + 24 } : { width: K.w, height: K.h, x: wa.x + wa.width - K.w - 24, y: wa.y + Math.min(wa.height - K.h - 24, KINDS.month.h + 40) };
+  if (!b) b = k === 'month' ? { width: K.w, height: K.h, x: wa.x + wa.width - K.w - 24, y: wa.y + 24 } : k === 'timer' ? { width: K.w, height: K.h, x: wa.x + wa.width - K.w - 24, y: wa.y + Math.min(wa.height - K.h - 24, KINDS.month.h + 40) } : { width: K.w, height: K.h, x: wa.x + 24, y: wa.y + wa.height - K.h - 24 };
   const w = new BrowserWindow({
     ...b, minWidth: K.mw, minHeight: K.mh, frame: false, title: K.title, icon, backgroundColor: '#fff5f8',
     skipTaskbar: true, alwaysOnTop: !!c.top, resizable: !c.lock, movable: !c.lock,
@@ -247,7 +247,7 @@ function openWidget(k) {
   });
   wwins[k] = w;
   w.loadFile(path.join(uiDir(), 'index.html'), { query: { deskw: k } });
-  w.once('ready-to-show', () => w.showInactive());
+  w.once('ready-to-show', () => { if (user) { w.show(); w.moveTop(); } else w.showInactive(); });
   w.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
   w.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) { e.preventDefault(); shell.openExternal(url); } });
   const keep = () => { if (!w.isDestroyed()) { wcfg[k].b = w.getBounds(); wsave(); } };
@@ -257,14 +257,24 @@ function openWidget(k) {
 }
 function closeWidget(k) { wcfg[k].open = false; wsave(); if (wAlive(k)) wwins[k].close(); sendW(); }
 ipcMain.handle('wdg:get', () => wState());
+// 바탕화면에 '말런 · 로망' 바로가기 (Diary.exe --stage)
+ipcMain.handle('wdg:shortcut', () => {
+  try {
+    const ico = path.join(app.getPath('userData'), 'stage.ico');
+    try { fs.writeFileSync(ico, fs.readFileSync(path.join(__dirname, 'stage.ico'))); } catch (_) {}
+    const lnk = path.join(app.getPath('desktop'), '말런 · 로망.lnk');
+    const ok = shell.writeShortcutLink(lnk, 'create', { target: process.execPath, args: '--stage', icon: fs.existsSync(ico) ? ico : process.execPath, iconIndex: 0, description: 'Diary 말런 · 로망 위젯' });
+    return { ok, path: lnk };
+  } catch (e) { return { ok: false, error: String(e && e.message || e) }; }
+});
 ipcMain.on('wdg:cmd', (e, d) => {
   let k = 'month', c = d;
   if (d && typeof d === 'object') { k = d.k; c = d.c; }
   if (!KINDS[k]) return;
   const w = wwins[k];
-  if (c === 'open') openWidget(k);
+  if (c === 'open') openWidget(k, true);
   else if (c === 'close') closeWidget(k);
-  else if (c === 'toggle') wAlive(k) ? closeWidget(k) : openWidget(k);
+  else if (c === 'toggle') wAlive(k) ? closeWidget(k) : openWidget(k, true);
   else if (c === 'top') { wcfg[k].top = !wcfg[k].top; wsave(); if (wAlive(k)) w.setAlwaysOnTop(wcfg[k].top); }
   else if (c === 'lock') { wcfg[k].lock = !wcfg[k].lock; wsave(); if (wAlive(k)) { w.setMovable(!wcfg[k].lock); w.setResizable(!wcfg[k].lock); } }
   else if (c === 'main') show();
@@ -273,21 +283,22 @@ ipcMain.on('wdg:cmd', (e, d) => {
 let trayMenu = null;
 
 /* ---------- 시작 ---------- */
-app.on('second-instance', show);
+app.on('second-instance', (e, argv) => { if (argv && argv.includes('--stage')) openWidget('stage', true); else show(); });
 app.whenReady().then(() => {
   session.defaultSession.setPermissionRequestHandler((wc, perm, cb) => cb(['notifications', 'clipboard-sanitized-write', 'clipboard-read'].includes(perm)));
   session.defaultSession.setPermissionCheckHandler((wc, perm) => ['notifications', 'clipboard-sanitized-write'].includes(perm));
   createWindow();
   setTimeout(() => checkUpdate(false), 8000);
   setInterval(() => checkUpdate(false), 10 * 60e3);
-  setTimeout(() => { for (const k of Object.keys(KINDS)) if (wcfg[k].open) openWidget(k); }, 1200);
+  setTimeout(() => { for (const k of Object.keys(KINDS)) if (wcfg[k].open || (k === 'stage' && process.argv.includes('--stage'))) openWidget(k, k === 'stage' && process.argv.includes('--stage')); }, 1200);
   tray = new Tray(icon.resize({ width: 16, height: 16 }));
   tray.setToolTip('Diary');
   const startup = () => app.getLoginItemSettings().openAtLogin;
   const menu = () => Menu.buildFromTemplate([
     { label: 'Diary 열기', click: show },
-    { label: '먼슬리 위젯', type: 'checkbox', checked: wAlive('month'), click: () => (wAlive('month') ? closeWidget('month') : openWidget('month')) },
-    { label: '컷 타이머 위젯', type: 'checkbox', checked: wAlive('timer'), click: () => (wAlive('timer') ? closeWidget('timer') : openWidget('timer')) },
+    { label: '먼슬리 위젯', type: 'checkbox', checked: wAlive('month'), click: () => (wAlive('month') ? closeWidget('month') : openWidget('month', true)) },
+    { label: '컷 타이머 위젯', type: 'checkbox', checked: wAlive('timer'), click: () => (wAlive('timer') ? closeWidget('timer') : openWidget('timer', true)) },
+    { label: '말런 · 로망 위젯', type: 'checkbox', checked: wAlive('stage'), click: () => (wAlive('stage') ? closeWidget('stage') : openWidget('stage', true)) },
     { label: '업데이트 확인', click: () => { show(); checkUpdate(true); } },
     { label: '포스트잇 보이기/숨기기', click: () => { notesOn = !notesOn; applyVisibility(); if (mainReady()) win.webContents.send('notes:shown', notesOn); } },
     { label: '윈도우 시작할 때 같이 켜기', type: 'checkbox', checked: startup(), click: m => { app.setLoginItemSettings({ openAtLogin: m.checked, args: ['--hidden'] }); tray.setContextMenu(menu()); } },
