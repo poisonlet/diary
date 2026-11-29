@@ -1792,6 +1792,101 @@ body.deskw .island{display:none!important}
 body.deskw::-webkit-scrollbar{width:6px}
 body.deskw::-webkit-scrollbar-thumb{background:var(--du)}
 body.deskw::-webkit-scrollbar-track{background:transparent}
+/* v13: 바탕화면 위젯 — 먼슬리 · 컷 타이머 */
+body.dk-month,body.dk-timer{min-height:100vh}
+body.dk-month .layout,body.dk-timer .layout{padding:0!important;max-width:none!important}
+body.dk-month #view,body.dk-timer #view,body.dk-month .page,body.dk-timer .page{padding:0!important;margin:0!important}
+.dkm{display:grid;grid-template-columns:minmax(0,1fr) 178px;gap:8px;height:calc(100vh - 52px);padding:0 8px 8px;box-sizing:border-box}
+.dkcal,.dkday,.dkrt,.dkti{border:11px solid transparent;border-image:url(img/ui/fr-pink.png) 11 round;background:var(--pp) padding-box;box-shadow:4px 5px 0 rgba(83,79,76,.22)}
+.dkrt{border-image-source:url(img/ui/fr-green.png);background:#f3fbf1 padding-box}
+.dkcal{display:flex;flex-direction:column;min-height:0;padding:4px 6px 6px}
+.dkhd{display:flex;align-items:center;gap:6px;padding:2px 2px 6px;border-bottom:2px dotted var(--du);margin-bottom:5px}
+.dkhd b{font:700 30px/1 'Galmuri11';color:var(--pk);text-shadow:2px 0 var(--g),-2px 0 var(--g),0 2px var(--g),0 -2px var(--g),4px 4px 0 var(--ro);margin:0 4px 0 2px}
+.dkhd b small{font-size:12px;margin-left:2px;text-shadow:none;color:var(--wi)}
+.dkhd>span{font:700 10px 'Galmuri11';color:var(--mo);letter-spacing:.1em;margin-right:auto}
+.dkar,.dkto{border:0;background:var(--cr);color:var(--wi);font:700 10px 'Galmuri11';height:22px;min-width:22px;padding:0 6px;cursor:pointer;box-shadow:0 0 0 2px var(--du),2px 2px 0 2px rgba(83,79,76,.18)}
+.dkto{background:var(--pk)}
+.dkar:hover,.dkto:hover{background:var(--cr2)}
+.dkdow{display:grid;grid-template-columns:repeat(7,1fr);text-align:center;font:700 10px 'Galmuri11';color:var(--br);padding:0 0 4px}
+.dkdow .sun{color:var(--wi)}.dkdow .sat{color:var(--mo)}
+.dkgrid{flex:1;min-height:0;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:repeat(var(--r),minmax(0,1fr));gap:3px}
+.dkc{position:relative;border:0;background:var(--cr);box-shadow:inset 0 0 0 2px var(--cr2);padding:3px 3px 2px;text-align:left;display:flex;flex-direction:column;gap:2px;min-width:0;min-height:0;overflow:hidden;cursor:pointer;font-family:'Galmuri11'}
+.dkc:hover{background:var(--cr2)}
+.dkn{font:700 11px/1 'Galmuri11';color:var(--dk);padding:1px 2px}
+.dkc.sun .dkn{color:var(--wi)}.dkc.sat .dkn{color:var(--mo)}
+.dkc.oth{opacity:.38}
+.dkc.tdy{background:var(--lp);box-shadow:inset 0 0 0 2px var(--pk)}
+.dkc.tdy .dkn{align-self:flex-start;background:var(--wi);color:var(--cr)}
+.dkc.sel{box-shadow:inset 0 0 0 2px var(--wi),inset 0 0 0 4px var(--cr)}
+.dkt{position:absolute;top:2px;right:2px;font:700 9px/1 'Galmuri11';font-style:normal;background:var(--pk);color:var(--wi);padding:2px 3px;box-shadow:0 0 0 1px var(--ro)}
+.dkt.ok{background:var(--mi);color:var(--fo);box-shadow:0 0 0 1px var(--gr)}
+.dkl{display:flex;flex-direction:column;gap:2px;min-width:0}
+.dkl i{display:block;font:400 9px/1.35 'Galmuri11';font-style:normal;color:var(--dk);background:var(--pp);border-left:3px solid var(--c);padding:0 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dkl b{font:700 9px 'Galmuri11';color:var(--ro);padding-left:2px}
+.dkside{display:flex;flex-direction:column;gap:8px;min-height:0}
+.dkst{font:700 10px 'Galmuri11';color:var(--wi);letter-spacing:.06em;margin:0 0 6px;display:flex;align-items:center;gap:6px}
+.dkst em{font-style:normal;color:var(--mo);margin-left:auto}
+.dkrt{padding:4px 6px 6px}
+.dkr{display:flex;align-items:center;gap:7px;width:100%;border:0;background:var(--cr);padding:4px 6px 4px 4px;margin-top:5px;cursor:pointer;box-shadow:0 0 0 2px var(--pa),2px 2px 0 2px rgba(83,79,76,.14);text-align:left}
+.dkr:first-of-type{margin-top:0}
+.dkr .ri{width:24px;height:24px;display:grid;place-items:center;background:var(--c);color:var(--cr);box-shadow:inset 0 0 0 2px rgba(255,255,255,.35)}
+.dkr b{flex:1;min-width:0;font:700 11px 'Galmuri11';color:var(--dk);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dkr i{font:700 12px 'Galmuri11';font-style:normal;color:var(--fo)}
+.dkr.on{background:var(--mi);box-shadow:0 0 0 2px var(--gr),2px 2px 0 2px rgba(83,79,76,.14)}
+.dkr.on b{color:var(--fo)}
+.dkr:hover{transform:translateY(-1px)}
+.dkday{flex:1;min-height:0;overflow:auto;padding:4px 6px 6px}
+.dkag,.dktd{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.dkag li{display:flex;align-items:center;gap:5px;font:400 11px 'Galmuri11';color:var(--dk);min-width:0}
+.dkag li i{width:7px;height:7px;flex:none;background:var(--c);box-shadow:0 0 0 1px var(--g)}
+.dkag li small{font-size:10px;color:var(--br);flex:none}
+.dkag li span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dkag li.due span{color:var(--wi);font-weight:700}
+.dktd{margin-top:6px;padding-top:6px;border-top:2px dotted var(--pa)}
+.dktd:empty{display:none}
+.dktd li{display:flex;align-items:center;gap:6px;font:400 11px 'Galmuri11';color:var(--dk)}
+html body.glass.pix .dktd .ck{width:13px;height:13px;min-width:13px;box-shadow:0 0 0 2px var(--g)}
+html body.glass.pix .dktd .ck svg{width:10px;height:10px}
+.dktd li.done span{text-decoration:line-through;color:var(--ol)}
+.dkadd{display:flex;align-items:center;gap:4px;margin-top:6px;color:var(--br);background:var(--cr);padding:3px 5px;box-shadow:0 0 0 2px var(--pa)}
+.dkadd input{flex:1;min-width:0;border:0;background:transparent;font:400 11px 'Galmuri11';color:var(--dk);outline:0}
+.dke{margin:4px 0 0;font:400 10px 'Galmuri11';color:var(--ol)}
+/* 컷 타이머 위젯 */
+.dkti{margin:0 8px 8px;border-width:18px;border-image:url(img/ui/fr-orn-pink.png) 18 round;background:var(--cr) padding-box;padding:2px 4px 4px;display:flex;flex-direction:column;gap:8px;min-height:calc(100vh - 52px);box-sizing:border-box}
+.dkph{display:flex;align-items:center;gap:6px}
+.dkph img{width:18px;height:18px;image-rendering:pixelated}
+.dkph select{flex:1;min-width:0;font:700 11px 'Galmuri11';color:var(--wi);background:var(--pp);border:0;padding:4px 6px;box-shadow:0 0 0 2px var(--du);outline:0}
+.dkclock{text-align:center;padding:6px 0 0}
+.dkdig{display:block;font:700 46px/1 'Galmuri11';color:var(--pk);letter-spacing:.02em;font-variant-numeric:tabular-nums;text-shadow:2px 0 var(--g),-2px 0 var(--g),0 2px var(--g),0 -2px var(--g),5px 5px 0 var(--ro)}
+.dkti.run .dkdig{color:var(--mi);text-shadow:2px 0 var(--fo),-2px 0 var(--fo),0 2px var(--fo),0 -2px var(--fo),5px 5px 0 var(--mo)}
+.dkti.over .dkdig{animation:ctblink 1s steps(2) infinite}
+.dkti.paused .dkdig{color:var(--pa)}
+.dkmsg{display:block;margin-top:8px;font:400 10px 'Galmuri11';color:var(--br)}
+.dkti.over .dkmsg{color:var(--wi);font-weight:700}
+.dkblk{display:grid;grid-template-columns:repeat(20,1fr);gap:2px}
+.dkblk i{height:10px;background:var(--cr2);box-shadow:inset 0 0 0 1px var(--pa)}
+.dkblk i.on{background:var(--gr);box-shadow:inset 0 0 0 1px var(--mo)}
+.dkti.over .dkblk i{background:var(--pk);box-shadow:inset 0 0 0 1px var(--ro)}
+.dkseg{display:grid;grid-template-columns:repeat(4,1fr);gap:4px}
+.dkseg button{font:700 10px 'Galmuri11';padding:5px 0;border:0;background:var(--pp);color:var(--br);box-shadow:0 0 0 2px var(--pa);cursor:pointer}
+.dkseg button[aria-pressed=true]{background:var(--pk);color:var(--wi);box-shadow:0 0 0 2px var(--ro)}
+.dkseg button:disabled{cursor:default;opacity:.5}.dkseg button[aria-pressed=true]:disabled{opacity:1}
+.dkbt{display:flex;gap:6px}
+html body.glass.pix .dkbt .btn{min-height:34px;font-size:12px}
+.dkbt .dkgo{flex:1}
+.dkbt .dksm{width:38px;padding:0}
+.dkft{display:flex;align-items:flex-end;gap:6px;margin-top:auto;padding-top:6px;border-top:2px dotted var(--du)}
+.dkft .chw{height:58px;flex:none}
+.dkft .chw .chimg{height:58px;width:auto}
+.dkft .chw .bubb{display:none}
+.dkbub{flex:1;min-width:0;align-self:center;font:400 10px/1.45 'Galmuri11';color:var(--wi);background:var(--pp);padding:5px 7px;box-shadow:0 0 0 2px var(--du)}
+.dkcnt{text-align:center;flex:none;padding:0 2px 2px}
+.dkcnt b{display:block;font:700 26px/1 'Galmuri11';color:var(--fo)}
+.dkcnt small{font:400 9px 'Galmuri11';color:var(--br)}
+.dkt-empty{margin:0 8px;text-align:center;padding:30px 10px;background:var(--pp);font:400 12px 'Galmuri11';color:var(--br)}
+.dkt-empty img{width:32px;image-rendering:pixelated}
+html body.glass.pix .dkadd input{border:0!important;border-image:none!important;box-shadow:none!important;background:transparent!important;padding:2px 0!important;height:auto!important;min-height:0!important;font:400 11px 'Galmuri11'!important}
+.dkft .chw .umbr{top:-40%;width:110%;left:-5%}
 </style>
 </head>
 <body class="glass pix">
@@ -2308,7 +2403,7 @@ function vSet(){const inApp=!!(notif.dk&&notif.dk.notification);return`<div clas
  ${box('','VIEW','보기',`<div class="fld"><span>한 주 시작</span><div class="seg">${[[0,'일요일'],[1,'월요일']].map(([v,l])=>`<button type="button" data-act="ws" data-v="${v}" aria-pressed="${S.prefs.ws===v}">${l}</button>`).join('')}</div></div><div class="fld" style="margin-top:10px"><span>효과음</span><div class="seg"><button type="button" data-act="sfxon" aria-pressed="${S.prefs.sfx!==false}">켜기</button><button type="button" data-act="sfxoff" aria-pressed="${S.prefs.sfx===false}">끄기</button><button type="button" data-act="sfxtest">들어 보기</button></div></div><div class="fld" style="margin-top:10px"><span>날씨</span><div class="seg">${[['auto','자동 (랜덤)'],['clear','맑음'],['rain','비'],['snow','눈']].map(([v,l])=>`<button type="button" data-act="wxset" data-v="${v}" aria-pressed="${(S.prefs.wx||'auto')===v}">${l}</button>`).join('')}</div></div><div class="fld" style="margin-top:10px"><span>집중이 흐트러지면</span><div class="seg"><button type="button" data-act="still" aria-pressed="${!!S.prefs.still}">움직임 줄이기</button><button type="button" data-act="big" aria-pressed="${!!S.prefs.big}">글자 크게</button></div></div><div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-act="labels">${ic('tag',15)} 태그와 색</button><button type="button" class="btn sm" data-act="view" data-v="routine">${ic('pill',15)} 루틴 고치기</button></div>`)}
  ${box('','CREDITS','꾸밈 재료 출처',`<ul class="list" style="font-size:13.5px">${[['Pretendard','한글 글꼴 · OFL'],['NES.css','픽셀 아이콘 · MIT'],['갈무리 Galmuri','픽셀 한글 글꼴 (quiple) · OFL'],['Fluent Emoji Flat','픽셀로 다시 찍은 스티커 (Microsoft) · MIT'],['pixelarticons','픽셀 아이콘 (Gerrit Halfmann) · MIT'],['Phosphor Icons','아이콘 · MIT'],['OpenMoji','스티커 · CC BY-SA 4.0'],['Rough.js · GSAP · canvas-confetti','손그림 선 · 움직임 · 색종이']].map(([a,b])=>`<li style="grid-template-columns:1fr;gap:0;cursor:default"><span class="d" style="text-align:left">${a}</span><span class="x">${b}</span></li>`).join('')}</ul>`)}
  ${APP&&APP.updCheck?box('','UPDATE','업데이트',`<div id="updBox" class="updbox"><p class="muted" style="margin:0 0 10px">GitHub(poisonlet/diary)에 새 버전이 올라오면 프로그램이 켜질 때, 10분마다, 그리고 창을 다시 볼 때 알아서 받아요.</p><div class="row"><button type="button" class="btn r" id="updBtn">${ic('arrow-clockwise',15)} 지금 업데이트 확인</button></div><p id="updMsg" style="margin:10px 0 0"></p></div>`):''}
- ${box('','WIDGET','위젯',`${APP&&APP.wdgCmd?`<p style="margin:0 0 10px"><b>바탕화면 위젯</b>은 오늘 컷 · 컷 타이머 · 할 일 · 루틴을 작은 창으로 띄워 둬요. 메인 창을 닫아도 남아 있고, 다음에 켤 때도 그 자리에 다시 떠요.</p><div class="row" style="margin-bottom:14px"><button type="button" class="btn sm r" data-act="deskw"><img src="img/px/glowing-star.png" alt="" style="width:16px;height:16px;image-rendering:pixelated"><span>바탕화면 위젯</span></button></div>`:APP?`<p style="margin:0 0 14px"><b>바탕화면 위젯</b>은 새 프로그램(v2.8)부터 쓸 수 있어요. 받은 zip을 풀어 덮어쓰면 기록은 그대로예요.</p>`:''}<p style="margin:0 0 10px"><b>휴대폰</b>에서 Diary를 열면 오늘 할 일 · 컷 · 루틴만 모은 <b>위젯 보기</b>로 열려요. 브라우저 메뉴의 <b>홈 화면에 추가</b>를 누르면 앱처럼 아이콘이 생겨요.</p><div class="row"><button type="button" class="btn sm r" data-act="widgeton">위젯 보기 미리 보기</button></div>`)}
+ ${box('','WIDGET','위젯',`${APP&&APP.wdgV?`<p style="margin:0 0 10px"><b>바탕화면 위젯</b>은 메인 창을 닫아도 바탕화면에 남아 있고, 다음에 켤 때도 그 자리에 다시 떠요.</p><div class="row" style="margin-bottom:12px;gap:6px;flex-wrap:wrap"><button type="button" class="btn sm r" data-act="deskw" data-k="month"><img src="img/px/spiral-calendar.png" alt="" style="width:16px;height:16px;image-rendering:pixelated"> 먼슬리 위젯</button><button type="button" class="btn sm r" data-act="deskw" data-k="timer"><img src="img/px/alarm-clock.png" alt="" style="width:16px;height:16px;image-rendering:pixelated"> 컷 타이머 위젯</button></div>${S.routines.length?`<p class="muted" style="margin:0 0 6px;font-size:11px">먼슬리 위젯 옆에 둘 루틴 (3개까지 · 안 고르면 오늘 루틴 앞의 3개)</p><div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:14px">${S.routines.map(r=>`<button type="button" class="chip" data-act="dwrout" data-id="${esc(r.id)}" aria-pressed="${(S.prefs.dwRout||[]).includes(r.id)}">${esc(r.name)}</button>`).join('')}</div>`:''}`:APP?`<p style="margin:0 0 14px"><b>바탕화면 위젯</b>(먼슬리 · 컷 타이머)은 새 프로그램(v2.9)부터 쓸 수 있어요. 받은 zip을 풀어 덮어쓰면 기록은 그대로예요.</p>`:''}<p style="margin:0 0 10px"><b>휴대폰</b>에서 Diary를 열면 오늘 할 일 · 컷 · 루틴만 모은 <b>위젯 보기</b>로 열려요. 브라우저 메뉴의 <b>홈 화면에 추가</b>를 누르면 앱처럼 아이콘이 생겨요.</p><div class="row"><button type="button" class="btn sm r" data-act="widgeton">위젯 보기 미리 보기</button></div>`)}
  ${box('','SHORTCUTS','단축키',`<ul class="list">${[['Ctrl K','찾기 · 명령 · 바로 넣기'],['1–5','화면 바꾸기'],['N','새 일정'],['T','오늘로'],['M','포스트잇 열고 닫기'],['Esc','닫기']].map(([k,v])=>`<li style="cursor:default;grid-template-columns:64px 1fr"><span class="d" style="color:var(--blue)">${k}</span><span class="x">${v}</span></li>`).join('')}</ul>`)}
  ${box('','BACKUP','백업',`<p style="margin-top:0">${cloud.ready?'Claude 계정에 자동 저장돼요. 다른 기기에서 열어도 그대로예요.':'지금은 이 브라우저에만 저장돼요. 가끔 백업을 복사해 두세요.'}</p><div class="row"><button type="button" class="btn sm" data-act="backup">${ic('copy',15)} 백업 복사</button><button type="button" class="btn sm" data-act="restore">백업 붙여넣기</button></div>`)}
  </div></div>`}
@@ -2623,7 +2718,8 @@ function initApp(){if(!APP)return;document.body.classList.add('inapp');
  bar.innerHTML=`<img class="ai" src="img/px/magic-wand.png" alt=""><b>Diary</b><span class="sub">말런 · 로망의 마감 다이어리</span><span class="grow"></span>
   <button type="button" class="ab memo" id="atbMemo" data-act="rail"><img src="img/px/memo.png" alt=""><span>포스트잇</span></button>
   <button type="button" class="ab" id="atbNew" data-act="newnote" title="새 포스트잇"><img src="img/px/love-letter.png" alt=""><span>새 메모</span></button>
-  <button type="button" class="ab" data-act="deskw" title="바탕화면 위젯 켜기/끄기" style="${APP.wdgCmd?'':'display:none'}"><img src="img/px/glowing-star.png" alt=""><span>바탕화면 위젯</span></button>
+  <button type="button" class="ab" data-act="deskw" data-k="month" title="먼슬리 위젯 켜기/끄기" style="${APP.wdgV?'':'display:none'}"><img src="img/px/spiral-calendar.png" alt=""><span>먼슬리 위젯</span></button>
+  <button type="button" class="ab" data-act="deskw" data-k="timer" title="컷 타이머 위젯 켜기/끄기" style="${APP.wdgV?'':'display:none'}"><img src="img/px/alarm-clock.png" alt=""><span>타이머 위젯</span></button>
   <button type="button" class="ab" id="atbDock" title="포스트잇 창 옆에 다시 붙이기"><img src="img/px/key.png" alt=""><span>다시 붙이기</span></button>
   <span class="wbtn"><button type="button" class="wb" id="wMin" aria-label="최소화">–</button><button type="button" class="wb" id="wMax" aria-label="최대화">□</button><button type="button" class="wb x" id="wClose" aria-label="닫기">×</button></span>`;
  document.body.prepend(bar);
@@ -3258,7 +3354,7 @@ function charAct(k,talk){const a=CACT[k],el=chEl(a.who);if(!el)return;if(el.clas
 setInterval(()=>{if(document.hidden||!motion()||talkBusy||!$('.stage .ch1'))return;if(Math.random()<.22)charAct(pick(['broom','frog','frog','wand','wand','bubble']))},15000);
 
 /* ===== 컷 타이머 · 바탕화면 위젯 · 창끼리 맞추기 (v2.8) ===== */
-const DESKW=/[?&]deskw=1/.test(location.search);
+const DESKW=/[?&]deskw=/.test(location.search);
 const CT_MIN=[15,20,35,60];
 function ctLeft(c){const now=c.pausedAt||Date.now();return c.min*60000-(now-c.start-(c.held||0))}
 function ctFmt(ms){const o=ms<0,a=Math.abs(ms),s=o?Math.floor(a/1000):Math.ceil(a/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(o?'+':'')+(h?h+':'+pad(m):pad(m))+':'+pad(x)}
@@ -3276,8 +3372,8 @@ const CTL={start:['시작이에요. 이 컷은 우아하게 끝내 봐요.','타
  done:['한 컷 완성! 역시 제가 응원한 보람이 있네요.','+1컷이에요. 다음 컷도 이 기세로요.','훌륭해요. 숫자가 올라가는 소리, 들리죠?']};
 function gSet(txt){const g=$('#gsay');if(!g)return;g.textContent=txt;g.classList.remove('gpop');void g.offsetWidth;g.classList.add('gpop')}
 function ctTick(){const c=S.ctimer;if(!c)return;const left=ctLeft(c),pc=Math.max(0,Math.min(100,100-left/(c.min*600)));
- document.querySelectorAll('[data-ct]').forEach(e=>e.textContent=ctFmt(left));document.querySelectorAll('[data-ctbar]').forEach(e=>e.style.width=pc+'%');
- if(left<=0){document.querySelectorAll('[data-ctwrap].run').forEach(w=>{w.classList.replace('run','over');const m=w.querySelector('[data-ctmsg]');if(m)m.textContent='시간 다 됐어요! 완료를 누르면 +1컷'});
+ document.querySelectorAll('[data-ct]').forEach(e=>e.textContent=ctFmt(left));document.querySelectorAll('[data-ctbar]').forEach(e=>e.style.width=pc+'%');document.querySelectorAll('[data-ctblk]').forEach(b=>{const n=Math.round(pc/5);[...b.children].forEach((x,i)=>x.classList.toggle('on',i<n))});
+ if(left<=0){document.querySelectorAll('[data-ctwrap].run').forEach(w=>{w.classList.replace('run','over');const m=w.querySelector('[data-ctmsg]');if(m)m.textContent=w.classList.contains('dkti')?'완료를 누르면 +1컷':'시간 다 됐어요! 완료를 누르면 +1컷'});
   if(!c.rang&&!c.pausedAt){c.rang=true;save();const p=S.projects.find(x=>x.id===c.pid);if(!DESKW||!document.hasFocus||true)notif.send(`컷 타이머 ${c.min<60?c.min+'분':'1시간'} 끝! ${p?'‘'+p.title+'’ ':''}완료를 누르면 +1컷이 돼요.`);try{sfx('fanfare')}catch(_){}gSet(pick(CTL.over))}}
  if(document.title!=='Diary'&&!S.ctimer)document.title='Diary';}
 setInterval(ctTick,1000);
@@ -3305,8 +3401,56 @@ if(DESKW){document.body.classList.add('deskw','wmode');ui.view='widget';checkAle
  const bar=document.createElement('div');bar.id='wbar';
  bar.innerHTML=`<img src="img/px/magic-wand.png" alt=""><b>Diary</b><span class="grow"></span><button type="button" data-wb="top" title="항상 맨 위에 두기"><img src="img/px/glowing-star.png" alt=""></button><button type="button" data-wb="lock" title="자리 고정"><img src="img/px/key.png" alt=""></button><button type="button" data-wb="main" title="다이어리 열기"><img src="img/px/books.png" alt=""></button><button type="button" data-wb="close" title="위젯 닫기">✕</button>`;
  document.body.prepend(bar);bar.addEventListener('click',e=>{const b=e.target.closest('[data-wb]');if(!b)return;try{sfx('pop')}catch(_){}APP.wdgCmd(b.dataset.wb)})}
-if(APP&&APP.onWdg){APP.onWdg(paintW);APP.wdgGet().then(paintW).catch(()=>{})}
+if(APP&&APP.onWdg){APP.onWdg(st=>paintW(st))}
 {const _r=render;render=function(){if(DESKW)ui.view='widget';const x=_r.apply(this,arguments);try{paintW()}catch(_){}return x}}
+
+/* ===== 바탕화면 위젯 두 개: 먼슬리 · 컷 타이머 (v2.9) ===== */
+const DWK=(()=>{const m=location.search.match(/[?&]deskw=(\w+)/);return m?(m[1]==='timer'?'timer':'month'):null})();
+function dkRoutines(t){const all=todayRoutines(t),pick3=(S.prefs.dwRout||[]).map(id=>all.find(r=>r.id===id)).filter(Boolean);return(pick3.length?pick3:all).slice(0,3)}
+function vDeskMonth(){const t=T(),mo=ui.dkM||ym(t),sel=ui.dkSel||t,[y,m]=mo.split('-').map(Number),first=new Date(y,m-1,1),off=(first.getDay()-S.prefs.ws+7)%7,ws0=add(`${y}-${pad(m)}-01`,-off),nd=new Date(y,m,0).getDate(),rows=Math.ceil((off+nd)/7);
+ let dow='';for(let i=0;i<7;i++){const d=(i+S.prefs.ws)%7;dow+=`<span class="${d===0?'sun':d===6?'sat':''}">${'일월화수목금토'[d]}</span>`}
+ let cells='';for(let i=0;i<rows*7;i++){const k=add(ws0,i),d=P(k),evs=evAll(k).filter(e=>!e.done),dues=S.projects.filter(p=>!p.archived&&p.due===k),tds=S.todos.filter(x=>x.date===k),open=tds.filter(x=>!x.done).length;
+  const chips=[...dues.map(p=>`<i style="--c:${esc(projColor(p))}">${esc(p.title)} 마감</i>`),...evs.map(e=>`<i style="--c:${esc(evColor(e))}">${esc(e.title)}</i>`)];
+  cells+=`<button type="button" class="dkc ${ym(k)!==mo?'oth':''} ${k===t?'tdy':''} ${k===sel?'sel':''} ${d.getDay()===0||HOL[k]?'sun':d.getDay()===6?'sat':''}" data-act="dksel" data-k="${k}"><span class="dkn">${d.getDate()}</span>${open?`<em class="dkt" title="할 일 ${open}개">${open}</em>`:tds.length?'<em class="dkt ok">✓</em>':''}<span class="dkl">${chips.slice(0,2).join('')}${chips.length>2?`<b>+${chips.length-2}</b>`:''}</span></button>`}
+ const rs=dkRoutines(t),sd=P(sel),sev=evAll(sel),stds=S.todos.filter(x=>x.date===sel).sort((a,b)=>(a.done|0)-(b.done|0)),sdue=S.projects.filter(p=>!p.archived&&p.due===sel);
+ return`<div class="dkm">
+  <section class="dkcal"><div class="dkhd"><button type="button" class="dkar" data-act="dkmv" data-n="-1" aria-label="지난달">◀</button><b>${m}<small>월</small></b><span>${y} · ${['JAN','FEB','MAR','APR','MAY','JUN','JUL','AUG','SEP','OCT','NOV','DEC'][m-1]}</span><button type="button" class="dkar" data-act="dkmv" data-n="1" aria-label="다음달">▶</button><button type="button" class="dkto" data-act="dktoday">오늘</button></div>
+   <div class="dkdow">${dow}</div><div class="dkgrid" style="--r:${rows}">${cells}</div></section>
+  <aside class="dkside">
+   <div class="dkrt"><div class="dkst">ROUTINE <em>${rs.filter(r=>rState(t,r.id)===1).length}/${rs.length}</em></div>${rs.length?rs.map(r=>{const s=rState(t,r.id);return`<button type="button" class="dkr ${s===1?'on':''}" style="--c:${esc(r.color)}" data-act="rtoggle" data-id="${esc(r.id)}" data-k="${t}" data-s="${s}" title="${esc(r.name)}"><span class="ri">${ic(r.icon,16)}</span><b>${esc(r.name)}</b>${s===1?'<i>✓</i>':''}</button>`}).join(''):'<p class="dke">오늘 루틴이 없어요</p>'}</div>
+   <div class="dkday"><div class="dkst">${sd.getMonth()+1}.${pad(sd.getDate())} ${DOWE[sd.getDay()]}${sel===t?' · 오늘':''}</div>
+    <ul class="dkag">${sdue.map(p=>`<li class="due"><i style="--c:${esc(projColor(p))}"></i><span>${esc(p.title)} 마감</span></li>`).join('')}${sev.map(e=>`<li><i style="--c:${esc(evColor(e))}"></i><small>${esc(e.time||'종일')}</small><span>${esc(e.title)}</span></li>`).join('')}</ul>
+    <ul class="dktd">${stds.map(x=>`<li class="${x.done?'done':''}">${ck(x.done,'tdone',x.id)}<span>${esc(x.title)}</span></li>`).join('')}</ul>
+    <label class="dkadd">${ic('plus',14)}<input type="text" data-add="daytodo" data-k="${sel}" placeholder="할 일 적기"></label>
+    ${!sdue.length&&!sev.length&&!stds.length?'<p class="dke">비어 있는 날이에요</p>':''}</div>
+  </aside></div>`}
+function vDeskTimer(){const act=S.projects.filter(x=>!x.archived&&calc(x).status!=='done'),c=S.ctimer,pid=c?c.pid:(act.find(x=>x.id===S.prefs.ctPid)||act[0]||{}).id,p=S.projects.find(x=>x.id===pid);
+ if(!p)return`<div class="dkt-empty"><img src="img/px/pencil.png" alt=""><p>원고를 먼저 넣어 주세요.<br>원고 탭에서 넣을 수 있어요.</p></div>`;
+ const m=c?c.min:(S.prefs.ctMin||20),left=c?ctLeft(c):m*60000,st=!c?'idle':c.pausedAt?'paused':left<=0?'over':'run',pc=c?Math.max(0,Math.min(100,100-left/(c.min*600))):0,cc=calc(p),n=Math.round(pc/5);
+ return`<div class="dkti ${st}" data-ctwrap>
+  <div class="dkph"><img src="img/px/pencil.png" alt=""><select data-dkproj ${c?'disabled':''} aria-label="원고 고르기">${act.map(x=>`<option value="${esc(x.id)}" ${x.id===pid?'selected':''}>${esc(x.title)}</option>`).join('')}</select></div>
+  <div class="dkclock"><span class="dkdig" data-ct>${ctFmt(left)}</span><span class="dkmsg" data-ctmsg>${st==='idle'?'한 컷에 쓸 시간':st==='paused'?'잠깐 멈춤':st==='over'?'완료를 누르면 +1컷':'한 컷 집중 중'}</span></div>
+  <div class="dkblk" data-ctblk>${[...Array(20)].map((_,i)=>`<i class="${i<n?'on':''}"></i>`).join('')}</div>
+  <div class="dkseg">${CT_MIN.map(v=>`<button type="button" data-act="ctmin" data-v="${v}" aria-pressed="${m===v}" ${c?'disabled':''}>${v<60?v+'분':'1시간'}</button>`).join('')}</div>
+  <div class="dkbt">${!c?`<button type="button" class="btn r dkgo" data-act="ctstart" data-id="${esc(p.id)}">▶ 시작</button>`:`<button type="button" class="btn r dkgo" data-act="ctdone">✓ 완료 +1컷</button><button type="button" class="btn dksm" data-act="ctpause">${c.pausedAt?'▶':'❚❚'}</button><button type="button" class="btn dksm" data-act="ctstop" title="그만">■</button>`}</div>
+  <div class="dkft">${chibi('r','dkch')}<div class="dkbub" id="gsay">${st==='over'?'시간 됐어요! 완료 눌러요.':st==='run'?'집중, 집중. 제가 지켜볼게요.':'준비되면 시작해요.'}</div><div class="dkcnt"><b id="bigNum">${Math.floor(cc.todayDone)}</b><small>오늘 컷${cc.goalToday?` / ${cc.goalToday}`:''}</small></div></div>
+ </div>`}
+if(DWK){vWidget=DWK==='timer'?vDeskTimer:vDeskMonth;document.body.classList.add('dk-'+DWK);
+ const ttl=$('#wbar b');if(ttl)ttl.textContent=DWK==='timer'?'컷 타이머':'먼슬리';
+ $('#wbar')&&$('#wbar').addEventListener('click',e=>{const b=e.target.closest('[data-wb]');if(b){e.stopImmediatePropagation();try{sfx('pop')}catch(_){}APP.wdgCmd(APP.wdgV?{k:DWK,c:b.dataset.wb}:b.dataset.wb)}},true)}
+document.addEventListener('change',e=>{const s=e.target.closest&&e.target.closest('[data-dkproj]');if(s){S.prefs.ctPid=s.value;save();render()}});
+{const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null;
+ if(a==='dksel'){ui.dkSel=el.dataset.k;if(ym(el.dataset.k)!==(ui.dkM||ym(T())))ui.dkM=ym(el.dataset.k);sfx('blip');render();return}
+ if(a==='dkmv'){const[y,m]=(ui.dkM||ym(T())).split('-').map(Number),d=new Date(y,m-1+(+el.dataset.n),1);ui.dkM=`${d.getFullYear()}-${pad(d.getMonth()+1)}`;sfx('page');render();return}
+ if(a==='dktoday'){ui.dkM=null;ui.dkSel=null;sfx('blip');render();return}
+ if(a==='deskw'){if(APP&&APP.wdgCmd){sfx('pop');const k=el.dataset.k||'month';APP.wdgCmd(APP.wdgV?{k,c:'toggle'}:'toggle')}return}
+ if(a==='dwrout'){const id=el.dataset.id,l=(S.prefs.dwRout||[]).slice(),i=l.indexOf(id);if(i>=0)l.splice(i,1);else{if(l.length>=3)l.shift();l.push(id)}S.prefs.dwRout=l;sfx('blip');save();render();return}
+ return _a(el,e)}}
+/* 위젯 상태 그리기 (새 프로그램: 종류별) */
+paintW=function(st){if(st)WST=st.month||st.timer?st:{month:st,timer:{open:false}};const me=DWK&&WST[DWK]?WST[DWK]:{},b=$('#wbar');
+ if(b){b.querySelector('[data-wb=top]').setAttribute('aria-pressed',!!me.top);b.querySelector('[data-wb=lock]').setAttribute('aria-pressed',!!me.lock);document.body.classList.toggle('wlock',!!me.lock)}
+ document.querySelectorAll('[data-act=deskw]').forEach(x=>{const k=x.dataset.k||'month',on=!!(WST[k]&&WST[k].open);x.setAttribute('aria-pressed',on)})};
+if(APP&&APP.wdgGet)APP.wdgGet().then(paintW).catch(()=>{});
 
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
