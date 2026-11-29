@@ -1961,6 +1961,12 @@ html body.glass.pix.fxidle:not(.deskw) *::before,html body.glass.pix.fxidle:not(
 @keyframes spr3{0%{transform:scale(.25);opacity:0}34%{transform:scale(.5);opacity:1}67%{transform:scale(.75);opacity:1}100%{transform:scale(1);opacity:1}}
 html body.glass.pix .ix[aria-current=page] .gi::after,html body.glass.pix .rbtn[data-s="1"]::after,html body.glass.pix .prog .pb i::after,html body.glass.pix .spx,html body.glass.pix .bctl .big1::after{background-position:-54px 0!important}
 html body.glass.pix .spx.lg,.pxs.sp{background-position:-81px 0!important}
+
+/* 선물용 프로그램 */
+.dkbk{width:24px;height:24px;border:0;padding:0;display:grid;place-items:center;background:var(--cr);box-shadow:0 0 0 2px var(--du);cursor:pointer;margin-left:auto}
+.dkbk img{width:16px;height:16px;image-rendering:pixelated}
+.dkbk+.hlv{margin-left:6px}
+body.gift .modal{max-width:calc(100vw - 24px)}
 </style>
 </head>
 <body class="glass pix">
@@ -3906,6 +3912,25 @@ TAPX.r.morn.push('말로가 제일 먼저 저를 봤죠? 표정에 다 쓰여 �
  fix(TALKX.rain,'…그런 뜻이 아니었는데요.#angry',[['r','말로, 우산 같이 쓸래요?#shy'],['m','제 것도 있습니다. …그래도 같이 쓰시죠.#shy'],['r','처음부터 그렇게 말하면 되잖아요.#love']]);
  fix(TALKX.snow,'안 됩니다.#sweat',[['m','눈이 오니 개구리가 제 모자 속으로 들어왔습니다.'],['r','따뜻한가 봐요. 저도 들어가도 돼요?#shy'],['m','…로망 자리는 따로 비워 두겠습니다.#shy'],['r','어머. 그 말, 기억할게요.#love']]);
  fix(ACTX.frog,'저한테는 최대치입니다.#shy',[['r','개구리도 호감도가 있어요?#question'],['m','저한테는 최대치입니다.#shy'],['r','그럼 저는요?#question'],['m','…그건 비밀입니다.#shy'],['r','최대치라는 뜻이네요.#love']]);}
+
+/* ===== 선물용 '말런 · 로망' 프로그램 모드 (gift=1) ===== */
+const GIFT=/[?&]gift=1/.test(location.search);
+if(GIFT){document.body.classList.add('gift');
+ // 처음 켤 때: 다이어리 예시·개인 일정 없이 깨끗하게
+ if(!S.giftInit){S.todos=[];S.events=[];S.projects=[];S.routines=[];S.notes=[];S.rlog={};S.giftInit=1;save()}
+ const mb=$('#wbar [data-wb=main]');if(mb)mb.remove();
+ // 다이어리 기록에 기대는 대사({제목} 같은 것)는 빼기
+ TALK.any=TALK.any.filter(c=>!c.some(l=>/\{/.test(l[1])));
+ // 놀아 주면 호감도가 올라요 (하루 최대 60)
+ const gain=n=>{const f=F(),t=T();f.gday=f.gday||{};const used=f.gday[t]||0;if(used>=60)return;const add=Math.min(n,60-used);f.gday[t]=used+add;const before=lvOf(f.xp);f.xp+=add;save();const after=lvOf(f.xp);
+  const lv=$('.dkshd .hlv');if(lv)lv.textContent='Lv.'+after;if(after>before)setTimeout(()=>{try{levelUp(after)}catch(_){}},900)};
+ {const f=F(),t=T();if(f.gvisit!==t){f.gvisit=t;setTimeout(()=>gain(5),3000)}}
+ {const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null;
+  if(a==='talk')gain(1);else if(a==='cact')gain(2);
+  if(a==='giftstory'){const l=lvOf(F().xp);sfx('page');modal('말런 · 로망의 뒷이야기',`<p style="margin:0 0 10px">호감도가 오를 때마다 한 장씩 열려요. (지금 Lv.${l})</p><ul class="list" style="list-style:none;padding:0;margin:0;display:grid;gap:6px">${STORY.map((s,i)=>i<l?`<li><button type="button" class="btn sm" data-act="story" data-k="${i}">${i+1}장 · ${esc(s.t)}</button></li>`:`<li class="muted" style="font-size:12px">${i+1}장 · Lv.${i+1}에 열려요</li>`).join('')}</ul><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`);return}
+  return _a(el,e)}}}
+{const _v=vDeskStage;vDeskStage=function(){const h=_v();return GIFT?h.replace('<span class="hlv"','<button type="button" class="dkbk" data-act="giftstory" title="뒷이야기"><img src="img/px/books.png" alt=""></button><span class="hlv"'):h}}
+if(DWK==='stage')vWidget=vDeskStage;
 
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';

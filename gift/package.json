@@ -1,0 +1,8 @@
+{
+  "name": "malrun-romang",
+  "productName": "MalrunRomang",
+  "version": "1.0.0",
+  "description": "말런 · 로망 — 바탕화면 친구",
+  "main": "main.js",
+  "author": "poisonlet"
+}

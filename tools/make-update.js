@@ -19,6 +19,6 @@ const files = [];
   }
 })(root, '');
 const shell = (() => { try { return JSON.parse(fs.readFileSync(path.join(root, 'update.json'), 'utf8')).shell; } catch (e) { return pkg.version; } })();
-const out = { version, shell: process.env.SHELL_MIN || shell || pkg.version, notes, date: new Date().toISOString().slice(0, 10), files };
+const out = { version, shell: process.env.SHELL_MIN || shell || pkg.version, giftShell: process.env.GIFT_MIN || '1.0.0', notes, date: new Date().toISOString().slice(0, 10), files };
 fs.writeFileSync(path.join(root, 'update.json'), JSON.stringify(out, null, 1));
 console.log(`update.json → v${version} · 파일 ${files.length}개 · 필요한 프로그램 v${out.shell}+`);
