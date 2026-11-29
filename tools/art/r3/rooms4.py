@@ -108,9 +108,9 @@ def lights_common(s, e, wcenter, amb_up, amb_dn, volcol, volk, k=1.0):
 def malrun(t, w):
     e = env(t, w)
     s = Scene(320, 180)
-    s.palette = make_palette([(24, 16, 24), (36, 44, 40)], keys='dp fo mo gr lg mi sg ol br dk sa cr pk ro pa cr2 g wi bg2'.split(), md=85, shades=False)
+    s.palette = make_palette([(24, 16, 24), (36, 44, 40)], keys='dp fo mo gr lg mi sg ol br dk sa cr pk ro pa cr2 g wi bg2'.split(), md=110, shades=True)
     s.camera((0, 3.0, 8.6), (0, 2.7, -8), fov=48)
-    s.lstep, s.bandd = .22, .45
+    s.lstep, s.bandd = .12, .6
     s.ink = (24, 16, 24); s.olL = (.5, 1.25); s.olk = .55
     s.sky = e['sky']; s.skyglow = True
     s.mats.update({
@@ -284,8 +284,8 @@ def malrun(t, w):
     # 바닥 양초 무더기
     for x, z, h in [(-6.0, -3.6, .5), (-5.7, -3.2, .35), (-6.2, -3.0, .25), (1.9, -7.2, .4), (2.2, -7.0, .28)]:
         s.add('cyl', 'wax', (x, 0, z), r=.11, hgt=h); s.add('ell', 'flame', (x, h + .12, z), rad=(.05, .1, .05), cast=False, noline=True)
-    vol = lights_common(s, e, 0, mixc('mo', 'lg', .3) * .9, mixc('br', 'sa', .35) * .75, C('mi'), .045)
-    s.render(ao_n=6, ao_r=.9, bloom=(.72, 1.6, 6.0, .55), dither=.05, vol=vol)
+    vol = lights_common(s, e, 0, mixc('mo', 'lg', .3) * .9, mixc('br', 'sa', .35) * .75, C('mi'), .038, k=.8)
+    s.render(ao_n=6, ao_r=.9, bloom=(.72, 1.6, 6.0, .38), dither=.06, vol=vol)
     dust(s, mixc('mi', 'cr', .6), 22)
     s.smoke = s.project((cx, 2.2, cz))
     return s
@@ -296,22 +296,22 @@ def roman(t, w):
     e = env(t, w)
     e['amb'] = max(e['amb'], .86) * (1.0 if t != 'night' else .95)
     s = Scene(320, 180)
-    s.palette = make_palette([(70, 44, 60), (120, 70, 96), (236, 160, 180)], keys='pk lp pp ro du wi cr cr2 sa mi gr lg bg2 mo'.split(), md=70, shades=False)
+    s.palette = make_palette([(70, 44, 60), (120, 70, 96), (236, 160, 180)], keys='pk lp pp ro du wi cr cr2 sa mi gr lg bg2 mo'.split(), md=105, shades=True)
     s.camera((0, 3.0, 8.6), (0, 2.75, -8), fov=48)
-    s.lstep, s.bandd = .28, .3
-    s.ink = (112, 52, 82); s.olL = (.55, 1.25); s.olk = .78
+    s.lstep, s.bandd = .12, .6
+    s.ink = (120, 60, 90); s.olL = (.55, 1.25); s.olk = .78
     s.sky = e['sky']; s.skyglow = True; s.skyk = 1.2
     s.mats.update({
-        'back': stripes(mixc('lp', 'pp', .35), mixc('lp', 'pk', .25), .42, 0),
-        'side': stripes(mixc('lp', 'pp', .3), mixc('lp', 'pk', .25), .42, 2),
-        'floor': checker(mixc('pp', 'cr2', .2), mixc('lp', 'pk', .3), 1.1, .16),
-        'ceil': solid(mixc('pp', 'cr2', .4), .01),
-        'wains': panels('pp', mixc('pk', 'pp', .4)), 'mold': solid('pp', .03), 'gold': solid(mixc('sa', 'cr', .45), .1, 6),
+        'back': stripes('pp', mixc('lp', 'pp', .25), .42, 0),
+        'side': stripes('pp', mixc('lp', 'pp', .25), .42, 2),
+        'floor': checker('pp', mixc('lp', 'pk', .2), 1.1, .16), 'mint': solid('mi', .02, 4),
+        'ceil': solid(mixc('pp', 'cr', .3), .01),
+        'wains': panels('pp', mixc('pk', 'lp', .3)), 'mold': solid('pp', .03), 'gold': solid(mixc('sa', 'cr', .45), .1, 6),
         'curt': stripes(mixc('pk', 'lp', .3), 'lp', .2, 0), 'sheer': solid(mixc('pp', 'lp', .4), .05), 'val': solid('pk', .08, 4),
         'white': solid('pp', .01), 'cream': solid(mixc('cr2', 'pp', .5), .01), 'pink': solid('pk', .02, 4), 'rose': solid('ro', .02, 4), 'lpink': solid('lp', .02, 4),
         'mirror': emit(mixc('mi', 'pp', .5), .5), 'key': stripes('pp', mixc('pp', 'du', .25), .12, 0), 'piano': solid(mixc('pp', 'lp', .3), .05),
         'flame': emit('cr', 2.6), 'wax': solid('pp', .03), 'crys': emit('mi', .6, alb='pp'),
-        'rug': rings(['ro', 'pk', 'lp', mixc('lp', 'pp', .5), 'pk', 'lp'], 1.0),
+        'rug': rings(['ro', 'pk', 'cr2', 'pk', mixc('mi', 'pp', .3), 'pp'], 1.0),
         'cake': stripes('pp', 'pk', .12, 1), 'berry': solid('wi', .05), 'leaf': solid('gr', .2, 6, c2='lg'),
         'rosef': solid('pk', .15, 9, c2='ro'), 'rosef2': solid('lp', .15, 9, c2='pk'), 'tulip': solid('ro', .1, 5), 'tulipy': solid('cr', .1, 5), 'stem': solid('gr', 0),
         'bear': solid(mixc('cr2', 'pk', .3), .1, 6), 'blanket': stripes('pk', 'lp', .3, 2), 'nose': solid('wi', 0), 'cup': solid('pp', .03),
@@ -370,7 +370,7 @@ def roman(t, w):
     g = s.group()
     for dx in (-1.9, 1.9):
         for dz in (-1.4, 1.4): s.add('cyl', 'gold', (bx + dx, 0, bz + dz), r=.09, hgt=5.0, oid=g, tag='bed')
-    B(s, 'lpink', (bx, 5.1, bz), (2.1, .16, 1.6), oid=g, tag='bed')
+    B(s, 'pink', (bx, 5.1, bz), (2.1, .16, 1.6), oid=g, tag='bed')
     for k in range(11): s.add('ell', 'pink', (bx - 2.0 + k * .4, 4.85, bz + 1.6), rad=(.24, .24, .1), tag='bed')
     for sg in (-1, 1):
         for k in range(3): s.add('cyl', 'sheer' if k % 2 else 'curt', (bx + 1.95 - k * .15, .2, bz + sg * 1.45), r=.12, hgt=4.8, tag='bed')
@@ -405,7 +405,7 @@ def roman(t, w):
     s.add('ell', 'mirror', (RX - .18, 3.8, -2.4), rad=(.08, 1.04, .68), oid=g, tag='mirror')
     s.add('ell', 'pink', (RX - .15, 5.1, -2.4), rad=(.1, .22, .25), tag='mirror')
     g = s.group()
-    B(s, 'white', (RX - .6, 1.4, -2.4), (.55, .1, 1.3), oid=g, tag='mirror'); B(s, 'lpink', (RX - .6, 1.0, -2.4), (.5, .3, 1.2), oid=g, tag='mirror')
+    B(s, 'white', (RX - .6, 1.4, -2.4), (.55, .1, 1.3), oid=g, tag='mirror'); B(s, 'mint', (RX - .6, 1.0, -2.4), (.5, .3, 1.2), oid=g, tag='mirror')
     for dz in (-1.1, 1.1): s.add('cyl', 'gold', (RX - .95, 0, -2.4 + dz), r=.06, hgt=.7, oid=g)
     s.add('cyl', 'pink', (RX - .75, 1.5, -2.9), r=.1, hgt=.32, tag='mirror'); s.add('ell', 'gold', (RX - .7, 1.62, -1.9), rad=(.18, .12, .18), tag='mirror')
     s.add('cyl', 'pink', (RX - 1.8, 0, -2.4), r=.45, hgt=.7); s.add('ell', 'lpink', (RX - 1.8, .72, -2.4), rad=(.45, .12, .45))
@@ -426,7 +426,7 @@ def roman(t, w):
     # 티 테이블 + 찻잔 + 케이크 (오른쪽 앞)
     tx, tz = 4.3, 2.0
     g = s.group()
-    s.add('cyl', 'white', (tx, 0, tz), r=.14, hgt=1.3, oid=g, tag='tea'); s.add('cyl', 'lpink', (tx, 1.3, tz), r=1.2, hgt=.1, oid=g, tag='tea')
+    s.add('cyl', 'white', (tx, 0, tz), r=.14, hgt=1.3, oid=g, tag='tea'); s.add('cyl', 'pink', (tx, 1.3, tz), r=1.2, hgt=.1, oid=g, tag='tea')
     s.add('cyl', 'white', (tx, 1.4, tz), r=1.1, hgt=.04, oid=g, tag='tea')
     s.add('cyl', 'cake', (tx - .3, 1.44, tz - .2), r=.42, hgt=.48, tag='tea'); s.add('cyl', 'white', (tx - .3, 1.92, tz - .2), r=.44, hgt=.06, tag='tea')
     s.add('ell', 'berry', (tx - .3, 2.07, tz - .2), rad=(.1, .1, .1), tag='tea')
@@ -448,9 +448,13 @@ def roman(t, w):
     s.add('ell', 'pink', (-3.4, .3, 3.4), rad=(.6, .3, .5)); s.add('ell', 'lpink', (-2.9, .25, 3.9), rad=(.5, .25, .45))
     vase(5.6, -.8, 'tulip', None, .7)
     # 빛 (파스텔: 그늘도 밝은 분홍)
-    vol = lights_common(s, e, 0, mixc('pp', 'pk', .25) * 1.05, mixc('lp', 'pk', .3) * .92, C('cr'), .03, k=.8)
+    for px2, pz2 in ((-1.6 - 2.4, RZ0 + .9), (6.0, 3.6)):
+        s.add('cyl', 'white', (px2, 0, pz2), r=.45, hgt=.8); s.add('tor', 'gold', (px2, .8, pz2), RR=.45, r=.06)
+        for k2, (dx, dy, dz, r) in enumerate([(0, 1.5, 0, .55), (-.45, 1.2, .2, .42), (.45, 1.25, -.1, .45), (.1, 1.95, .1, .4), (-.3, 1.8, -.25, .35)]):
+            s.add('ell', 'leaf', (px2 + dx, dy, pz2 + dz), rad=(r, r * .8, r))
+    vol = lights_common(s, e, 0, mixc('pp', 'cr', .3) * 1.08, mixc('pp', 'lp', .3) * 1.0, C('cr'), .025, k=.6)
     if e['night']: s.amb_up = s.amb_up * .9 + mixc('mi', 'lp', .5) * .15
-    s.render(ao_n=6, ao_r=.8, bloom=(.9, 1.6, 6.0, .4), dither=.03, vol=vol)
+    s.render(ao_n=6, ao_r=.8, bloom=(.85, 1.6, 6.0, .28), dither=.05, vol=vol)
     dust(s, C('cr'), 22)
     return s
 

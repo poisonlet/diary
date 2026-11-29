@@ -2150,6 +2150,18 @@ html body[data-wx=rain] .stage.house .hwin .wxl,html body[data-wx=snow] .stage.h
 .hbbl{position:absolute;width:3%;aspect-ratio:1;background:url(img/fx/bubble.png) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none;z-index:1;opacity:0;animation:hBbl 11s linear infinite}
 @keyframes hBbl{0%{transform:translate(0,0) scale(.6);opacity:0}8%{opacity:.95}25%{transform:translate(var(--dx,20%),-180%) scale(.9)}50%{transform:translate(calc(var(--dx,20%) * -1),-400%) scale(1)}75%{transform:translate(var(--dx,20%),-620%) scale(1.05);opacity:.9}92%{opacity:.8}100%{transform:translate(0,-800%) scale(1.1);opacity:0}}
 body.still .hsmk,body.still .hbbl,body.still .wxl .spl,body.still .wxl .mst{animation:none!important}
+
+/* v3.9.1 빛에 따라 캐릭터 색 */
+body{--tb:1;--ts:1;--tp:0;--wb:1;--ws:1;--hb:1}
+body[data-tod=morn]{--tb:.98;--ts:1.04;--tp:.1}
+body[data-tod=noon]{--tb:1;--ts:1;--tp:0}
+body[data-tod=eve]{--tb:.88;--ts:1.08;--tp:.22}
+body[data-tod=night]{--tb:.7;--ts:.78;--tp:.05}
+body[data-wx=rain]{--wb:.88;--ws:.82}
+body[data-wx=snow]{--wb:1.02;--ws:.9}
+.stage.house.h-m{--hb:.86}
+.stage.house.h-r{--hb:1.12}
+:is(.stage,.fscene,.gstage) .chw>img:not(.emo):not(.blush){filter:brightness(calc(var(--tb) * var(--wb) * var(--hb))) saturate(calc(var(--ts) * var(--ws))) sepia(var(--tp))}
 </style>
 </head>
 <body class="glass pix">

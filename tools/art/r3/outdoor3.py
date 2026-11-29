@@ -14,11 +14,11 @@ def roadx(z): return math.sin(z * .05) * 1.2
 def scene(kind, t, w):
     e = env(t, w)
     s = Scene(320, 180)
-    s.palette = make_palette([(24, 16, 24), (36, 44, 40)], md=70, shades=False)
+    s.palette = make_palette([(24, 16, 24), (36, 44, 40)], md=110, shades=True)
     s.camera((0, 2.4, 12), (0, 3.6, -40), fov=46)
-    s.lstep, s.bandd = .26, .35
+    s.lstep, s.bandd = .12, .6
     s.ink = (30, 22, 30); s.olL = (.5, 1.2); s.olk = .6
-    s.sky = e['sky']; s.skyglow = True; s.skyk = 2.0
+    s.sky = e['sky']; s.skyglow = True; s.skyk = 1.0
     s.fog, s.fogd, s.fog0 = e['hz'], .0025, 30
     s.olfar = (45, 140)
     snow, rain = w == 'snow', w == 'rain'
@@ -120,10 +120,11 @@ def scene(kind, t, w):
     # 빛
     s.amb_up, s.amb_dn = (e['hz'] * .4 + .18) * e['amb'], (C('bg2') * .25 + .12) * e['amb']
     if e['night']: s.amb_up, s.amb_dn = s.amb_up * .8, s.amb_dn * .7
-    if snow: s.amb_up, s.amb_dn = s.amb_up * 1.3, s.amb_dn * 1.4
-    if e['sk'] > .05: s.lights.append(dict(type='dir', dir=e['sdir'], col=e['scol'], k=.75 * e['sk'], shadow=True, wrap=.15))
-    s.lights.append(dict(type='dir', dir=(.2, .6, 1), col=e['hz'] * .5 + .5, k=.42 * e['amb'], shadow=False))
-    s.render(ao_n=4, ao_r=1.2, bloom=(.82, 1.6, 6.0, .6), dither=.04)
+    if snow: s.amb_up, s.amb_dn = s.amb_up * 1.1, s.amb_dn * 1.2
+    s.amb_up, s.amb_dn = s.amb_up * .88, s.amb_dn * .9
+    if e['sk'] > .05: s.lights.append(dict(type='dir', dir=e['sdir'], col=e['scol'], k=.55 * e['sk'], shadow=True, wrap=.15))
+    s.lights.append(dict(type='dir', dir=(.2, .6, 1), col=e['hz'] * .5 + .5, k=.3 * e['amb'], shadow=False))
+    s.render(ao_n=4, ao_r=1.2, bloom=(.78, 1.6, 6.0, .35), dither=.045)
     return s
 
 

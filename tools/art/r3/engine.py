@@ -159,7 +159,7 @@ class Scene:
         s.amb_up, s.amb_dn = C('pp') * .5, C('pk') * .3
         s.fog, s.fogd = C('pp'), 0.0
         s.oidn = 0
-        s.vol = None; s.levels = 1; s.lstep = .2; s.bandd = .5; s._pix = None; s.skyglow = False; s.skyk = 3.0; s.fog0 = 0; s.olfar = (1e8, 2e8); s.ink = (24, 16, 24); s.olL = (.45, 1.1); s.olk = .62
+        s.vol = None; s.levels = 1; s.lstep = .2; s.bandd = .5; s._pix = None; s.skyglow = False; s.skyk = 3.0; s.tm = (.68, 3.0); s.knee = .72; s.expo = 1.0; s.fog0 = 0; s.olfar = (1e8, 2e8); s.ink = (24, 16, 24); s.olL = (.45, 1.1); s.olk = .62; s.olsat = 1.6; s.olmix = .25; s.inkmix = .3
         s.palette = make_palette([(24, 16, 24), (44, 30, 40), (30, 40, 38)])
 
     def add(s, kind, mat, pos=(0, 0, 0), R=None, oid=None, **k):
@@ -328,6 +328,10 @@ class Scene:
             b1 = np.stack([gaussian_filter(src[..., i], s1) for i in range(3)], 2)
             b2 = np.stack([gaussian_filter(src[..., i], s2) for i in range(3)], 2)
             img = img + (b1 * .8 + b2 * 1.2) * kb
+        if s.knee < 1:
+            k = s.knee; over = np.maximum(img - k, 0)
+            img = np.where(img > k, k + over / (1 + over / (1 - k + 1e-6) * 1.0), img)
+        img = img * s.expo
         s.float_img = img
         out = quantize(img, s.palette, dither)
         s.OID = OID
@@ -349,7 +353,9 @@ class Scene:
             bright = np.clip((L - s.olL[0]) / (s.olL[1] - s.olL[0]), 0, 1)
             for y, x in zip(*np.nonzero(ol)):
                 f = max(far[y, x], bright[y, x])
-                c = ink * (1 - f) + out[y, x] * s.olk * f
+                loc = out[y, x] * (.3 + .34 * f)
+                m_ = loc.mean(); loc = m_ + (loc - m_) * 1.35
+                c = np.clip(loc * (1 - s.inkmix) + ink * s.inkmix * (1 - f * .5), 0, 255)
                 out[y, x] = nearest(c, s.palette)
         s.out = out.astype(np.uint8)
         return s.out
@@ -392,6 +398,9 @@ def make_palette(extra=(), keys=None, md=150, shades=True):
     if shades:
         for c in cols:
             out.append(c * .65 + np.array(PAL['dk'], float) * .35)
-            out.append(c * .7 + np.array(PAL['wi'], float) * .3)
+            out.append(c * .82)
+            out.append(c * .62)
+            out.append(c * .42)
+            out.append(c * .26)
     for e in extra: out.append(np.array(e, float))
     return np.array(out)

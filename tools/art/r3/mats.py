@@ -90,7 +90,7 @@ def damask(c, c2, s=.55):
 
 
 def snowtop(inner, snowc='pp', thr=.55):
-    sc = C(snowc)
+    sc = C(snowc) * .9 + C('mi') * .04
     def f(P, lp, n, p):
         r = inner(P, lp, n, p); alb = r[0]
         nz = fbm(P * 5)
