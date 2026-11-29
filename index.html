@@ -2322,6 +2322,12 @@ html body.inapp>.apptb{position:fixed!important;top:0!important;left:0!important
 
 /* v4.3 새벽: 꽃비 어둡게 */
 html body[data-tod=night] .fp.spin,html body[data-tod=night][data-wx=flower] .wxl::before,html body[data-tod=night][data-wx=flower] .wxl::after,html body[data-tod=night][data-wx=flower] .wxl .spl{filter:brightness(.58) saturate(.8)}
+
+/* v4.3.1 위젯 제목 막대: 항상 창 맨 위 전체 폭 */
+html body.deskw{display:block!important;padding-top:44px!important;margin:0!important;min-width:0!important}
+html body.deskw>#wbar{position:fixed!important;top:0!important;left:0!important;right:0!important;width:auto!important;height:34px!important;margin:0!important;transform:none!important;translate:none!important;z-index:9999!important}
+html body.deskw .layout,html body.deskw #view,html body.deskw .page{width:auto!important;max-width:none!important;margin:0!important;transform:none!important;translate:none!important}
+html body.dk-stage .dks{margin:0 8px 8px!important;height:calc(100vh - 52px)!important}
 </style>
 </head>
 <body class="glass pix">
@@ -4905,6 +4911,9 @@ if(DWK==='stage')setTimeout(()=>{try{const aT=screen.availTop||0,aL=screen.avail
  const x=Math.max(aL+10,Math.min(screenX,aL+screen.availWidth-W-10));
  if(screenY>aT+screen.availHeight*.3||screenY<aT||screenX!==x)moveTo(x,aT+30);
  scrollTo(0,0);document.documentElement.scrollTop=0}catch(_){}},650);
+
+/* v4.3.1 제목 막대를 늘 body 맨 앞으로 */
+if(DESKW){const fixBar=()=>{const b=document.getElementById('wbar');if(b&&b.parentElement!==document.body)document.body.prepend(b);scrollTo(0,0)};setTimeout(fixBar,100);setTimeout(fixBar,900);addEventListener('resize',fixBar)}
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
  const it={id:uid(),title:v,date:t.dataset.k,done:false};S.todos.push(it);ui.fresh=it.id;save();island.flash('할 일을 저장했어요');
