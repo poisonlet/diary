@@ -1,8 +1,8 @@
 {
- "version": "3.5.0",
+ "version": "3.6.0",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "눈사람 만들기·눈싸움 대사가 각각 30가지로 늘었어요.",
+ "notes": "호감도 경험치 바, 작업 프로그램(클립스튜디오) 연결, 말런·로망의 집, 밥 주기, 일요일 밤 10시 주간 편지에 작업 시간 기록",
  "date": "2026-11-29",
  "files": [
   {
@@ -681,6 +681,246 @@
    "sha256": "bd0aa7a488a51b8a369361e62c8e856ca38cc3bcc309522daf641c678cabd203"
   },
   {
+   "path": "img/house/alembic.png",
+   "size": 534,
+   "sha256": "236dfb4f7d03b58f47be6e94e5774f16d207e705d394a6da97c05606e8dfdf40"
+  },
+  {
+   "path": "img/house/bed.png",
+   "size": 304,
+   "sha256": "193b594f7fc7b04e2ec24f895d1ee57069fa8823d37cb87ea9cacb58b2ddb432"
+  },
+  {
+   "path": "img/house/books.png",
+   "size": 402,
+   "sha256": "c48cc9b3f3dac071f958eb5cf329e1800542c361aaee8867e4a4cb82da926125"
+  },
+  {
+   "path": "img/house/bouquet.png",
+   "size": 602,
+   "sha256": "310c89cead2fcbb8d1d034893ea61ed22b3e756775c0bdc78451b5a8c39315a8"
+  },
+  {
+   "path": "img/house/bread.png",
+   "size": 478,
+   "sha256": "8bbe3dc620a91d599c3246a160de0acc9079f73d99bc63c8eaf89c0541b49996"
+  },
+  {
+   "path": "img/house/broom.png",
+   "size": 332,
+   "sha256": "2ba5cc536ac7f559c0d8a8f97a5a201cd1d371743eaa4971d8eb313c21906a6e"
+  },
+  {
+   "path": "img/house/bubble-tea.png",
+   "size": 370,
+   "sha256": "8bc02b13d3305d81fbe8d4358341d3f4228e0409ad1410dc59368428572f40f6"
+  },
+  {
+   "path": "img/house/bubbles.png",
+   "size": 592,
+   "sha256": "8f4618e9c44d6df5a17f2152f8fe1c97688d911c8b09b61c802f2415a87bb33f"
+  },
+  {
+   "path": "img/house/candle.png",
+   "size": 338,
+   "sha256": "20614635b3aac5a6297bb8cfd28bbd2ad54b56a74f48e6fa63f32c173a9c0360"
+  },
+  {
+   "path": "img/house/candy.png",
+   "size": 452,
+   "sha256": "15bcdc41bf602889db9db181b647ffb86aafb9b422d473a31758bc80df10dfec"
+  },
+  {
+   "path": "img/house/cauldron.png",
+   "size": 460,
+   "sha256": "fd9f6ce562a35d6e7905ef789eef546a8d44a0287e9074ba94b10ecd88b2db35"
+  },
+  {
+   "path": "img/house/chair.png",
+   "size": 386,
+   "sha256": "c0a0deafa695323be8901f0d9e87e0b7bc38b8f9e218aae274b37848c1c0b6ea"
+  },
+  {
+   "path": "img/house/cherry-blossom.png",
+   "size": 404,
+   "sha256": "af925fd904f682acc95f2e5d4abbc5e289e3d4fa3d46b931d0d6207ce2c48ed2"
+  },
+  {
+   "path": "img/house/cookie.png",
+   "size": 516,
+   "sha256": "b0c847fccb0aa8e3630b495c0854249dded78200de14b683241063a4ad7373df"
+  },
+  {
+   "path": "img/house/couch-and-lamp.png",
+   "size": 390,
+   "sha256": "8ae283289a98867276ec6bca54e03fd3584d9babb2051c185f7cdd3840944298"
+  },
+  {
+   "path": "img/house/crescent-moon.png",
+   "size": 333,
+   "sha256": "5b076ea0f39a8578e0403cb9e7dc5f5ee46c596f5e811d1bda305c06c232df05"
+  },
+  {
+   "path": "img/house/crown.png",
+   "size": 387,
+   "sha256": "63c61dcc96b512244696fec9c462dc9ad228259ffaa5338f4fcd630e3f69344a"
+  },
+  {
+   "path": "img/house/crystal-ball.png",
+   "size": 413,
+   "sha256": "731f2c86c8893d9c445ea80b1187aa287eb396e50ae17d67e29eddbbf4c4f58c"
+  },
+  {
+   "path": "img/house/cupcake.png",
+   "size": 471,
+   "sha256": "5f4238db25cfc8f0296e008d70edc298560789a60fef9fd5f57a818c036109e7"
+  },
+  {
+   "path": "img/house/door.png",
+   "size": 205,
+   "sha256": "bd08864b2ab5aab220ef350e3630558b6f918509ce5d2f75c53b20a272e2db95"
+  },
+  {
+   "path": "img/house/dress.png",
+   "size": 308,
+   "sha256": "9bd03f8914832e413c1be3d85840a660bccfddd82627d646705ec4514923461c"
+  },
+  {
+   "path": "img/house/framed-picture.png",
+   "size": 520,
+   "sha256": "c08ad24096e94cbeb67dd9df302c2cad6630aaf045b014270387e023ae6b602d"
+  },
+  {
+   "path": "img/house/frog.png",
+   "size": 537,
+   "sha256": "f6da4df14ac923b87ebd217726839c0619f84defa238f857965f535395a987e8"
+  },
+  {
+   "path": "img/house/gem-stone.png",
+   "size": 316,
+   "sha256": "e789a851042089dda78af3a5b572c273b047f7787174747a452d5b9fc8ea56bf"
+  },
+  {
+   "path": "img/house/green-salad.png",
+   "size": 752,
+   "sha256": "9ad24b00e3c7fdfbe299fbd5ce073dcefddcff06bbbab068324dc321a429bf65"
+  },
+  {
+   "path": "img/house/herb.png",
+   "size": 364,
+   "sha256": "83d431ce3bde8078fd64678f81e26c0ce92f953c317b1d1435c77e2d0ec3febb"
+  },
+  {
+   "path": "img/house/hot-beverage.png",
+   "size": 614,
+   "sha256": "ff3d4f2e1171fab2930cdea2a3a1f0e080f8a608b04b7807cf10e2f6dbb9a67e"
+  },
+  {
+   "path": "img/house/lady-beetle.png",
+   "size": 588,
+   "sha256": "e8daa2e185560dff9065360926450a66f674a77b56e922345fb6c097526be015"
+  },
+  {
+   "path": "img/house/lotion-bottle.png",
+   "size": 393,
+   "sha256": "376e75f0999355b2d77b75eb3b290758d2f6f49a1a8b2ea1a5841a6bd714f3b7"
+  },
+  {
+   "path": "img/house/mantelpiece-clock.png",
+   "size": 642,
+   "sha256": "96c8502fdeef23986ae1956b765948179df657d2a1a6905171cf77df998e4976"
+  },
+  {
+   "path": "img/house/mirror.png",
+   "size": 467,
+   "sha256": "09c9a7759048e45a2f4f4cbf02f431e4bcbd809d0a488305fc76b886f8961849"
+  },
+  {
+   "path": "img/house/mushroom.png",
+   "size": 403,
+   "sha256": "d1915573b9e0bccb475591323423a43ca5346ade64448c6d5fb82ab86b0c8d2e"
+  },
+  {
+   "path": "img/house/musical-keyboard.png",
+   "size": 350,
+   "sha256": "d4b68e263a075621387d96f8b6feccce42682c58361817283ef38a1d990da0cb"
+  },
+  {
+   "path": "img/house/pot-of-food.png",
+   "size": 637,
+   "sha256": "0802c6e9ed391e53f1e65284f2d8bb164694b6a461a73244548634b937825aa1"
+  },
+  {
+   "path": "img/house/potted-plant.png",
+   "size": 381,
+   "sha256": "8eee36828ea9c28d72aa215b4e86cb3b1a6fa8c99a1fd58be8b45777869ade8d"
+  },
+  {
+   "path": "img/house/ribbon.png",
+   "size": 374,
+   "sha256": "5847d59606f78b4ed3617b31aeaeb17fbe0fbfb38b649e4da7530d1460bd88b2"
+  },
+  {
+   "path": "img/house/room-m.png",
+   "size": 1792,
+   "sha256": "1b5e3304ea50b22ced2d4a1e921e92138021b2dbf6005391d16cf61d45c42000"
+  },
+  {
+   "path": "img/house/room-r.png",
+   "size": 1515,
+   "sha256": "bafbec8aa3aba61942cae5dcf49cdb567c5b58631083d64afa01edb8fc037e3d"
+  },
+  {
+   "path": "img/house/rose.png",
+   "size": 369,
+   "sha256": "38a77c34d81404911598c8b894ac2fd1130eb5b20afb18595170b065ee61f3a5"
+  },
+  {
+   "path": "img/house/scroll.png",
+   "size": 341,
+   "sha256": "53a9c8997f1ada2ab1c77d9205e5b4e50a9e122b71f91f92f025bc56ab8de31a"
+  },
+  {
+   "path": "img/house/shortcake.png",
+   "size": 496,
+   "sha256": "be344877742e4888b50bb93477b72393a8d65ce149feb111cb33f26e4a7e7ea4"
+  },
+  {
+   "path": "img/house/spider-web.png",
+   "size": 416,
+   "sha256": "ced20df1e541e5430406128b1c02bd4da120d673fd90deb229e31b770e7dc2b7"
+  },
+  {
+   "path": "img/house/strawberry.png",
+   "size": 437,
+   "sha256": "d1c5ab3580602a3bdbb8f9dfbc768aae1fd4e2b142fe02f2b0d5e7aaabda0df1"
+  },
+  {
+   "path": "img/house/teacup-without-handle.png",
+   "size": 387,
+   "sha256": "82b100bcf9d9618cf7e4d368bb6c6e37681d6b31956fb4e6d976fb61398ce51d"
+  },
+  {
+   "path": "img/house/teapot.png",
+   "size": 361,
+   "sha256": "b9e3d06019d3fda0e1514bd1ed211432ec22ce2b806bdd2616fcbfd7f4ba4ab6"
+  },
+  {
+   "path": "img/house/teddy-bear.png",
+   "size": 557,
+   "sha256": "366652c40c3ad41eda5dc20813f39b900996059972b980f757db2179dad92d0c"
+  },
+  {
+   "path": "img/house/wilted-flower.png",
+   "size": 448,
+   "sha256": "7fc1c3b8d881d473eb7034fc9651a19f8caf54c797be6a109d71dc7b322d8ba5"
+  },
+  {
+   "path": "img/house/window.png",
+   "size": 334,
+   "sha256": "fc7433761a3c7f923d675d816ec49e8a24fcefc891a02254ae5b02572e8804fe"
+  },
+  {
    "path": "img/pink-c.png",
    "size": 3100,
    "sha256": "24f1a4b55f629ba2b9c8fe94ddb98204e243b65f447f4d076a946e82cbff1e83"
@@ -1357,8 +1597,8 @@
   },
   {
    "path": "index.html",
-   "size": 508566,
-   "sha256": "23f0c9732d2011f3881fee85529726d4f1e5884de3d6a8c4bf3b55355dd90532"
+   "size": 553597,
+   "sha256": "a6430b4e55a77c53b6824d07505064a988dcbfbe8c195cd508e3fc933847eef0"
   },
   {
    "path": "js/confetti.js",

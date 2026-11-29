@@ -27,6 +27,10 @@ contextBridge.exposeInMainWorld('diaryApp', {
   // 바탕화면 위젯
   wdgV: 3,
   wdgShortcut: () => ipcRenderer.invoke('wdg:shortcut'),
+  // 작업 프로그램 추적
+  onTrk: cb => on('trk:tick', cb),
+  trkGet: () => ipcRenderer.invoke('trk:get'),
+  trkSet: c => ipcRenderer.send('trk:set', c),
   wdgGet: () => ipcRenderer.invoke('wdg:get'),
   wdgCmd: c => ipcRenderer.send('wdg:cmd', c),
   onWdg: cb => on('wdg:state', cb)

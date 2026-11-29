@@ -109,3 +109,34 @@ app.whenReady().then(() => {
   tray.on('click', show);
 });
 app.on('window-all-closed', () => app.quit());
+
+const TRK_TARGET = () => win;
+/* ---------- 작업 프로그램 추적 (클립스튜디오 등) ---------- */
+// 1분마다: 고른 프로그램이 켜져 있고, 2분 안에 키보드·마우스를 썼으면 '작업 중'으로 화면에 알려요.
+const { powerMonitor } = require('electron');
+const { execFile } = require('child_process');
+const TRK_FILE = () => path.join(app.getPath('userData'), 'track.json');
+let trk = { apps: ['CLIPStudioPaint.exe'], on: true }, trkLast = null;
+try { trk = Object.assign(trk, JSON.parse(fs.readFileSync(TRK_FILE(), 'utf8'))); } catch (_) {}
+const trkSave = () => { try { fs.writeFileSync(TRK_FILE(), JSON.stringify(trk)); } catch (_) {} };
+function procList() {
+  return new Promise(res => {
+    if (process.platform !== 'win32') return res([]);
+    execFile('tasklist', ['/FO', 'CSV', '/NH'], { windowsHide: true, maxBuffer: 8e6 }, (e, out) => {
+      if (e) return res([]);
+      res(String(out).split(/\r?\n/).map(l => (l.match(/^"([^"]+)"/) || [])[1]).filter(Boolean));
+    });
+  });
+}
+async function trkTick() {
+  if (!trk.on || !trk.apps.length) return;
+  const list = (await procList()).map(s => s.toLowerCase());
+  const hit = trk.apps.find(a => list.includes(String(a).toLowerCase())) || null;
+  const idle = powerMonitor.getSystemIdleTime();
+  trkLast = { running: !!hit, app: hit, idle, active: !!hit && idle < 120, t: Date.now() };
+  const w = TRK_TARGET();
+  if (w && !w.isDestroyed()) w.webContents.send('trk:tick', trkLast);
+}
+ipcMain.handle('trk:get', () => ({ apps: trk.apps, on: trk.on, last: trkLast, platform: process.platform }));
+ipcMain.on('trk:set', (e, c) => { if (c && Array.isArray(c.apps)) trk.apps = c.apps.filter(x => typeof x === 'string' && /\.exe$/i.test(x)).slice(0, 12); if (c && typeof c.on === 'boolean') trk.on = c.on; trkSave(); trkTick(); });
+app.whenReady().then(() => { setTimeout(trkTick, 6000); setInterval(trkTick, 60e3); });

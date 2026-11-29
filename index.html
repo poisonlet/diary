@@ -2005,6 +2005,97 @@ body.gift .modal{max-width:calc(100vw - 24px)}
 
 body.deskw .modal .mh{padding:6px 8px 10px!important}
 body.deskw .modal{padding-left:14px!important;padding-right:14px!important}
+/* v16: 경험치 바 · 집 · 밥 · 작업 추적 */
+.xpb{display:flex;align-items:center;gap:5px;border:0;background:var(--pp);padding:3px 7px 3px 5px;cursor:pointer;box-shadow:0 0 0 2px var(--ro),2px 2px 0 2px rgba(83,79,76,.18);margin-left:auto;white-space:nowrap;font-family:'Galmuri11'}
+.xpb img{width:14px;height:14px;image-rendering:pixelated}
+.xpb b{font:700 10px 'Galmuri11';color:var(--wi)}
+.xpb small{font:400 9px 'Galmuri11';color:var(--br);min-width:34px;text-align:right}
+.xpbr{display:block;width:54px;height:8px;background:var(--cr2);box-shadow:inset 0 0 0 1px var(--du);position:relative;overflow:hidden}
+.xpbr i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--pk) 0 4px,var(--ro) 4px 5px);transition:width .4s steps(4)}
+.xpbr.wide{width:100%;height:12px}
+.xpb.xpup{animation:xpUp .5s steps(5)}
+@keyframes xpUp{40%{transform:scale(1.12)}}
+.xpb:hover{background:var(--lp)}
+.htop .xpb{margin-left:auto}
+.xpm{padding:4px 6px}
+.xpm-top{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;margin-bottom:12px}
+.xpm-top b{font:700 18px 'Galmuri11';color:var(--wi)}
+.xpm-top small{font:400 11px var(--t);color:var(--br)}
+.xpm-p{margin:0 0 12px;font:400 12px/1.75 var(--t);color:var(--dk)}
+.xpm-p.small{font-size:11px;color:var(--br);margin-top:10px}
+.xpm-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.xpm-l li{display:flex;justify-content:space-between;gap:10px;padding:8px 10px;background:var(--pp);box-shadow:0 0 0 2px var(--du);font:400 12px var(--t)}
+.xpm-l em{font-style:normal;font-weight:700;color:var(--wi);white-space:nowrap}
+.dktool{display:flex;align-items:center;gap:6px;min-width:0}
+.dktool .grow{flex:1}
+.dktool .cacts{position:static;flex-wrap:wrap}
+.dktool .cacts button{width:22px;height:22px}.dktool .cacts img{width:16px;height:16px}
+.dktool .dkbk{margin-left:0}
+.cacts button.ch{background:#fff0f4}
+.dkshd .xpb{margin-left:auto}
+/* 집 */
+html body.glass.pix .stage.house.h-m{background-image:url(img/house/room-m.png)!important}
+html body.glass.pix .stage.house.h-r{background-image:url(img/house/room-r.png)!important}
+html body.glass.pix .stage.house{background-size:cover!important;background-position:center bottom!important;image-rendering:pixelated}
+.stage.house .ground,.stage.house .wxl{display:none}
+.stage.house .hback{position:absolute;top:6px;left:6px;z-index:9;border:0;font:700 10px 'Galmuri11';color:var(--wi);background:var(--pp);padding:4px 8px;cursor:pointer;box-shadow:0 0 0 2px var(--ro),2px 2px 0 2px rgba(83,79,76,.2)}
+.stage.house .hname{position:absolute;top:6px;right:6px;z-index:9;font:700 10px 'Galmuri11';color:var(--cr);background:var(--wi);padding:4px 9px;box-shadow:0 0 0 2px var(--ro)}
+.stage.h-m .hname{background:var(--fo);box-shadow:0 0 0 2px var(--mo)}
+.stage.h-m .hback{color:var(--fo);box-shadow:0 0 0 2px var(--mo),2px 2px 0 2px rgba(19,51,45,.3)}
+.stage.house .hdeco{position:absolute;z-index:1;height:auto;image-rendering:pixelated;pointer-events:none}
+.stage.house .hspot{position:absolute;z-index:3;border:0;background:none;padding:0;cursor:pointer}
+.stage.house .hspot img{display:block;width:100%;height:auto;image-rendering:pixelated;filter:drop-shadow(0 2px 0 rgba(19,51,45,.25))}
+.stage.house .hspot span{position:absolute;left:50%;bottom:100%;transform:translateX(-50%);white-space:nowrap;font:700 9px 'Galmuri11';color:var(--cr);background:var(--wi);padding:2px 5px;opacity:0;pointer-events:none;transition:opacity .15s}
+.stage.h-m .hspot span{background:var(--fo)}
+.stage.house .hspot:hover span,.stage.house .hspot:focus-visible span{opacity:1}
+.stage.house .hspot:hover img{filter:drop-shadow(0 0 0 #fff) drop-shadow(0 2px 0 rgba(19,51,45,.25));transform:translateY(-2px)}
+.stage.house .hspot.ghost{height:30%}
+.stage.house .hspot.ghost img{opacity:0}
+.stage.house .hspot.used{animation:hUse .5s steps(5)}
+@keyframes hUse{30%{transform:translateY(-6px) scale(1.08)}}
+html body.glass.pix .stage.house .chw.ch1,html body.glass.pix .stage.house .chw.ch2{position:absolute;bottom:6%;z-index:4}
+html body.glass.pix .stage.house .chw.ch1{left:27%}
+html body.glass.pix .stage.house .chw.ch2{left:50%}
+html body.glass.pix .stage.house .ch1,html body.glass.pix .stage.house .ch2,html body.glass.pix .stage.house .ch2.chw{height:84px!important;margin:0!important}
+.stage.house .chw .snowman,.stage.house .chw .umbm,.stage.house .chw .umbr,.stage.house .chw .capm1,.stage.house .chw .capm2,.stage.house .chw .capr{display:none}
+.hpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hpick button{border:0;padding:8px;background:var(--pp);cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;box-shadow:0 0 0 2px var(--du),3px 3px 0 2px rgba(83,79,76,.15)}
+.hpick button:hover{background:var(--lp)}
+.hpick img{width:100%;height:auto;image-rendering:pixelated;box-shadow:0 0 0 2px var(--g)}
+.hpick b{font:700 12px var(--t);color:var(--wi)}
+.hpick small{font:400 10px/1.5 var(--t);color:var(--br)}
+/* 밥 */
+.fdm{display:flex;flex-direction:column;gap:12px;padding:2px 4px}
+.fdrow{padding:10px;background:var(--pp);box-shadow:0 0 0 2px var(--du)}
+.fdwho{display:flex;align-items:center;gap:8px;margin-bottom:8px}
+.fdwho .chw{height:34px}.fdwho .chw .chimg{height:34px;width:auto}
+.fdwho .chw .prop,.fdwho .chw .wear{display:none}
+.fdwho b{font:700 12px var(--t);color:var(--wi);min-width:30px}
+.fdbar{flex:1;height:10px;background:var(--cr2);box-shadow:inset 0 0 0 1px var(--du);position:relative;overflow:hidden}
+.fdbar i{position:absolute;inset:0 auto 0 0;background:repeating-linear-gradient(90deg,var(--gr) 0 4px,var(--mo) 4px 5px)}
+.fdwho small{font:400 10px var(--t);color:var(--br);min-width:44px;text-align:right}
+.fdl{display:grid;grid-template-columns:repeat(auto-fill,minmax(54px,1fr));gap:6px}
+.fdl button{border:0;background:var(--cr);padding:5px 2px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:3px;box-shadow:0 0 0 2px var(--pa)}
+.fdl button:hover{background:var(--lp)}
+.fdl img{width:24px;height:24px;image-rendering:pixelated}
+.fdl span{font:400 9px var(--t);color:var(--dk);white-space:nowrap}
+.chw .fdpop{position:absolute;left:38%;top:-26%;width:26%;z-index:8;image-rendering:pixelated;pointer-events:none;animation:fdPop 1.6s steps(16) forwards}
+@keyframes fdPop{0%{transform:translateY(-10px) scale(.4);opacity:0}15%{transform:none;opacity:1}70%{transform:translateY(12px) scale(.8);opacity:1}100%{transform:translateY(18px) scale(.2);opacity:0}}
+/* 작업 추적 */
+.trkm{padding:2px 4px}
+.trk-st{padding:10px 12px;margin:0 0 12px;background:var(--cr2);box-shadow:0 0 0 2px var(--pa);font:400 12px var(--t);color:var(--br)}
+.trk-st.on{background:#f3fbf1;box-shadow:0 0 0 2px var(--gr);color:var(--fo)}
+.trk-l{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.trk-add{display:grid;grid-template-columns:1fr auto;gap:6px;align-items:center}
+.trk-add span{grid-column:1/3;font:400 11px var(--t);color:var(--br)}
+
+html body.glass.pix .stage.house .tb1,html body.glass.pix .stage.house .tb2{top:34px}
+
+.htool{display:flex;align-items:center;gap:6px;margin:0 0 8px;flex-wrap:wrap}
+.htool .grow{flex:1}
+.htool .cacts{position:static;flex-wrap:wrap;gap:4px}
+.htool .cacts button{width:24px;height:24px}.htool .cacts img{width:16px;height:16px}
+.htool .dkbk{margin-left:0}
 </style>
 </head>
 <body class="glass pix">
@@ -2731,7 +2822,7 @@ const TALK={
   [['r','말로, 오늘은 제가 더 반짝이죠?'],['m','로망은 매일 반짝입니다. 눈이 좀 아플 정도로요.']],
   [['m','오늘도 같이 있어 줘서 고맙습니다, 로망.'],['r','어머, 말로가 고맙다니. 오늘 날씨가 이상하네요.'],['m','취소하겠습니다.'],['r','안 돼요, 이미 들었어요.']],
   [['r','말로, 저 왕관 새로 바꿨는데 눈치채셨어요?'],['m','…어제랑 똑같아 보입니다만.'],['r','보석 하나 더 박혔거든요. 섭섭하네요.']],
-  [['m','로망, 빗자루 태워 드릴까요?'],['r','제 드레스가 바람에 날리면 곤란해요. 그래도… 한 바퀴만요.']],
+  [['m','로망, 빗자루 태워 드릴까요?'],['r','제 망토가 바람에 날리면 곤란해요. 그래도… 한 바퀴만요.']],
   [['r','말로는 웃으면 훨씬 예뻐요.'],['m','웃고 있습니다.'],['r','그게 웃는 거였어요?']],
   [['m','개구리가 또 로망 발밑에 있습니다.'],['r','저를 좋아하는 팬이에요. 당연하죠.']],
   [['r','말로, 오늘 하늘이 분홍색이에요. 저랑 맞췄나 봐요.'],['m','노을입니다, 로망.']]],
@@ -3146,7 +3237,7 @@ function dashTop(){const t=T(),d=P(t),tds=S.todos.filter(x=>x.date===t),tdone=td
  const bar=(lab,ic,v,mx,cls)=>{const n=10,f=mx?Math.min(n,Math.round(v/mx*n)):0;return`<div class="sbar ${cls}"><img src="img/px/${ic}.png" alt=""><span class="sl">${lab}</span><span class="cells">${[...Array(n)].map((_,i)=>`<i class="${i<f?'on':''}"></i>`).join('')}</span><b>${v}/${mx}</b></div>`};
  const st=(n,i)=>`<img class="sst s${i}" src="img/px/${n}.png" alt="">`;
  return`<div class="dtop"><div class="bwrap">${st('crown',1)}${st('rose',2)}${st('frog',3)}${st('bubbles',4)}${st('sparkles',5)}<span class="spx lg" style="top:-14px;left:-12px"></span><span class="spx" style="bottom:-12px;right:-10px;animation-delay:-.4s"></span><span class="spx lg" style="top:30%;right:-16px;animation-delay:-.7s"></span><div class="pban"><img src="img/banner.gif" alt="내 그림 배너" draggable="false"></div></div>
- <div class="hello"><div class="htop"><span class="hdate">${d.getMonth()+1}.${pad(d.getDate())} ${DOWE[d.getDay()]}</span>${cactsHTML(['broom','frog','wand','bubble'])}<span class="hlv" title="말런·로망 호감도">호감도 Lv.${lvOf(F().xp)}</span></div>
+ <div class="hello"><div class="htop"><span class="hdate">${d.getMonth()+1}.${pad(d.getDate())} ${DOWE[d.getDay()]}</span>${xpBarHTML()}</div><div class="htool">${cactsHTML(['broom','frog','wand','bubble','feed','home'])}<span class="grow"></span><button type="button" class="dkbk" data-act="storylist" title="뒷이야기"><img src="img/px/books.png" alt=""></button><button type="button" class="dkbk" data-act="letters" title="주간 편지함"><img src="img/house/scroll.png" alt=""></button>${APP&&APP.trkGet?'<button type="button" class="dkbk" data-act="trkset" title="작업 프로그램 연결"><img src="img/house/mantelpiece-clock.png" alt=""></button>':''}</div>
  ${stageHTML()}
  <div class="sbars">${bar('할 일','memo',tdone,tds.length,'g')}${bar('루틴','pill',rok,rs.length,'p')}${bar(p&&p.c.goalToday?'오늘 컷':'컷 목표','pencil',cd,cg,'y')}</div>
  <div class="hnext">${nx?`<img src="img/px/alarm-clock.png" alt=""><span>${nx.k===t?'오늘':md(nx.k)} ${esc(nx.e.time||'종일')}</span><b>${esc(nx.e.title)}</b>`:`<img src="img/px/spiral-calendar.png" alt=""><span>다가오는 일정 없음</span>`}${p?`<em>${esc(p.x.title)} ${p.c.dl}</em>`:''}</div></div></div>`}
@@ -3339,11 +3430,11 @@ function wxTagHTML(){const t=todNow(),w=wxNow(),ico={morn:'sun-with-face',noon:'
  return`<button type="button" class="wxtag" data-act="wxtalk" title="날씨 이야기 듣기"><img src="img/px/${w==='rain'?'bubbles':w==='snow'?'sparkles':ico}.png" alt="">${TODN[t]} · ${WXN[w]}</button>`}
 function applySky(){const t=todNow(),w=wxNow(),b=document.body,ch=SKY.t&&(SKY.t!==t||SKY.w!==w);b.dataset.tod=t;b.dataset.wx=w;
  let st=$('#skycss');if(!st){st=document.createElement('style');st.id='skycss';document.head.appendChild(st)}
- st.textContent=`html body.glass.pix .stage,html body.glass.pix .fscene{background-image:url(img/sky/oz-${t}-${w}.png)!important}html body.glass.pix .gstage{background-image:url(img/sky/gl-${t}-${w}.png)!important}`;
+ st.textContent=`html body.glass.pix .stage:not(.house),html body.glass.pix .fscene{background-image:url(img/sky/oz-${t}-${w}.png)!important}html body.glass.pix .gstage{background-image:url(img/sky/gl-${t}-${w}.png)!important}`;
  document.querySelectorAll('.wxtag').forEach(el=>{const tmp=document.createElement('div');tmp.innerHTML=wxTagHTML();el.replaceWith(tmp.firstChild)});
  const old=SKY;SKY={t,w};if(ch&&old.w!==w){const ae=document.activeElement;if(!(ae&&(ae.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))))setTimeout(()=>render(),0)}if(ch){island.flash(old.w!==w?(w==='rain'?'비가 오기 시작했어요':w==='snow'?'눈이 내리기 시작했어요':'날이 개었어요'):`${TODN[t]}이 되었어요`);setTimeout(()=>wxTalk(old.w!==w?'w':'t'),600)}}
 const TALKX={
- morn:[[['m','좋은 아침입니다. 오늘 하늘이 분홍색이네요.'],['r','제 드레스 색에 맞춰 준 거죠. 하늘도 눈치가 있네요.'],['m','…그냥 해 뜨는 색입니다, 로망.']],
+ morn:[[['m','좋은 아침입니다. 오늘 하늘이 분홍색이네요.'],['r','제 옷 색에 맞춰 준 거죠. 하늘도 눈치가 있네요.'],['m','…그냥 해 뜨는 색입니다, 로망.']],
   [['r','말로, 아침부터 표정이 왜 그래요?'],['m','원래 이 얼굴입니다.'],['r','알아요. 그래서 제가 아침마다 웃어 주는 거예요.']],
   [['m','아침에 한 컷이라도 해 두면 하루가 편합니다.'],['r','저는 아침엔 거울부터 봐요. 그것도 중요한 일이에요.']],
   [['r','커피 드셨어요? 안 드셨으면 제 미소로 대신하세요.'],['m','카페인은 없을 것 같습니다.'],['r','말로, 그건 마셔 봐야 알죠.']],
@@ -3392,7 +3483,7 @@ const TALKX={
  'eve-rain':[[['m','저녁 비네요. 따뜻한 국물 드세요.'],['r','말로가 메뉴 추천을 하다니, 비가 사람을 바꾸네요.']]],
  'eve-snow':[[['r','노을 위로 눈이 내려요. 분홍색 눈 같아요.'],['m','오늘 하늘은 로망 편이네요.'],['r','하늘은 원래 제 편이에요.']]]};
 const TAPX={m:{morn:['아침 공기가 차네요. 물 한 잔 드세요.','좋은 아침입니다. 오늘도 같이 하죠.'],noon:['점심은 거르지 마세요.','해가 높네요. 잠깐 눈 좀 쉬세요.'],eve:['노을이 예쁘네요. 잠깐 보세요.','저녁 드시고 하시죠.'],night:['새벽입니다. 저장은 하셨어요?','늦었습니다. 오늘은 여기까지 해도 괜찮습니다.'],rain:['비 오는 날은 창문 닫고 하세요.','빗소리 좋네요. 저는 안쪽에 있겠습니다.'],snow:['눈이 와요. 손 시리지 않게 하세요.','길이 미끄러우니 오늘은 집에 계시죠.']},
- r:{morn:['아침부터 저를 누르시다니, 하루가 반짝이겠네요.','좋은 아침이에요. 제 덕분에 더 좋아졌죠?'],noon:['점심 뭐 드셨어요? 분홍색이면 칭찬해 드릴게요.','해가 쨍해요. 제 왕관이 너무 빛나서 죄송해요.'],eve:['노을이 제 드레스 색이에요. 우연은 아니에요.','저녁이에요. 오늘의 주인공은 당연히 저였죠?'],night:['새벽에 저를 찾으시다니, 별보다 제가 좋으신가 봐요.','이제 자요. 내일도 예쁜 제가 기다릴게요.'],rain:['비 오는 날엔 제가 햇살 역할을 할게요.','제 머리 젖으면 책임지셔야 해요.'],snow:['눈이 와요! 제가 부른 거예요. 아마도요.','눈송이가 제 왕관에 앉았어요. 보세요.']}};
+ r:{morn:['아침부터 저를 누르시다니, 하루가 반짝이겠네요.','좋은 아침이에요. 제 덕분에 더 좋아졌죠?'],noon:['점심 뭐 드셨어요? 분홍색이면 칭찬해 드릴게요.','해가 쨍해요. 제 왕관이 너무 빛나서 죄송해요.'],eve:['노을이 제 옷 색이에요. 우연은 아니에요.','저녁이에요. 오늘의 주인공은 당연히 저였죠?'],night:['새벽에 저를 찾으시다니, 별보다 제가 좋으신가 봐요.','이제 자요. 내일도 예쁜 제가 기다릴게요.'],rain:['비 오는 날엔 제가 햇살 역할을 할게요.','제 머리 젖으면 책임지셔야 해요.'],snow:['눈이 와요! 제가 부른 거예요. 아마도요.','눈송이가 제 왕관에 앉았어요. 보세요.']}};
 Object.assign(GL,{t_morn:['아침 원고는 맑은 정신으로 그리는 거예요. 저처럼 맑게요.','아침부터 펜을 드시다니, 해도 놀랐겠어요.','좋은 아침이에요. 첫 컷은 제가 지켜볼게요.'],
  t_noon:['점심 먹고 졸리면 제 얼굴을 보세요. 정신이 번쩍 들 거예요.','해가 높을 때 진도를 내 두면 저녁이 우아해져요.','오후의 컷은 제가 특별히 응원해 드릴게요.'],
  t_eve:['노을 지는 동안 한 컷 더요. 분위기 있잖아요.','저녁이에요. 오늘 해낸 컷들, 제가 다 봤어요.','하루 마무리는 화려하게요. 저처럼요.'],
@@ -3618,7 +3709,7 @@ rain:['m:비가 꽤 오네요.|r:제 우산 예쁘죠? 비도 저를 피해 가�
 'r:말로, 혹시 비 오는 날 좋아해요?#question|m:…작업하기엔 좋습니다.|r:좋아한다는 뜻이죠?#joy',
 'm:비 오는 날엔 마음도 차분해집니다.|r:저는 비 와도 반짝여요. 날씨랑 상관없어요.#joy',
 'r:우산 안에서 말하니까 목소리가 울려요. 아—아—#music|m:…조금만 조용히 해 주세요.#sweat',
-'m:비 오는 날엔 끼니를 놓치기 쉽습니다. 밥 챙기세요.|r:말로가 엄마 같아요.#shy|m:…아닙니다.#sweat',
+'m:비 오는 날엔 끼니를 놓치기 쉽습니다. 밥 챙기세요.|r:말로가 잔소리쟁이 형 같아요.#shy|m:…아닙니다.#sweat',
 'r:비가 오니까 오늘은 제가 해님 할게요.#joy|m:눈부시니까 적당히 해 주세요.#sweat'],
 snow:['r:눈이에요, 말로! 첫눈일까요?#surprise|m:기록상으론 두 번째입니다.|r:제 마음속 첫눈이에요.#love',
 'm:눈이 쌓이고 있네요.|r:제 왕관 위에도 쌓였어요. 진짜 크리스털 왕관이 됐네요.#joy',
@@ -3717,7 +3808,7 @@ frog:['m:개구리가 왔네요.|r:말로 친구예요? 초록색끼리 닮았�
 'm:개굴아, 작업하는 동안은 조용히 하자.|r:개구리한테는 반말하네요? 의외예요.#surprise',
 'r:개구리 이름 지어 줬어요?#question|m:…개굴이입니다.|r:말로 작명 센스는 저랑 반대네요.#sweat',
 'm:개구리가 하품했습니다.#sleep|r:개구리도 마감이 힘든가 봐요.#sweat',
-'r:개굴아, 로망 언니라고 해 봐.#love|m:개구리는 말을 못 합니다.|r:개굴. 언니 맞대요.#joy',
+'r:개굴아, 로망 형이라고 해 봐.#love|m:개구리는 말을 못 합니다.|r:개굴. 형 맞대요.#joy',
 'm:개구리가 파리를 잡았네요.|r:꺄악! 제 앞에선 먹지 마세요!#surprise',
 'r:개구리가 저를 빤히 봐요. 제가 예쁜 걸 아나 봐요.#shy|m:그냥 눈이 커서 그렇습니다.#sweat',
 'm:개구리가 제 어깨로 올라오네요.|r:말로 어깨가 개구리 놀이터예요.#joy',
@@ -3733,7 +3824,7 @@ frog:['m:개구리가 왔네요.|r:말로 친구예요? 초록색끼리 닮았�
 'm:개구리가 로망 쪽으로 가네요.|r:어머, 저한테 반했나 봐요.#love|m:…비눗방울이 궁금한 겁니다.#sweat',
 'r:개구리 목욕시켜 줄까요?#idea|m:개구리는 늘 젖어 있습니다.',
 'm:개구리가 제 모자 안에서 잠들었습니다.#sleep|r:쉿, 조용히 해요. 깨면 안 돼요.#shy',
-'r:개구리 옷 만들어 줄래요. 분홍 드레스요.#love|m:…개구리가 싫어할 겁니다.#sweat',
+'r:개구리 옷 만들어 줄래요. 분홍 프릴 조끼요.#love|m:…개구리가 싫어할 겁니다.#sweat',
 'm:이 녀석이 처음 온 날도 비가 왔습니다.|r:둘의 이야기, 더 들려줘요.#love',
 'r:개구리가 말로 코에 앉았어요! 하하!#joy|m:…움직일 수가 없습니다.#sweat',
 'm:개구리는 겨울잠을 잡니다. 이 녀석은 예외지만요.|r:말로 모자 안이 따뜻해서 그래요.#idea',
@@ -3821,7 +3912,7 @@ dl:['m:‘{title}’ 마감이 {dday}입니다.|r:숫자는 무섭지만 우리�
 'm:밤샘은 다음 날을 빼앗아 갑니다. 너무 늦지 마세요.|r:잠도 원고의 일부예요.#sleep',
 'r:마감 직전의 집중력은 마법보다 세요.#idea|m:그래도 미리 하는 게 낫습니다.#sweat',
 'm:{left}컷 남았습니다. 하나씩 하죠.|r:한 컷 끝날 때마다 제가 박수 쳐 줄게요. 짝!#joy',
-'r:마감 날엔 특별 응원 드레스 입을게요.#love|m:…드레스보다 커피가 필요합니다.#sweat',
+'r:마감 날엔 특별 응원 의상 입을게요.#love|m:…의상보다 커피가 필요합니다.#sweat',
 'm:보낼 파일은 미리 정리해 두세요.#idea|r:파일 이름도 예쁘게요. 최종_진짜최종 말고요.#sweat',
 'r:무서울 땐 저를 보세요. 저는 하나도 안 무서워요.#joy|m:로망은 원고를 안 하시니까요.#sweat',
 'm:오늘 목표를 끝내면 남은 시간은 쉬셔도 됩니다.|r:쉬는 시간엔 저랑 놀아요.#love',
@@ -3962,9 +4053,9 @@ if(GIFT){document.body.classList.add('gift');
  // 놀아 주면 호감도가 올라요 (하루 최대 60)
  const gain=n=>{const f=F(),t=T();f.gday=f.gday||{};const used=f.gday[t]||0;if(used>=60)return;const add=Math.min(n,60-used);f.gday[t]=used+add;const before=lvOf(f.xp);f.xp+=add;save();const after=lvOf(f.xp);
   const lv=$('.dkshd .hlv');if(lv)lv.textContent='Lv.'+after;if(after>before)setTimeout(()=>{try{levelUp(after)}catch(_){}},900)};
- {const f=F(),t=T();if(f.gvisit!==t){f.gvisit=t;setTimeout(()=>gain(5),3000)}}
+ {const f=F(),t=T();}
  {const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null;
-  if(a==='talk')gain(1);else if(a==='cact')gain(2);
+  
   if(a==='giftstory'){const l=lvOf(F().xp);sfx('page');modal('말런 · 로망의 뒷이야기',`<div class="gst"><p class="gsth">호감도가 오를 때마다 한 장씩 열려요. <b>지금 Lv.${l}</b></p><ol class="gstl">${STORY.map((s,i)=>i<l?`<li class="on"><button type="button" data-act="story" data-k="${i}"><em>${i+1}장</em><span>${esc(s.t)}</span><img src="img/px/books.png" alt=""></button></li>`:`<li><em>${i+1}장</em><span>호감도 Lv.${i+1}에 열려요</span><img src="img/px/key.png" alt=""></li>`).join('')}</ol></div><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`);return}
   return _a(el,e)}}}
 {const _v=vDeskStage;vDeskStage=function(){const h=_v();return GIFT?h.replace('<span class="hlv"','<button type="button" class="dkbk" data-act="giftstory" title="뒷이야기"><img src="img/px/books.png" alt=""></button><span class="hlv"'):h}}
@@ -4067,6 +4158,239 @@ function buildSnowman(){const st=$('.stage')||$('.fscene');if(!st||snowBusy)retu
  return _a(el,e)}}
 /* 눈 오는 날엔 가끔 저절로 눈놀이 */
 setInterval(()=>{if(document.hidden||talkBusy||snowBusy||wxNow()!=='snow'||!$('.stage .ch1'))return;if(Math.random()<.18)(Math.random()<.6?snowFight:buildSnowman)()},20000);
+
+/* ===== 집 대사 (말런의 집 40 · 로망의 집 40) + 활동 · 밥 (v3.6) ===== */
+const HOUSE_T={
+m:['r:말로 집은 언제 와도 어두워요. 커튼이라도 달아요.#angry|m:커튼은 개굴이가 싫어합니다.|r:개구리 취향에 맞춰 사는 거예요?#surprise',
+'m:어서 오세요, 로망. 차 끓이겠습니다.#shy|r:찻잔은 깨끗한 걸로요. 지난번 건 이끼가 껴 있었어요.#angry|m:…그건 무늬였습니다.#sweat',
+'r:이 거미줄, 장식이에요 방치예요?#question|m:…장식입니다.#sweat|r:거짓말할 땐 귀가 더 진한 초록이 돼요.#joy',
+'m:책장 정리했습니다. 로망 오신다고 해서요.#shy|r:어머, 저 때문에요? 당연히 그래야죠.#joy|r:…그래도 고마워요.#shy',
+'r:가마솥에서 무슨 냄새예요? 설마 저녁이에요?#surprise|m:물약입니다. 저녁은 따로 있습니다.|r:다행이네요. 하마터면 예의상 먹을 뻔했어요.#sweat',
+'m:여기 앉으세요. 제일 푹신한 의자입니다.#shy|r:이게 제일 푹신한 거예요? 말로 집 의자는 다 돌이에요?#angry',
+'r:창문으로 달이 보이네요. 이건 인정해요. 예뻐요.#love|m:로망 오는 날엔 꼭 달이 뜹니다.#shy|r:…그런 말은 어디서 배워요?#shy',
+'m:개굴아, 손님 오셨다. 인사해.|r:개구리한테 손님 대접받는 건 처음이에요.#joy|r:…나쁘진 않네요.#shy',
+'r:벽이 다 초록이라 말로가 안 보여요. 보호색이에요?#joy|m:…움직이면 보입니다.#sweat',
+'m:약초 말리는 중이라 냄새가 좀 납니다.|r:좀이요? 제 향수가 다 덮였어요.#angry|m:…창문 열겠습니다.#sweat',
+'r:말로 집에 제 물건 하나 놔둬도 돼요?#question|m:…어떤 걸요?#question|r:제 초상화요. 큰 걸로요.#joy|m:…벽은 남아 있습니다.#shy',
+'m:로망이 오면 집이 밝아지네요.#shy|r:당연하죠. 제가 조명이에요.#joy|r:이 집은 조명이 필요했어요. 아주 많이.#angry',
+'r:이 책 제목이 독초 백과예요? 저한테 쓰려고요?#surprise|m:…물약 공부용입니다.#sweat|r:눈빛이 수상했어요.#angry',
+'m:차 드세요. 로망 좋아하시는 딸기 향으로 했습니다.#shy|r:…제가 딸기 좋아하는 거 어떻게 알아요?#surprise|m:매번 말씀하셨습니다.|r:…들어 주고 있었네요.#love',
+'r:현관에 빗자루가 세 개나 있어요. 다 써요?#question|m:비행용, 청소용, 그리고 예비입니다.|r:예비는 저 태워 줄 때 쓰는 거죠?#joy|m:…그렇게 하죠.#shy',
+'m:바닥이 미끄러우니 조심하세요.|r:이 집은 바닥까지 저를 싫어하네요.#angry|m:…제가 닦겠습니다.#sweat',
+'r:가마솥 저어 봐도 돼요?#idea|m:시계 방향으로만 저어 주세요.|r:반대로 저으면요?#question|m:…개구리가 됩니다.#sweat|r:개굴이 정체가 그거였어요?#surprise',
+'m:로망 자리는 늘 비워 두고 있습니다.#shy|r:비워 둔 자리에 먼지가 쌓였는데요.#angry|r:…그래도 비워 둔 건 인정해 줄게요.#love',
+'r:이 집엔 거울이 없어요?#question|m:필요 없어서요.|r:그럼 말로는 뭘 보고 살아요?#surprise|m:…로망을 봅니다.#shy|r:…그런 말은 반칙이에요.#shy',
+'m:오늘은 버섯 수프를 끓였습니다.|r:버섯이요? 독버섯 아니죠? 확인했어요?#angry|m:세 번 확인했습니다.#sweat',
+'r:침대가 왜 이렇게 딱딱해요?#question|m:허리에 좋습니다.|r:제 허리는 푹신한 걸 좋아해요. 기억해 둬요.#joy',
+'m:창가에 로망 화분 두었습니다. 분홍 꽃이에요.#shy|r:이 칙칙한 집에 분홍이 있으니 숨통이 트이네요.#joy|r:…잘 키워요. 시들면 혼나요.#angry',
+'r:말로는 왜 혼자 이런 데서 살아요?#question|m:조용해서요.|r:이제 조용할 일 없을 거예요. 제가 자주 올 거니까요.#love',
+'m:개굴이가 로망 신발 위에 앉았네요.|r:으악! 새 구두예요!#surprise|m:…좋아해서 그런 겁니다.#sweat|r:개구리한테 좋아함 받기 싫어요.#angry',
+'r:벽난로 좀 세게 해요. 추워요.#angry|m:이미 최대입니다.|r:그럼 망토라도 줘요.#shy|m:…여기 있습니다.#shy',
+'m:로망이 앉았던 의자는 따로 두겠습니다.#shy|r:성지 순례지로 만들려고요?#joy|m:…그 정도는 아닙니다.#sweat',
+'r:이 물약 색 예쁘다. 마셔도 돼요?#idea|m:안 됩니다. 머리카락이 초록색이 됩니다.#angry|r:말로랑 세트 되겠네요.#joy|m:…안 됩니다.#shy',
+'m:손님용 슬리퍼입니다. 로망 전용이에요.#shy|r:분홍색이네요. 이 집에 분홍이 있다니.#surprise|r:…일부러 산 거죠?#love|m:…#shy',
+'r:말로 집은 말로 냄새가 나요. 약초랑 비 냄새.#love|m:…싫으십니까?#question|r:싫었으면 안 왔어요.#shy',
+'m:책 읽어 드릴까요?|r:재미없으면 중간에 잘 거예요.#sleep|m:그래도 끝까지 읽겠습니다.#shy',
+'r:여기 먼지 봐요. 손가락이 회색이 됐어요.#angry|m:…방금 청소했습니다.|r:어디를요? 마음속만요?#angry',
+'m:달이 밝네요. 로망 왕관이 반사돼서 집이 환합니다.#shy|r:거봐요, 제가 오니까 조명비 아끼잖아요.#joy',
+'r:개굴이 밥은 뭐 먹어요?#question|m:파리입니다.|r:…다음부터 그런 건 안 물어볼게요.#sweat',
+'m:로망, 자고 가셔도 됩니다. 손님방 있습니다.#shy|r:손님방이요? 그 창고 말하는 거면 사양이에요.#angry|r:…제대로 꾸며 놔요. 그럼 생각해 볼게요.#shy',
+'r:가마솥에 하트 모양 거품이 떠요.#surprise|m:…우연입니다.#sweat|r:우연 같지 않은데요.#love',
+'m:로망 오는 날은 개굴이도 신이 납니다.|r:개구리만요?#question|m:…저도요.#shy|r:들었어요.#love',
+'r:집이 좁아요. 저랑 말로랑 개구리면 꽉 차요.#angry|m:그래도 따뜻하지 않습니까.#shy|r:…그건 맞아요.#shy',
+'m:차가 식었네요. 다시 끓이겠습니다.|r:괜찮아요. 말로가 끓인 건 식어도 마셔요.#shy',
+'r:말로 집 문패에 제 이름도 써 줘요. 작게라도요.#idea|m:…크게 쓰겠습니다.#shy|r:어머.#love',
+'m:조심히 가세요. 다음에 또 오시죠.#shy|r:또가 아니라 자주라고 해요.#angry|m:…자주 오세요.#shy|r:그래요. 그렇게 할게요.#love'],
+r:['r:신발 벗고 들어와요. 바닥 대리석이에요.#angry|m:…실례하겠습니다.#sweat',
+'m:집이 온통 분홍색이네요.|r:온통이 아니라 완벽하게라고 해요.#angry',
+'r:거기 앉지 마요. 그건 보는 의자예요.#angry|m:…앉는 의자는 어디 있습니까?|r:없어요. 서 있어요.#joy',
+'m:샹들리에가 반짝이네요.|r:매일 아침 제가 직접 닦아요. 저만큼 반짝여야 하니까요.#joy',
+'r:왜 그렇게 두리번거려요?#question|m:…어디를 봐도 로망 초상화라서요.#sweat|r:당연하죠. 제 집이니까요.#joy',
+'m:거울이 열두 개네요.#surprise|r:열세 개예요. 하나는 말로 뒤에 있어요.#joy|m:…#sweat',
+'r:차 마실래요? 장미 홍차예요. 말로 입엔 너무 고급일 수도 있지만요.#joy|m:…감사히 마시겠습니다.#shy',
+'m:창밖 풍경이 좋네요.|r:풍경이 저를 보러 오는 거예요.#joy|m:…그렇겠죠.#sweat',
+'r:옷장 열어 볼래요? 오늘 입을 망토 골라 줘요.#idea|m:…분홍이 마흔 벌입니다.#dizzy|r:다 다른 분홍이에요. 안 보여요?#angry',
+'m:피아노 치십니까?|r:제가 못 하는 게 있을 것 같아요?#joy|r:…한 곡만이에요. 말로니까요.#music',
+'r:제 침대에 앉지 마요. 주름 생겨요.#angry|m:서 있겠습니다.#sweat|r:…가장자리는 괜찮아요. 조금만요.#shy',
+'m:이 쿠션, 제 모자 모양이네요?#surprise|r:…그냥 산 거예요. 우연이에요.#shy|m:직접 바느질한 자국이 있습니다.|r:보지 마요!#angry',
+'r:우리 집에 초록색 들어온 거 처음이에요.#joy|m:…불편하십니까?|r:생각보다 잘 어울려서 짜증 나요.#angry',
+'m:로망 집은 향기가 좋네요.#shy|r:장미랑 딸기랑 저예요.#joy',
+'r:신발에 흙 묻었어요. 현관에서 털고 와요.#angry|m:…벌써 털었습니다.|r:한 번 더요.#angry',
+'m:이 왕관들 다 로망 겁니까?#question|r:요일별로 써요. 오늘은 화요일 왕관이에요.#joy|m:…오늘은 화요일이 아닙니다.#sweat|r:…말하지 마요.#angry',
+'r:말로가 우리 집에 있으니까 그림이 완성된 것 같아요.#love|m:…무슨 그림입니까?|r:대비요. 촌스러운 초록 대비.#joy',
+'m:테이블 위 케이크, 먹어도 됩니까?#question|r:그건 장식이에요. 먹으면 안 돼요.#angry|r:…농담이에요. 말로 주려고 산 거예요.#shy',
+'r:화장대 건드리지 마요. 거긴 제 성역이에요.#angry|m:…보기만 했습니다.|r:보는 것도 1분만이에요.#joy',
+'m:로망 집에 오면 마음이 편합니다.#shy|r:…갑자기 그런 말 하면 제 방이 더 분홍이 되잖아요.#shy',
+'r:그 개구리 데려왔어요? 우리 집에?#surprise|m:…모자 안에 있습니다.#sweat|r:카펫 위로 나오면 그날로 둘 다 퇴장이에요.#angry',
+'m:창문에 리본이 매달려 있네요.|r:바람 불면 춤춰요. 저처럼 우아하게요.#music',
+'r:말로 의자 하나 샀어요. 초록은 없어서 민트예요.#shy|m:…앉아도 되는 의자입니까?|r:말로 전용이니까요.#love',
+'m:로망, 머리 손질하는 데 얼마나 걸리십니까?#question|r:두 시간이요. 왜요, 부족해 보여요?#angry|m:…완벽합니다.#sweat',
+'r:여기 서 봐요. 조명이 제일 예쁘게 떨어지는 자리예요.#idea|m:…로망이 서야 할 자리 아닙니까?|r:가끔은 양보해요. 말로한테만요.#love',
+'m:곰 인형이 많네요.|r:이름도 다 있어요. 이 애는 말로예요.#joy|m:…초록색이 아닌데요.#question|r:무뚝뚝한 표정이 똑같잖아요.#joy',
+'r:차 흘렸어요! 그 식탁보 수입품이에요!#angry|m:…제가 빨겠습니다.#sweat|r:…괜찮아요. 말로니까 봐줄게요. 한 번만요.#shy',
+'m:집이 넓네요. 혼자 계시면 쓸쓸하지 않으십니까?#question|r:쓸쓸할 틈이 어딨어요. 거울이 열세 개인데.#joy|r:…가끔은요. 그러니까 자주 와요.#shy',
+'r:꽃병에 말로가 준 꽃 꽂아 놨어요. 시들까 봐 매일 물 갈아요.#love|m:…다음엔 더 오래 가는 걸로 드리겠습니다.#shy',
+'m:벽에 하트가 두 개 있네요.|r:하나는 제 거, 하나는… 비밀이에요.#shy|m:…#shy',
+'r:자세가 구부정해요. 우리 집에선 허리 펴요.#angry|m:…펴겠습니다.#sweat',
+'m:피아노 위에 제 사진이 있네요.#surprise|r:…액자가 남아서 넣은 거예요.#angry|m:제일 앞에 있는데요.#shy|r:시끄러워요.#shy',
+'r:오늘 저녁은 딸기 파스타예요. 거절은 안 받아요.#joy|m:…딸기와 파스타입니까?#question|r:우리 집에선 제가 법이에요.#angry',
+'m:로망 웃음소리가 집 안에 울리네요.#shy|r:천장을 높게 지었어요. 제 목소리가 잘 퍼지게요.#joy',
+'r:우리 집 열쇠 줄까요? 예비 열쇠요.#shy|m:…받아도 됩니까?|r:잃어버리면 다시는 안 줘요.#angry',
+'m:소파가 정말 푹신하네요.#love|r:말로 집 의자랑 비교하지 마요. 모욕이에요.#joy',
+'r:창가에서 보면 말로 집이 보여요. 저 어두운 데요.#idea|m:…매일 보십니까?#question|r:…가끔요. 불 켜졌는지 확인만요.#shy',
+'m:이 향수 냄새, 로망 냄새네요.#shy|r:한 병 줄까요? 말로 집 약초 냄새 좀 덮어요.#joy',
+'r:말로가 있으니까 시계가 빨리 가요. 이상해요.#question|m:…저도 그렇습니다.#shy|r:…그럼 좀 더 있다 가요.#love',
+'m:이제 가 보겠습니다. 실례 많았습니다.#shy|r:실례인 건 알아요? 다음엔 꽃 들고 와요.#angry|r:…그리고 빨리 와요.#love']};
+const HACT={
+cauldron:['m:물약 끓이겠습니다. 오늘은 기운 나는 물약입니다.#idea|r:보라색 연기 나요! 괜찮은 거죠?#surprise|m:…원래 초록색이어야 합니다.#sweat',
+ 'r:제가 저어 볼래요. 시계 방향 맞죠?#joy|m:정확합니다.#shy|r:거봐요. 저는 처음 해도 잘해요.#joy',
+ 'm:완성입니다. 한 모금 드셔 보세요.|r:…맛은 개구리 맛이에요.#angry|m:효과는 좋습니다.#sweat'],
+books:['m:이 책은 하늘 나는 법입니다.|r:그림만 보여 줘요. 글씨 많은 건 질색이에요.#angry',
+ 'r:밑줄이 많네요. 이건 뭐예요? 좋아하는 사람에게 차를 끓여 줄 것.#surprise|m:…약초 책입니다.#sweat',
+ 'm:읽어 드릴까요?|r:목소리는 좋으니까 한 장만요.#shy|m:…한 장만 읽겠습니다.#shy'],
+broom:['m:빗자루 끝을 다듬겠습니다.|r:리본 달아 줄까요? 이번엔 진짜로요.#idea|m:…작은 걸로요.#shy',
+ 'r:빗자루 털이 제 머리보다 정리가 잘 됐어요.#angry|m:매일 빗질합니다.|r:빗자루한테 그렇게 다정하면 질투 나요.#angry',
+ 'm:다 됐습니다. 이제 둘이 타도 됩니다.#shy|r:…그 말 하려고 손질했죠?#love'],
+frog:['m:개굴아, 밥 먹자.|r:…저 쪽 보고 있을게요. 다 먹으면 말해요.#sweat',
+ 'r:개굴이가 저 보고 꿀꺽했어요. 무서워요.#surprise|m:좋다는 뜻입니다.|r:그 좋음 받고 싶지 않아요.#angry',
+ 'm:개굴이는 배부르면 노래합니다.|r:개굴… 개굴… 은근 박자감 있네요.#music'],
+teapot:['m:쑥차입니다.|r:쓴 거 싫어요. 설탕 다섯 개요.#angry|m:…세 개만 넣겠습니다.#sweat',
+ 'r:말로가 끓인 차는 이상하게 맛있어요.#shy|m:…로망이 같이 마셔서 그렇습니다.#shy',
+ 'm:찻잔은 로망 전용 분홍 잔입니다.|r:…언제 샀어요, 이거?#surprise|m:로망 처음 오신 날이요.#shy'],
+moon:['m:오늘 달이 밝습니다.|r:달이 저를 따라 했네요. 동그랗고 빛나고.#joy',
+ 'r:말로, 달 보면서 무슨 생각 해요?#question|m:…로망 왕관 생각합니다.#shy|r:거짓말 같지 않아서 더 부끄러워요.#shy',
+ 'm:창가가 따뜻합니다. 이쪽으로 오세요.#shy|r:…어깨 좀 빌려요. 추워서는 아니고요.#love'],
+mirror:['r:거울아 거울아, 누가 제일 멋지니? …알아요, 저죠.#joy|m:…거울이 대답하기 전에 답하셨네요.#sweat',
+ 'r:말로도 비춰 봐요. 같이요.#idea|m:…로망 옆이라 더 초록으로 보이네요.#sweat|r:대비가 예술이에요.#joy',
+ 'r:오늘 머리 어때요? 솔직하게요. 거짓말하면 쫓아낼 거예요.#angry|m:…완벽합니다.#shy|r:좋아요. 남아 있어도 돼요.#love'],
+tea:['r:티파티 시작이에요. 새끼손가락 들어요, 말로.#angry|m:…이렇게요?#sweat|r:그건 브이예요.#angry',
+ 'r:오늘은 컵케이크예요. 분홍 크림이요.#joy|m:…달아서 이가 아립니다.#sweat|r:참아요. 예쁘잖아요.',
+ 'm:차 맛이 좋네요.#shy|r:당연하죠. 제가 우렸으니까요. 말로 입에 맞춰 덜 달게 했어요.#shy'],
+wardrobe:['r:어떤 망토가 나아요? 연분홍? 진분홍?#question|m:…둘 다 같아 보입니다.#sweat|r:눈을 바꿔 끼고 와요.#angry',
+ 'r:말로도 입어 봐요. 분홍 망토.#idea|m:…사양하겠습니다.#sweat|r:한 번만요. 사진 안 찍을게요. 아마요.#joy',
+ 'r:이 프릴 조끼 어때요? 새로 맞췄어요.#joy|m:…잘 어울리십니다.#shy|r:알아요. 그래도 말로한테 듣고 싶었어요.#love'],
+piano:['r:한 곡 칠게요. 제목은 완벽한 나예요.#music|m:…좋은 곡이네요.#shy',
+ 'r:옆에 앉아요. 건반 하나만 눌러요.#idea|m:…도.|r:박자 틀렸어요.#angry',
+ 'r:이 곡은 말로 생각하면서 만들었어요. 조용하고 무뚝뚝한 곡이요.#joy|m:…그런데 끝이 따뜻하네요.#shy|r:…눈치는 빨라요.#shy'],
+flower:['r:장미는 세 송이가 제일 예뻐요. 네 송이는 촌스러워요.#angry|m:…기억하겠습니다.',
+ 'm:이 꽃, 제 집 앞에서 꺾어 왔습니다.#shy|r:…말로 집 앞에도 꽃이 펴요?#surprise|m:로망 오는 길에만 핍니다.#shy|r:…반칙이에요.#love',
+ 'r:꽃병에 리본 묶었어요. 말로 빗자루랑 세트예요.#joy|m:…세트라니 좋네요.#shy'],
+bed:['r:하암… 낮잠 시간이에요. 말로는 조용히 있어요.#sleep|m:…책 읽고 있겠습니다.',
+ 'r:베개가 열두 개예요. 하나는 말로 거예요. 빌려만 주는 거예요.#shy|m:…감사합니다.#shy',
+ 'r:잠들 때까지 옆에 있어요. 무서워서가 아니에요. 예의예요.#shy|m:…있겠습니다.#shy']};
+const FOOD={cookie:['쿠키','cookie'],cake:['딸기 케이크','shortcake'],soup:['버섯 수프','pot-of-food'],cupcake:['컵케이크','cupcake'],tea:['따뜻한 차','teacup-without-handle'],berry:['딸기','strawberry'],bread:['빵','bread']};
+const FOODL={m:{soup:['따뜻하네요. 잘 먹겠습니다.#love',1],tea:['차는 언제나 좋습니다.#shy',1],bread:['든든합니다. 감사합니다.#joy',1],cookie:['…맛있습니다.#shy',0],cake:['달군요. …로망이 좋아하는 맛이네요.#shy',0],cupcake:['…이가 아립니다.#sweat',-1],berry:['로망 몫은 남겨 두겠습니다.#shy',0]},
+ r:{cake:['딸기 케이크! 역시 저를 잘 아시네요.#love',1],berry:['제일 큰 걸로 골랐죠? 합격이에요.#joy',1],cupcake:['분홍 크림이에요! 예뻐서 먹기 아까워요.#love',1],cookie:['음… 나쁘지 않네요. 다음엔 하트 모양으로요.#joy',0],tea:['설탕은요? 다섯 개요.#angry',0],soup:['수프요? 말로 취향이네요. …한 입만요.#sweat',-1],bread:['빵이요? 저를 뭘로 보고요.#angry',-1]}};
+const FULLL={m:'배부릅니다. 조금 이따 먹겠습니다.#sweat',r:'배불러요. 더 먹으면 왕관이 안 들어가요.#angry'};
+const HUNGRY={m:['…배가 조금 고프네요.#sweat','개굴이도 저도 배가 고픕니다.#sweat'],r:['배고파요. 누가 케이크 좀 가져와요.#angry','배고프면 반짝임이 줄어요. 큰일이에요.#tear']};
+/* ===== 호감도 경험치 · 작업 추적 · 집 · 밥 · 편지 (v3.6) ===== */
+const HTP=k=>HOUSE_T[k].map(c=>c.split('|').map(x=>[x[0],x.slice(2)]));
+const HAP=k=>HACT[k].map(c=>c.split('|').map(x=>[x[0],x.slice(2)]));
+/* --- 경험치 --- */
+LV_XP.splice(0,LV_XP.length,0,40,100,180,280,400,540,700,880,1080,1300);
+const XPCAP={work:120,tap:20,play:30,feed:25,house:40,visit:5};
+const XPN={work:'작업 프로그램 켜고 작업하기 (2분에 1)',tap:'캐릭터 쓰다듬기 (1번에 1)',play:'놀아 주기 (1번에 3)',feed:'밥 주기 (1번에 4~6)',house:'집에 놀러 가서 같이 하기 (1번에 4)',visit:'하루 처음 만나기 (5)'};
+function xpDay(){const f=F(),t=T();if(!f.xpd||!f.xpd[t])f.xpd={[t]:{}};return f.xpd[t]}
+function cntAdd(src){const f=F(),t=T();f.cnt=f.cnt||{};const d=f.cnt[t]||(f.cnt[t]={});d[src]=(d[src]||0)+1;const ks=Object.keys(f.cnt).sort();if(ks.length>80)ks.slice(0,ks.length-80).forEach(k=>delete f.cnt[k])}
+function xpInfo(){const f=F(),l=lvOf(f.xp),b=LV_XP[l]||0,n=LV_XP[l+1];return{l,cur:f.xp-b,need:n?n-b:0,max:!n,pct:n?Math.max(0,Math.min(100,Math.round((f.xp-b)/(n-b)*100))):100}}
+function xpBarHTML(){const x=xpInfo();return`<button type="button" class="xpb" data-act="xpinfo" title="호감도 올리는 법 보기"><img src="img/px/pink-heart.png" alt=""><b>Lv.${x.l}</b><span class="xpbr"><i style="width:${x.pct}%"></i></span><small>${x.max?'MAX':x.cur+'/'+x.need}</small></button>`}
+function paintXP(){const h=xpBarHTML();document.querySelectorAll('.xpb').forEach(e=>{const d=document.createElement('div');d.innerHTML=h;e.replaceWith(d.firstChild)})}
+function gainXP(src,n){const f=F(),d=xpDay(),used=d[src]||0,cap=XPCAP[src]||999,add=Math.max(0,Math.min(n,cap-used));cntAdd(src);if(!add){save();return 0}
+ d[src]=used+add;const b=lvOf(f.xp);f.xp+=add;save();paintXP();
+ document.querySelectorAll('.xpb').forEach(e=>{e.classList.remove('xpup');void e.offsetWidth;e.classList.add('xpup')});
+ const a=lvOf(f.xp);if(a>b)setTimeout(()=>{try{levelUp(a)}catch(_){}},800);return add}
+{const f=F(),t=T();if(f.visitDay!==t){f.visitDay=t;setTimeout(()=>gainXP('visit',5),2500)}}
+function xpInfoModal(){const x=xpInfo(),d=xpDay(),s=STORY[x.l],tr=S.trk&&S.trk.days?S.trk.days[T()]||0:0;
+ modal('호감도 올리는 법',`<div class="xpm"><div class="xpm-top"><b>Lv.${x.l}</b><span class="xpbr wide"><i style="width:${x.pct}%"></i></span><small>${x.max?'최고 레벨이에요!':`다음 레벨까지 ${x.need-x.cur}`}</small></div>
+  <p class="xpm-p">호감도 레벨이 오를 때마다 <b>뒷이야기</b>가 한 장씩 열려요.${s?` 다음 이야기는 「${esc(s.t)}」예요.`:''}</p>
+  <ul class="xpm-l">${Object.keys(XPCAP).map(k=>`<li><span>${XPN[k]}</span><em>${d[k]||0}/${XPCAP[k]}</em></li>`).join('')}</ul>
+  <p class="xpm-p small">숫자는 오늘 받은 호감도 / 하루 최대예요. 매일 밤 12시에 다시 채워져요.${APP&&APP.trkGet?` 오늘 작업 시간: <b>${fmtMin(tr)}</b>`:''}</p></div>
+  <div class="btns"><button type="button" class="btn" data-act="storylist">뒷이야기 보기</button>${APP&&APP.trkGet?'<button type="button" class="btn" data-act="trkset">작업 프로그램 연결</button>':''}<button type="button" class="btn r" data-act="mclose">닫기</button></div>`)}
+function storyListModal(){const l=lvOf(F().xp);modal('말런 · 로망의 뒷이야기',`<div class="gst"><p class="gsth">호감도가 오를 때마다 한 장씩 열려요. <b>지금 Lv.${l}</b></p><ol class="gstl">${STORY.map((s,i)=>i<l?`<li class="on"><button type="button" data-act="story" data-k="${i}"><em>${i+1}장</em><span>${esc(s.t)}</span><img src="img/px/books.png" alt=""></button></li>`:`<li><em>${i+1}장</em><span>호감도 Lv.${i+1}에 열려요</span><img src="img/px/key.png" alt=""></li>`).join('')}</ol></div><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`)}
+/* --- 작업 프로그램 추적 --- */
+const fmtMin=n=>{n=Math.round(n||0);const h=Math.floor(n/60),m=n%60;return h?`${h}시간${m?` ${m}분`:''}`:`${m}분`};
+function trkRec(st){if(!st||!st.active)return;const t=T(),k=S.trk||(S.trk={days:{},sess:[],cur:null,apps:{}});k.days[t]=(k.days[t]||0)+1;if(st.app)k.apps[st.app]=(k.apps[st.app]||0)+1;
+ const c=k.cur;if(c&&st.t-c.last<=3*60e3){c.last=st.t;c.len++}else{if(c&&c.len>=3)k.sess.push({d:c.d,len:c.len});k.cur={d:t,start:st.t,last:st.t,len:1}}
+ if(k.sess.length>500)k.sess.splice(0,k.sess.length-500);const ds=Object.keys(k.days).sort();if(ds.length>90)ds.slice(0,ds.length-90).forEach(x=>delete k.days[x]);
+ if(k.days[t]%2===0)gainXP('work',1);else save();
+ if(k.days[t]%30===0&&$('#tb1')&&!talkBusy)playTalk(pick([[['m',`오늘 ${fmtMin(k.days[t])}째 작업 중이시네요. 잠깐 눈 쉬세요.#shy`]],[['r',`벌써 ${fmtMin(k.days[t])}이에요! 저 다음으로 성실하네요.#joy`]],[['m','물 한 잔 드시고 하시죠.'],['r','어깨도 한 번 돌려요. 이렇게요. 우아하게.#music']]]),{},false)}
+if(APP&&APP.onTrk)APP.onTrk(st=>{window.__trkLast=st;trkRec(st)});
+function trkWeek(mon){const k=S.trk||{days:{},sess:[]},days=[...Array(7)].map((_,i)=>add(mon,i)),mins=days.map(d=>k.days&&k.days[d]||0),tot=mins.reduce((a,b)=>a+b,0),worked=mins.filter(x=>x>0).length;
+ const ss=(k.sess||[]).filter(s=>s.d>=mon&&s.d<=days[6]).map(s=>s.len);if(k.cur&&k.cur.d>=mon&&k.cur.d<=days[6]&&k.cur.len>=3)ss.push(k.cur.len);
+ const bi=mins.indexOf(Math.max(...mins));return{tot,worked,avg:worked?tot/worked:0,sess:ss.length?ss.reduce((a,b)=>a+b,0)/ss.length:0,maxs:ss.length?Math.max(...ss):0,nsess:ss.length,best:tot?days[bi]:null,bestMin:tot?mins[bi]:0}}
+const TRK_PRE=[['CLIP STUDIO PAINT','CLIPStudioPaint.exe'],['Photoshop','Photoshop.exe'],['PaintTool SAI 2','sai2.exe'],['PaintTool SAI','sai.exe'],['Krita','krita.exe'],['Procreate Dreams(PC 없음)','']].filter(x=>x[1]);
+async function trkSetModal(){if(!APP||!APP.trkGet){island.flash('작업 프로그램 연결은 새 프로그램이 필요해요');return}const c=await APP.trkGet(),on=new Set((c.apps||[]).map(x=>x.toLowerCase())),last=c.last||window.__trkLast;
+ const custom=(c.apps||[]).filter(a=>!TRK_PRE.some(p=>p[1].toLowerCase()===a.toLowerCase()));
+ modal('작업 프로그램 연결',`<div class="trkm"><p class="xpm-p">고른 프로그램이 켜져 있고 키보드·마우스를 쓰는 동안(2분 넘게 손을 떼면 쉬는 걸로 쳐요) 작업 시간을 재요. 2분마다 호감도가 1씩 올라요(하루 최대 120).</p>
+  <div class="trk-st ${last&&last.active?'on':''}">${c.platform!=='win32'?'이 컴퓨터에선 확인할 수 없어요 (Windows 전용)':last?(last.active?`지금 <b>${esc(last.app||'')}</b>로 작업 중이에요`:last.running?`${esc(last.app||'')} 켜져 있어요 · 지금은 쉬는 중`:'연결한 프로그램이 꺼져 있어요'):'확인 중이에요…'}</div>
+  <div class="trk-l">${TRK_PRE.map(([n,e])=>`<button type="button" class="chip" data-act="trktog" data-e="${esc(e)}" aria-pressed="${on.has(e.toLowerCase())}">${esc(n)}</button>`).join('')}${custom.map(e=>`<button type="button" class="chip" data-act="trktog" data-e="${esc(e)}" aria-pressed="true">${esc(e)}</button>`).join('')}</div>
+  <label class="trk-add"><span>다른 프로그램 (실행 파일 이름)</span><input type="text" id="trkNew" placeholder="예: MediBangPaintPro.exe"><button type="button" class="btn sm" data-act="trkaddx">추가</button></label>
+  <p class="xpm-p small">오늘 ${fmtMin(S.trk&&S.trk.days?S.trk.days[T()]||0:0)} 작업하셨어요.</p></div><div class="btns"><button type="button" class="btn r" data-act="mclose">닫기</button></div>`)}
+/* --- 밥 --- */
+function fullOf(w){const f=F();f.full=f.full||{};const x=f.full[w]||{v:60,t:Date.now()};return Math.max(0,Math.min(100,x.v-(Date.now()-x.t)/3600e3*8))}
+function setFull(w,v){const f=F();f.full=f.full||{};f.full[w]={v:Math.max(0,Math.min(100,v)),t:Date.now()}}
+function feedModal(){const row=w=>{const v=Math.round(fullOf(w));return`<div class="fdrow"><div class="fdwho">${chibi(w,'fdchi')}<b>${w==='m'?'말런':'로망'}</b><span class="fdbar"><i style="width:${v}%"></i></span><small>${v<25?'배고파요':v>85?'배불러요':'든든해요'}</small></div><div class="fdl">${Object.entries(FOOD).map(([k,[n,img]])=>`<button type="button" data-act="feed" data-w="${w}" data-k="${k}" title="${n}"><img src="img/house/${img}.png" alt=""><span>${n}</span></button>`).join('')}</div></div>`};
+ modal('밥 주기',`<div class="fdm">${row('m')}${row('r')}</div><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`)}
+function feed(w,k){try{closeModal()}catch(_){}const el=chOf(w),v=fullOf(w),[line,lk]=FOODL[w][k];
+ if(el){const im=document.createElement('img');im.src=`img/house/${FOOD[k][1]}.png`;im.className='fdpop';el.appendChild(im);setTimeout(()=>im.remove(),1600)}
+ try{sfx(v>85?'boing':'coin')}catch(_){}
+ if(v>85){playTalk([[w,FULLL[w]]],{},false);return}
+ setFull(w,v+(lk>0?38:lk<0?18:28));gainXP('feed',lk>0?6:lk<0?2:4);playTalk([[w,line]],{},false);
+ if(lk>0)setTimeout(()=>{try{heartFx()}catch(_){}},900)}
+setInterval(()=>{if(document.hidden||talkBusy||!$('#tb1'))return;const w=Math.random()<.5?'m':'r';if(fullOf(w)<20&&Math.random()<.3)playTalk([[w,pick(HUNGRY[w])]],{},false)},60000);
+/* --- 집 --- */
+const HOUSE={m:{name:'말런의 집',room:'room-m',items:[['cauldron','물약 끓이기','cauldron','left:2%;bottom:5%;width:17%'],['books','책 읽기','books','left:5%;top:40%;width:10%'],['broom','빗자루 손질','broom','left:88%;bottom:8%;width:10%'],['frog','개굴이 밥 주기','frog','left:19%;bottom:3%;width:8%'],['teapot','차 마시기','teapot','left:78%;bottom:8%;width:9%'],['moon','달 보기','crescent-moon','left:66%;top:11%;width:12%;opacity:.0']],deco:[['candle','left:22%;top:16%;width:5%'],['herb','left:28%;top:34%;width:5%'],['mushroom','left:73%;bottom:3%;width:6%'],['crystal-ball','left:14%;top:21%;width:6%']]},
+ r:{name:'로망의 집',room:'room-r',items:[['mirror','거울 보기','mirror','left:4%;top:20%;width:11%'],['wardrobe','옷 고르기','dress','left:17%;top:30%;width:8%'],['piano','피아노 치기','musical-keyboard','left:2%;bottom:4%;width:18%'],['tea','티파티','shortcake','left:73%;bottom:5%;width:9%'],['flower','꽃 꽂기','bouquet','left:81%;top:30%;width:8%'],['bed','낮잠','bed','left:85%;bottom:3%;width:14%']],deco:[['teddy-bear','left:21%;bottom:3%;width:7%'],['crown','left:91%;top:14%;width:6%'],['ribbon','left:44%;top:8%;width:6%'],['rose','left:66%;bottom:4%;width:5%']]}};
+function houseHTML(k){const H=HOUSE[k];return`<div class="stage house h-${k}" style="background-image:url(img/house/${H.room}.png)">
+ <button type="button" class="hback" data-act="hout">◀ 밖으로</button><span class="hname">${H.name}</span>
+ ${H.deco.map(([i,s])=>`<img class="hdeco" src="img/house/${i}.png" alt="" style="${s}">`).join('')}
+ ${H.items.map(([a,n,i,s])=>`<button type="button" class="hspot ${a==='moon'?'ghost':''}" data-act="hdo" data-k="${a}" title="${n}" style="${s.replace('opacity:.0','')}"><img src="img/house/${i}.png" alt="${n}"><span>${n}</span></button>`).join('')}
+ <div class="tb1" id="tb1"></div><div class="tb2" id="tb2"></div>${chibi('m','ch1','data-act="talk" data-k="m" title="말런"')}${chibi('r','ch2','data-act="talk" data-k="r" title="로망"')}<span class="heartfx" id="heartfx"></span></div>`}
+{const _s=stageHTML;stageHTML=function(){return ui.house?houseHTML(ui.house):_s()}}
+{const _tc=talkCtx;talkCtx=function(){if(ui.house)return{pool:HTP(ui.house),v:{}};return _tc()}}
+function houseModal(){modal('누구 집에 놀러 갈까요?',`<div class="hpick"><button type="button" data-act="hgo" data-k="m"><img src="img/house/room-m.png" alt=""><b>말런의 집</b><small>초록 마녀의 오두막 · 물약, 책, 개굴이</small></button><button type="button" data-act="hgo" data-k="r"><img src="img/house/room-r.png" alt=""><b>로망의 집</b><small>분홍 공주 궁전 · 거울, 피아노, 티파티</small></button></div><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`)}
+function goHouse(k){try{closeModal()}catch(_){}ui.house=k;sfx('page');render();gainXP('house',3);setTimeout(()=>{const p=HTP(k);playTalk(k==='m'?p[1]:p[0],{},false)},500)}
+/* --- 편지: 일요일 밤 10시, 작업 시간 포함 --- */
+function trkLines(t,who){if(!(APP&&APP.trkGet)&&!t.tot)return[];const days=t.worked;
+ if(!t.tot)return who==='m'?['이번 주엔 작업 프로그램 기록이 없었습니다. 푹 쉬셨다면 그걸로 됐습니다.']:['이번 주엔 작업 기록이 없네요. 쉬는 것도 제가 허락할게요. 이번 주만요.'];
+ return who==='m'?[`이번 주에는 작업 프로그램으로 ${fmtMin(t.tot)} 작업하셨습니다. 일한 ${days}일 동안 하루 평균 ${fmtMin(t.avg)}입니다.`,t.nsess?`한 번 앉으시면 평균 ${fmtMin(t.sess)} 집중하셨고, 가장 길게는 ${fmtMin(t.maxs)} 쉬지 않고 하셨습니다. ${t.maxs>=120?'그날은 허리를 꼭 펴 주셨으면 했습니다.':'좋은 흐름입니다.'}`:'',t.best?`제일 오래 작업하신 날은 ${DOW[P(t.best).getDay()]}요일(${fmtMin(t.bestMin)})이었습니다.`:'']
+ :[`작업 시간 ${fmtMin(t.tot)}! 하루 평균 ${fmtMin(t.avg)}이에요. 흥, 제법이네요.`,t.nsess?`평균 집중 ${fmtMin(t.sess)}… 제 거울 보는 시간보다 길어요. 그건 좀 분하네요.`:'',t.maxs>=90?`${fmtMin(t.maxs)} 내리 앉아 있던 날도 있었죠? 다음엔 중간에 저 한 번 보고 쉬어요.`:''];}
+{const _mk=makeLetter;makeLetter=function(mon){const L=_mk(mon),t=trkWeek(mon),f=F(),cn=f.cnt||{},days=[...Array(7)].map((_,i)=>add(mon,i)),sum=k=>days.reduce((s,d)=>s+((cn[d]||{})[k]||0),0);
+ const care=[sum('feed'),sum('house'),sum('play')+sum('tap')];L.trk=t;
+ if(GIFT){L.m=['안녕하세요. 말런입니다.',...trkLines(t,'m'),care[0]?`밥은 ${care[0]}번 챙겨 주셨습니다. 맛있게 먹었습니다.`:'이번 주엔 밥을 못 먹었습니다. …괜찮습니다. 조금 배고팠을 뿐입니다.',care[1]?`집에도 ${care[1]}번 들러 주셨죠. 차를 끓여 둘 수 있어서 좋았습니다.`:'다음 주엔 저희 집에도 놀러 오세요. 차 끓여 두겠습니다.','다음 주도 옆에 있겠습니다.','— 말런'].filter(Boolean).join('\n');
+  L.r=['로망이에요! 이번 주 성적표예요.',...trkLines(t,'r'),care[2]?`저랑 ${care[2]}번 놀아 줬네요. 당연히 더 놀아 줘야 하지만, 이번엔 봐줄게요.`:'이번 주엔 저를 별로 안 찾았죠? 서운하다고 말 안 할 거예요. …지금 했네요.',care[0]?'밥도 잘 줬어요. 다음엔 딸기 케이크로만 줘요.':'배고팠어요. 딸기 케이크로 갚아요.','다음 주에도 제가 제일 반짝일 거예요. 잘 봐요.','— 당신의 로망'].filter(Boolean).join('\n');}
+ else{const ins=(txt,lines)=>{const a=txt.split('\n');a.splice(a.length-2,0,...lines.filter(Boolean));return a.join('\n')};L.m=ins(L.m,trkLines(t,'m'));L.r=ins(L.r,trkLines(t,'r'))}
+ return L}}
+checkLetter=DESKW&&!GIFT?function(){}:function(){const f=F(),now=new Date(),t=T(),dow=now.getDay();let mon=null;
+ if(dow===0&&now.getHours()>=22)mon=monday(t);else{const lastSun=add(t,-((dow+7)%7||7));mon=monday(lastSun)}
+ if(f.letters.some(l=>l.week===mon))return;if(ddiff(mon,t)>13)return;
+ const L=makeLetter(mon),cn=f.cnt||{},any=[...Array(7)].some((_,i)=>cn[add(mon,i)]);if(!f.letters.length&&!L.stats.td&&!L.stats.cuts&&!L.trk.tot&&!any)return;
+ f.letters.unshift(L);if(f.letters.length>60)f.letters.length=60;save();setTimeout(()=>showLetter(0,true),1500);try{checkBadges()}catch(_){}};
+function lettersModal(){const L=F().letters||[];modal('주간 편지함',L.length?`<ul class="gstl">${L.map((l,i)=>`<li class="on"><button type="button" data-act="letter" data-k="${i}"><em>${md(l.week)}~${md(add(l.week,6))}</em><span>${l.trk&&l.trk.tot?`작업 ${fmtMin(l.trk.tot)}`:'말런 · 로망의 편지'}</span><img src="img/px/love-letter.png" onerror="this.src='img/px/books.png'" alt=""></button></li>`).join('')}</ul><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`:`<p class="xpm-p">일요일 밤 10시가 되면 둘이 이번 주 이야기를 담아 편지를 보내요.</p><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`)}
+/* --- 위젯 화면 다시 짜기 --- */
+vDeskStage=function(){const d=P(T());return`<div class="page" id="page"><div class="dks"><div class="dkshd"><span class="hdate">${d.getMonth()+1}.${pad(d.getDate())} ${DOWE[d.getDay()]}</span>${wxTagHTML()}${xpBarHTML()}</div>
+ <div class="dktool">${cactsHTML(['broom','frog','wand','bubble','feed','home'])}<span class="grow"></span><button type="button" class="dkbk" data-act="storylist" title="뒷이야기"><img src="img/px/books.png" alt=""></button><button type="button" class="dkbk" data-act="letters" title="주간 편지함"><img src="img/house/scroll.png" alt=""></button>${APP&&APP.trkGet?'<button type="button" class="dkbk" data-act="trkset" title="작업 프로그램 연결"><img src="img/house/mantelpiece-clock.png" alt=""></button>':''}</div>${stageHTML()}</div></div>`};
+if(DWK==='stage')vWidget=vDeskStage;
+{const _c=cactsHTML;cactsHTML=function(kinds){let h=_c(kinds.filter(k=>k!=='feed'&&k!=='home'));const ex=[];if(kinds.includes('feed'))ex.push(['feed','img/house/shortcake.png','밥 주기']);if(kinds.includes('home'))ex.push(['home','img/house/door.png','집에 놀러 가기']);
+ return ex.length?h.replace(/<\/div>$/,ex.map(([k,i,n])=>`<button type="button" data-act="cact" data-k="${k}" title="${n}" aria-label="${n}" class="ch"><img src="${i}" alt=""></button>`).join('')+'</div>'):h}}
+/* --- 동작 --- */
+{const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null,k=el&&el.dataset?el.dataset.k:null;
+ if(a==='cact'&&k==='feed'){sfx('pop');feedModal();return}
+ if(a==='cact'&&k==='home'){sfx('pop');houseModal();return}
+ if(a==='cact'&&!ui.house)gainXP('play',3);
+ if(a==='talk')gainXP('tap',1);
+ if(a==='feed'){feed(el.dataset.w,k);return}
+ if(a==='hgo'){goHouse(k);return}
+ if(a==='hout'){ui.house=null;sfx('page');render();return}
+ if(a==='hdo'){const p=HAP(k);sfx('pop');el.classList.remove('used');void el.offsetWidth;el.classList.add('used');try{burst(el,['sparkles'],5)}catch(_){}gainXP('house',4);playTalk(pick(p),{},false);return}
+ if(a==='xpinfo'){sfx('pop');xpInfoModal();return}
+ if(a==='storylist'){sfx('page');storyListModal();return}
+ if(a==='letters'){sfx('page');lettersModal();return}
+ if(a==='letter'){try{closeModal()}catch(_){}showLetter(+k);return}
+ if(a==='trkset'){try{closeModal()}catch(_){}trkSetModal();return}
+ if(a==='trktog'){APP.trkGet().then(c=>{const l=(c.apps||[]).slice(),i=l.findIndex(x=>x.toLowerCase()===el.dataset.e.toLowerCase());if(i>=0)l.splice(i,1);else l.push(el.dataset.e);APP.trkSet({apps:l});setTimeout(trkSetModal,250)});return}
+ if(a==='trkaddx'){const v=($('#trkNew')||{}).value||'';const x=v.trim().replace(/^.*[\\/]/,'');if(!/\.exe$/i.test(x)){island.flash('실행 파일 이름(.exe)을 적어 주세요');return}APP.trkGet().then(c=>{const l=(c.apps||[]).slice();if(!l.some(y=>y.toLowerCase()===x.toLowerCase()))l.push(x);APP.trkSet({apps:l});setTimeout(trkSetModal,250)});return}
+ return _a(el,e)}}
 
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
