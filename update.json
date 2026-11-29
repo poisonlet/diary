@@ -1,7 +1,7 @@
 {
- "version": "2.9.0",
+ "version": "2.9.1",
  "shell": "2.4.0",
- "notes": "바탕화면 위젯을 먼슬리 위젯(루틴 3개 포함)과 컷 타이머 위젯 두 개로 나눴어요.",
+ "notes": "설정에서 먼슬리 위젯과 컷 타이머 위젯을 따로 켜고 끌 수 있어요. 켜면 위젯이 다른 창 뒤에 숨지 않고 앞으로 나와요.",
  "date": "2026-11-29",
  "files": [
   {
@@ -1146,8 +1146,8 @@
   },
   {
    "path": "index.html",
-   "size": 436925,
-   "sha256": "23e849ea8b9a6c085737c88a2478aadbd8ccddc446e4ccca72b3a22bcf8e54ee"
+   "size": 439984,
+   "sha256": "b0ecd41fd17bc9eaa49f960d861a2d9f7150bb9d6cb44b9743156bbe85945f39"
   },
   {
    "path": "js/confetti.js",

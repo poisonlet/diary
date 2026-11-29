@@ -1887,6 +1887,20 @@ html body.glass.pix .dkbt .btn{min-height:34px;font-size:12px}
 .dkt-empty img{width:32px;image-rendering:pixelated}
 html body.glass.pix .dkadd input{border:0!important;border-image:none!important;box-shadow:none!important;background:transparent!important;padding:2px 0!important;height:auto!important;min-height:0!important;font:400 11px 'Galmuri11'!important}
 .dkft .chw .umbr{top:-40%;width:110%;left:-5%}
+
+.dkset{display:grid;grid-template-columns:28px 1fr auto;align-items:center;gap:4px 10px;padding:10px 12px;margin-bottom:8px;background:var(--cr);box-shadow:0 0 0 2px var(--pa),3px 3px 0 2px rgba(83,79,76,.14)}
+.dkset.on{background:#f3fbf1;box-shadow:0 0 0 2px var(--gr),3px 3px 0 2px rgba(83,79,76,.14)}
+.dkset.na{opacity:.6}
+.dkset>img{width:24px;height:24px;image-rendering:pixelated}
+.dksn b{display:block;font:700 12px var(--t);color:var(--dk)}
+.dksn small{display:block;font:400 10px var(--t);color:var(--br);margin-top:2px}
+.dksw{display:flex;align-items:center;gap:6px;border:0;background:none;cursor:pointer;font:700 11px var(--t);color:var(--br);padding:4px}
+.dksw i{position:relative;width:38px;height:20px;background:var(--pa);box-shadow:inset 0 0 0 2px var(--ol)}
+.dksw i::after{content:"";position:absolute;top:3px;left:3px;width:14px;height:14px;background:var(--pp);box-shadow:0 0 0 2px var(--ol);transition:left .15s steps(3)}
+.dksw[aria-checked=true]{color:var(--fo)}
+.dksw[aria-checked=true] i{background:var(--gr);box-shadow:inset 0 0 0 2px var(--mo)}
+.dksw[aria-checked=true] i::after{left:21px;box-shadow:0 0 0 2px var(--mo)}
+.dkopt{grid-column:2/4;display:flex;gap:5px;flex-wrap:wrap;margin-top:4px}
 </style>
 </head>
 <body class="glass pix">
@@ -2403,7 +2417,7 @@ function vSet(){const inApp=!!(notif.dk&&notif.dk.notification);return`<div clas
  ${box('','VIEW','보기',`<div class="fld"><span>한 주 시작</span><div class="seg">${[[0,'일요일'],[1,'월요일']].map(([v,l])=>`<button type="button" data-act="ws" data-v="${v}" aria-pressed="${S.prefs.ws===v}">${l}</button>`).join('')}</div></div><div class="fld" style="margin-top:10px"><span>효과음</span><div class="seg"><button type="button" data-act="sfxon" aria-pressed="${S.prefs.sfx!==false}">켜기</button><button type="button" data-act="sfxoff" aria-pressed="${S.prefs.sfx===false}">끄기</button><button type="button" data-act="sfxtest">들어 보기</button></div></div><div class="fld" style="margin-top:10px"><span>날씨</span><div class="seg">${[['auto','자동 (랜덤)'],['clear','맑음'],['rain','비'],['snow','눈']].map(([v,l])=>`<button type="button" data-act="wxset" data-v="${v}" aria-pressed="${(S.prefs.wx||'auto')===v}">${l}</button>`).join('')}</div></div><div class="fld" style="margin-top:10px"><span>집중이 흐트러지면</span><div class="seg"><button type="button" data-act="still" aria-pressed="${!!S.prefs.still}">움직임 줄이기</button><button type="button" data-act="big" aria-pressed="${!!S.prefs.big}">글자 크게</button></div></div><div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-act="labels">${ic('tag',15)} 태그와 색</button><button type="button" class="btn sm" data-act="view" data-v="routine">${ic('pill',15)} 루틴 고치기</button></div>`)}
  ${box('','CREDITS','꾸밈 재료 출처',`<ul class="list" style="font-size:13.5px">${[['Pretendard','한글 글꼴 · OFL'],['NES.css','픽셀 아이콘 · MIT'],['갈무리 Galmuri','픽셀 한글 글꼴 (quiple) · OFL'],['Fluent Emoji Flat','픽셀로 다시 찍은 스티커 (Microsoft) · MIT'],['pixelarticons','픽셀 아이콘 (Gerrit Halfmann) · MIT'],['Phosphor Icons','아이콘 · MIT'],['OpenMoji','스티커 · CC BY-SA 4.0'],['Rough.js · GSAP · canvas-confetti','손그림 선 · 움직임 · 색종이']].map(([a,b])=>`<li style="grid-template-columns:1fr;gap:0;cursor:default"><span class="d" style="text-align:left">${a}</span><span class="x">${b}</span></li>`).join('')}</ul>`)}
  ${APP&&APP.updCheck?box('','UPDATE','업데이트',`<div id="updBox" class="updbox"><p class="muted" style="margin:0 0 10px">GitHub(poisonlet/diary)에 새 버전이 올라오면 프로그램이 켜질 때, 10분마다, 그리고 창을 다시 볼 때 알아서 받아요.</p><div class="row"><button type="button" class="btn r" id="updBtn">${ic('arrow-clockwise',15)} 지금 업데이트 확인</button></div><p id="updMsg" style="margin:10px 0 0"></p></div>`):''}
- ${box('','WIDGET','위젯',`${APP&&APP.wdgV?`<p style="margin:0 0 10px"><b>바탕화면 위젯</b>은 메인 창을 닫아도 바탕화면에 남아 있고, 다음에 켤 때도 그 자리에 다시 떠요.</p><div class="row" style="margin-bottom:12px;gap:6px;flex-wrap:wrap"><button type="button" class="btn sm r" data-act="deskw" data-k="month"><img src="img/px/spiral-calendar.png" alt="" style="width:16px;height:16px;image-rendering:pixelated"> 먼슬리 위젯</button><button type="button" class="btn sm r" data-act="deskw" data-k="timer"><img src="img/px/alarm-clock.png" alt="" style="width:16px;height:16px;image-rendering:pixelated"> 컷 타이머 위젯</button></div>${S.routines.length?`<p class="muted" style="margin:0 0 6px;font-size:11px">먼슬리 위젯 옆에 둘 루틴 (3개까지 · 안 고르면 오늘 루틴 앞의 3개)</p><div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:14px">${S.routines.map(r=>`<button type="button" class="chip" data-act="dwrout" data-id="${esc(r.id)}" aria-pressed="${(S.prefs.dwRout||[]).includes(r.id)}">${esc(r.name)}</button>`).join('')}</div>`:''}`:APP?`<p style="margin:0 0 14px"><b>바탕화면 위젯</b>(먼슬리 · 컷 타이머)은 새 프로그램(v2.9)부터 쓸 수 있어요. 받은 zip을 풀어 덮어쓰면 기록은 그대로예요.</p>`:''}<p style="margin:0 0 10px"><b>휴대폰</b>에서 Diary를 열면 오늘 할 일 · 컷 · 루틴만 모은 <b>위젯 보기</b>로 열려요. 브라우저 메뉴의 <b>홈 화면에 추가</b>를 누르면 앱처럼 아이콘이 생겨요.</p><div class="row"><button type="button" class="btn sm r" data-act="widgeton">위젯 보기 미리 보기</button></div>`)}
+ ${box('','WIDGET','위젯',`${dkSetHTML()}<p style="margin:0 0 10px"><b>휴대폰</b>에서 Diary를 열면 오늘 할 일 · 컷 · 루틴만 모은 <b>위젯 보기</b>로 열려요. 브라우저 메뉴의 <b>홈 화면에 추가</b>를 누르면 앱처럼 아이콘이 생겨요.</p><div class="row"><button type="button" class="btn sm r" data-act="widgeton">위젯 보기 미리 보기</button></div>`)}
  ${box('','SHORTCUTS','단축키',`<ul class="list">${[['Ctrl K','찾기 · 명령 · 바로 넣기'],['1–5','화면 바꾸기'],['N','새 일정'],['T','오늘로'],['M','포스트잇 열고 닫기'],['Esc','닫기']].map(([k,v])=>`<li style="cursor:default;grid-template-columns:64px 1fr"><span class="d" style="color:var(--blue)">${k}</span><span class="x">${v}</span></li>`).join('')}</ul>`)}
  ${box('','BACKUP','백업',`<p style="margin-top:0">${cloud.ready?'Claude 계정에 자동 저장돼요. 다른 기기에서 열어도 그대로예요.':'지금은 이 브라우저에만 저장돼요. 가끔 백업을 복사해 두세요.'}</p><div class="row"><button type="button" class="btn sm" data-act="backup">${ic('copy',15)} 백업 복사</button><button type="button" class="btn sm" data-act="restore">백업 붙여넣기</button></div>`)}
  </div></div>`}
@@ -2718,7 +2732,7 @@ function initApp(){if(!APP)return;document.body.classList.add('inapp');
  bar.innerHTML=`<img class="ai" src="img/px/magic-wand.png" alt=""><b>Diary</b><span class="sub">말런 · 로망의 마감 다이어리</span><span class="grow"></span>
   <button type="button" class="ab memo" id="atbMemo" data-act="rail"><img src="img/px/memo.png" alt=""><span>포스트잇</span></button>
   <button type="button" class="ab" id="atbNew" data-act="newnote" title="새 포스트잇"><img src="img/px/love-letter.png" alt=""><span>새 메모</span></button>
-  <button type="button" class="ab" data-act="deskw" data-k="month" title="먼슬리 위젯 켜기/끄기" style="${APP.wdgV?'':'display:none'}"><img src="img/px/spiral-calendar.png" alt=""><span>먼슬리 위젯</span></button>
+  <button type="button" class="ab" data-act="deskw" data-k="month" title="먼슬리 위젯 켜기/끄기" style="${APP.wdgCmd?'':'display:none'}"><img src="img/px/spiral-calendar.png" alt=""><span>먼슬리 위젯</span></button>
   <button type="button" class="ab" data-act="deskw" data-k="timer" title="컷 타이머 위젯 켜기/끄기" style="${APP.wdgV?'':'display:none'}"><img src="img/px/alarm-clock.png" alt=""><span>타이머 위젯</span></button>
   <button type="button" class="ab" id="atbDock" title="포스트잇 창 옆에 다시 붙이기"><img src="img/px/key.png" alt=""><span>다시 붙이기</span></button>
   <span class="wbtn"><button type="button" class="wb" id="wMin" aria-label="최소화">–</button><button type="button" class="wb" id="wMax" aria-label="최대화">□</button><button type="button" class="wb x" id="wClose" aria-label="닫기">×</button></span>`;
@@ -3451,6 +3465,25 @@ paintW=function(st){if(st)WST=st.month||st.timer?st:{month:st,timer:{open:false}
  if(b){b.querySelector('[data-wb=top]').setAttribute('aria-pressed',!!me.top);b.querySelector('[data-wb=lock]').setAttribute('aria-pressed',!!me.lock);document.body.classList.toggle('wlock',!!me.lock)}
  document.querySelectorAll('[data-act=deskw]').forEach(x=>{const k=x.dataset.k||'month',on=!!(WST[k]&&WST[k].open);x.setAttribute('aria-pressed',on)})};
 if(APP&&APP.wdgGet)APP.wdgGet().then(paintW).catch(()=>{});
+
+
+/* 설정: 위젯 따로 켜고 끄기 */
+let SHELLV=null;if(APP&&APP.updInfo)APP.updInfo().then(i=>{SHELLV=i&&i.shell;if(ui.view==='set')render()}).catch(()=>{});
+function dkSetHTML(){if(!APP)return'';const okM=!!APP.wdgCmd,okT=!!APP.wdgV,ws=WST.month||WST.timer?WST:{month:WST,timer:{}};
+ const row=(k,label,img,ok,desc)=>{const st=ws[k]||{},on=!!st.open;return`<div class="dkset ${on?'on':''} ${ok?'':'na'}"><img src="img/px/${img}.png" alt=""><div class="dksn"><b>${label}</b><small>${ok?desc:'새 프로그램 v2.9.0이 필요해요'}</small></div>
+  ${ok?`<button type="button" class="dksw" role="switch" aria-checked="${on}" data-act="deskw" data-k="${k}" aria-label="${label} 켜기/끄기"><i></i><span>${on?'켜짐':'꺼짐'}</span></button>`:''}
+  ${ok&&okT&&on?`<div class="dkopt"><button type="button" class="chip" data-act="dkopt" data-k="${k}" data-c="top" aria-pressed="${!!st.top}">맨 위에 두기</button><button type="button" class="chip" data-act="dkopt" data-k="${k}" data-c="lock" aria-pressed="${!!st.lock}">자리 고정</button><button type="button" class="chip" data-act="dkopt" data-k="${k}" data-c="raise">앞으로 꺼내기</button></div>`:''}</div>`};
+ return`<p style="margin:0 0 10px">바탕화면 위젯은 메인 창을 닫아도 남아 있고, 다음에 켤 때도 그 자리에 다시 떠요.${SHELLV?` <span class="muted">(지금 프로그램 v${esc(SHELLV)})</span>`:''}</p>
+  ${row('month','먼슬리 위젯','spiral-calendar',okM,'달력 · 루틴 3개 · 그날 할 일')}${row('timer','컷 타이머 위젯','alarm-clock',okT,'15·20·35분 · 1시간 컷 타이머')}
+  ${okT&&S.routines.length?`<p class="muted" style="margin:12px 0 6px;font-size:11px">먼슬리 위젯 옆에 둘 루틴 (3개까지 · 안 고르면 오늘 루틴 앞의 3개)</p><div class="row" style="gap:6px;flex-wrap:wrap;margin-bottom:14px">${S.routines.map(r=>`<button type="button" class="chip" data-act="dwrout" data-id="${esc(r.id)}" aria-pressed="${(S.prefs.dwRout||[]).includes(r.id)}">${esc(r.name)}</button>`).join('')}</div>`:'<div style="height:12px"></div>'}`}
+function dkRaise(k){if(!APP||!APP.wdgV)return;const st=(WST[k]||{});if(st.top)return;APP.wdgCmd({k,c:'top'});setTimeout(()=>APP.wdgCmd({k,c:'top'}),300)}
+{const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null;
+ if(a==='deskw'&&APP&&APP.wdgCmd&&!DESKW){const k=el.dataset.k||'month';if(k==='timer'&&!APP.wdgV){island.flash('컷 타이머 위젯은 새 프로그램 v2.9.0이 필요해요');return}
+  const was=!!((WST.month||WST.timer?WST:{month:WST})[k]||{}).open;sfx('pop');APP.wdgCmd(APP.wdgV?{k,c:'toggle'}:'toggle');
+  if(!was){island.flash(k==='timer'?'컷 타이머 위젯을 켰어요':'먼슬리 위젯을 켰어요');setTimeout(()=>dkRaise(k),1500)}return}
+ if(a==='dkopt'){const k=el.dataset.k,c=el.dataset.c;sfx('blip');if(c==='raise'){APP.wdgCmd({k,c:'open'});dkRaise(k)}else APP.wdgCmd({k,c});return}
+ return _a(el,e)}}
+{const _p=paintW;paintW=function(st){_p(st);if(st&&!DESKW&&ui.view==='set'){const ae=document.activeElement;if(!(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)))render()}}}
 
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
