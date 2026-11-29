@@ -220,3 +220,75 @@ def picture(path, frame_w=.0):
         alb = px[:, :3] * px[:, 3:4] + bg[None] * (1 - px[:, 3:4])
         return (alb, alb * .25)
     return f
+
+
+def crown_pat(base, crown, gold, s=.42):
+    A, Cr, G = C(base), C(crown), C(gold)
+    def f(P, lp, n, p):
+        a = np.abs(n).argmax(1)
+        u = np.where(a == 0, P[:, 2], P[:, 0]); v = P[:, 1]
+        row = np.floor(v / s); fu = ((u / s) + (row % 2) * .5) % 1 - .5; fv = (v / s) % 1 - .5
+        band = (fv > -.22) & (fv < -.08) & (np.abs(fu) < .26)
+        spikes = (fv >= -.08) & (fv < .2) & (np.abs(fu) < .26) & ((np.abs(fu) - (fv + .08) * .9 > .17) | (np.abs(fu) < .05 + (.2 - fv) * .25))
+        tips = (np.hypot(np.abs(fu) - .22, fv - .2) < .045) | (np.hypot(fu, fv - .26) < .05)
+        jewel = (np.abs(fu) < .04) & (np.abs(fv + .15) < .04)
+        alb = np.tile(A, (len(P), 1))
+        alb = np.where((band | spikes | tips)[:, None], Cr[None], alb)
+        alb = np.where(jewel[:, None], C('pk')[None], alb)
+        return (alb,)
+    return f
+
+
+def diamond_wall(a, b, gold, s=.7):
+    A, Bc, G = C(a), C(b), C(gold)
+    def f(P, lp, n, p):
+        ax = np.abs(n).argmax(1)
+        u = np.where(ax == 0, P[:, 2], P[:, 0]); v = P[:, 1] * .8
+        uu = (u + v) / s; vv = (u - v) / s
+        fu, fv = uu - np.floor(uu), vv - np.floor(vv)
+        k = ((np.floor(uu) + np.floor(vv)) % 2)[:, None]
+        alb = A[None] * (1 - k) + Bc[None] * k
+        line = (fu < .05) | (fv < .05)
+        dot = (np.abs(fu - .5) < .07) & (np.abs(fv - .5) < .07)
+        alb = np.where((line | dot)[:, None], G[None], alb)
+        return (alb,)
+    return f
+
+
+def holo_wall(cols, gold, s=.7, emi=.18):
+    CS = np.array([C(c) if isinstance(c, str) else np.asarray(c, float) for c in cols]); G = C(gold)
+    def f(P, lp, n, p):
+        a = np.abs(n).argmax(1)
+        u = np.where(a == 0, P[:, 2], P[:, 0]); v = P[:, 1]
+        du = (u + v * .8) / s; dv = (u - v * .8) / s
+        iu, iv = np.floor(du), np.floor(dv)
+        fu, fv = du - iu, dv - iv
+        t = (u * .18 + v * .22 + (iu + iv) * .11) % 1 * len(CS)
+        i0 = np.floor(t).astype(int) % len(CS); i1 = (i0 + 1) % len(CS); fr = (t - np.floor(t))[:, None]
+        alb = CS[i0] * (1 - fr) + CS[i1] * fr
+        shine = ((fu + fv) > 1.55)[:, None]
+        alb = np.where(shine, np.minimum(alb * 1.06 + .04, 1), alb)
+        line = (fu < .05) | (fv < .05)
+        alb = np.where(line[:, None], G[None], alb)
+        cen = (np.abs(fu - .5) + np.abs(fv - .5)) < .08
+        alb = np.where(cen[:, None], np.array([1, 1, 1.0])[None], alb)
+        return (alb, alb * emi)
+    return f
+
+
+def crown_panel(base, gold, edge):
+    A, G, E = C(base), C(gold), C(edge)
+    def f(P, lp, n, p):
+        h = np.array(p.k['h']); x = lp[:, 2] / h[2]; y = lp[:, 1] / h[1]
+        alb = np.tile(A, (len(P), 1))
+        bd = (np.abs(x) > .84) | (np.abs(y) > .92)
+        cy = (y * .9 + .45) % 1; row = np.floor(y * .9)
+        cx = x
+        base_ = (np.abs(cx) < .62) & (cy > .28) & (cy < .42)
+        spikes = (cy >= .42) & (cy < .72) & (np.abs(cx) < .62) & ((np.abs((cx + .62) / 1.24 * 3 % 1 - .5) * 2) < (1 - (cy - .42) / .3))
+        jewel = (np.hypot(cx, (cy - .35) * 1.4) < .07)
+        alb = np.where((base_ | spikes)[:, None], G[None], alb)
+        alb = np.where(jewel[:, None], E[None], alb)
+        alb = np.where(bd[:, None], G[None] * .95, alb)
+        return (alb, alb * .12)
+    return f

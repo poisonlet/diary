@@ -1,8 +1,8 @@
 {
- "version": "4.2.1",
+ "version": "4.2.2",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "로망 방: 연한 분홍 가구, 글린다 벽지, 옷 행거·구두 상자·구두·로망 초상화·벚꽃 화분",
+ "notes": "로망 방: 홀로그램 다이아몬드 벽지, 왕관 무늬 병풍",
  "date": "2026-11-29",
  "files": [
   {
@@ -1127,88 +1127,88 @@
   },
   {
    "path": "img/house/room-r-eve-clear.png",
-   "size": 56612,
-   "sha256": "62b48319e3c515f6dd77733b49684526e9d72cc97ef2d59a50bca6165f9a4188"
+   "size": 58966,
+   "sha256": "25d4b4df9e849d77fc99aecf52f648888600153a2304b44bdd7179c8fdb4792d"
   },
   {
    "path": "img/house/room-r-eve-flower.png",
-   "size": 56612,
-   "sha256": "62b48319e3c515f6dd77733b49684526e9d72cc97ef2d59a50bca6165f9a4188"
+   "size": 58966,
+   "sha256": "25d4b4df9e849d77fc99aecf52f648888600153a2304b44bdd7179c8fdb4792d"
   },
   {
    "path": "img/house/room-r-eve-rain.png",
-   "size": 52395,
-   "sha256": "f1d44c2795521511703a3c2c46d31f2acc2927656659acdc1edd1a053f744e02"
+   "size": 54935,
+   "sha256": "5fe8908f1bd31d828b75938f76ffe1e7e407f23680aa22b37c0493410bc43dd2"
   },
   {
    "path": "img/house/room-r-eve-snow.png",
-   "size": 54530,
-   "sha256": "d85d5b80b7653aba73be946735406ec55822478a931b3aad319e7b85a0e62bed"
+   "size": 56786,
+   "sha256": "e2828cb551f51e9e3b2bb837a1ba0f610fd3bef05022e94deb7f1b0a4cb26b16"
   },
   {
    "path": "img/house/room-r-morn-clear.png",
-   "size": 56287,
-   "sha256": "552a8b34a44f8b72d049cb4ebf7c11d2408a36b9e589dd8f6dcab2b4c16f7a5f"
+   "size": 59575,
+   "sha256": "b5d8eb0167d6df18dbbd57d73f949b34d7842f72c659e38f6d37367db966e3b3"
   },
   {
    "path": "img/house/room-r-morn-flower.png",
-   "size": 56287,
-   "sha256": "552a8b34a44f8b72d049cb4ebf7c11d2408a36b9e589dd8f6dcab2b4c16f7a5f"
+   "size": 59575,
+   "sha256": "b5d8eb0167d6df18dbbd57d73f949b34d7842f72c659e38f6d37367db966e3b3"
   },
   {
    "path": "img/house/room-r-morn-rain.png",
-   "size": 52430,
-   "sha256": "9d3ddcfc1eaa5a278260bd6081d11aa7367c074f4eca0a97a740348446df1bdb"
+   "size": 55222,
+   "sha256": "76ffdf782c5f706ce159f70911e135a2d175dc7609d6bb0ff1c0add712972e17"
   },
   {
    "path": "img/house/room-r-morn-snow.png",
-   "size": 54150,
-   "sha256": "cea02aa4de78bf74e301c86121bb807ea267736090b69686256e51234037e3d4"
+   "size": 57330,
+   "sha256": "e671375771b8ca0a92ffacdc948f6b802d9e8db8039783021de9b8d2b18f05d6"
   },
   {
    "path": "img/house/room-r-night-clear.png",
-   "size": 54922,
-   "sha256": "d5862cb180e62aafbdeda8a399b141fdf571de2aa560dbbb02e53a62d30cd35f"
+   "size": 57366,
+   "sha256": "955c0e8368b344d49dc60a0bdc4e5c742b2892bb73068dbd02de6acb2d288eed"
   },
   {
    "path": "img/house/room-r-night-flower.png",
-   "size": 54922,
-   "sha256": "d5862cb180e62aafbdeda8a399b141fdf571de2aa560dbbb02e53a62d30cd35f"
+   "size": 57366,
+   "sha256": "955c0e8368b344d49dc60a0bdc4e5c742b2892bb73068dbd02de6acb2d288eed"
   },
   {
    "path": "img/house/room-r-night-rain.png",
-   "size": 52680,
-   "sha256": "9841ab677f172df16cb498c6878238e4a687d36c5e3f3642b337ac06c7d680d2"
+   "size": 55209,
+   "sha256": "584f6c4b055886d712d7ca10633441b64b7b55a1869f3bd6225c75f55a7b832b"
   },
   {
    "path": "img/house/room-r-night-snow.png",
-   "size": 54617,
-   "sha256": "f2df72f7807aaea4b610834bd3738f60f4fdc7a76f371490b3520ab5917bc69d"
+   "size": 57184,
+   "sha256": "2fa07bd7ce4416f9d166902e861bf86addbd857b91bcbbc76cb0ccd2f01e08fb"
   },
   {
    "path": "img/house/room-r-noon-clear.png",
-   "size": 54577,
-   "sha256": "586a70d0bc43acd6aab71be88c16b2145af0fe866c84885afeb390303abe6523"
+   "size": 57115,
+   "sha256": "d683e4c2c1d1b796e7a6663c7c4c7c82f07139e909d6eb60e9bbe8eaaf3a6e1b"
   },
   {
    "path": "img/house/room-r-noon-flower.png",
-   "size": 54577,
-   "sha256": "586a70d0bc43acd6aab71be88c16b2145af0fe866c84885afeb390303abe6523"
+   "size": 57115,
+   "sha256": "d683e4c2c1d1b796e7a6663c7c4c7c82f07139e909d6eb60e9bbe8eaaf3a6e1b"
   },
   {
    "path": "img/house/room-r-noon-rain.png",
-   "size": 52124,
-   "sha256": "98d432ccc7e2a84d6092e8eb5ef6fb0d8d1e87f282a970d977ba53889ca41e2c"
+   "size": 55136,
+   "sha256": "3aa4bf29e8a2bf52495169fe7af0995d4cb7b9b8cf466286a8f4cdc90a857ed6"
   },
   {
    "path": "img/house/room-r-noon-snow.png",
-   "size": 52683,
-   "sha256": "4ffbf040d60da3705528d85c8fb927d906e0dd50f362716605488abe2f18e262"
+   "size": 55421,
+   "sha256": "3a4b41e46fd01aad179ba505201e0984a0312984bf85680954a3d4939345686f"
   },
   {
    "path": "img/house/room-r.png",
-   "size": 54577,
-   "sha256": "586a70d0bc43acd6aab71be88c16b2145af0fe866c84885afeb390303abe6523"
+   "size": 57115,
+   "sha256": "d683e4c2c1d1b796e7a6663c7c4c7c82f07139e909d6eb60e9bbe8eaaf3a6e1b"
   },
   {
    "path": "img/house/rose.png",

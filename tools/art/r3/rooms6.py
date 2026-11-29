@@ -75,7 +75,7 @@ def roman(t, w):
     s.sky = e['sky']; s.skyglow = True; s.skyk = 1.0
     sd = e['sdir']
     s.mats.update({
-        'back': glinda_wall(mixc('lp', 'pp', .45), mixc('lp', 'pk', .3), mixc('pp', 'lp', .2), 'pk', np.array([232, 196, 124]) / 255), 'side': glinda_wall(mixc('lp', 'pp', .45), mixc('lp', 'pk', .3), mixc('pp', 'lp', .2), 'pk', np.array([232, 196, 124]) / 255),
+        'back': holo_wall([SB2, mixc('lp', 'pk', .3), LAV * .95, mixc('mi', 'pp', .2), mixc('pk', 'lp', .3), SB2 * .5 + LAV * .5], np.array([226, 190, 120]) / 255, .9, .22), 'side': holo_wall([SB2, mixc('lp', 'pk', .3), LAV * .95, mixc('mi', 'pp', .2), mixc('pk', 'lp', .3), SB2 * .5 + LAV * .5], np.array([226, 190, 120]) / 255, .9, .22),
         'floor': floor_mat(sd, e['sk']), 'ceil': sky_ceiling(),
         'wains': panels(mixc('pp', 'lp', .3), mixc('sa', 'cr', .4)), 'gold': solid(mixc('sa', 'cr', .5), .1, 6), 'goldL': solid(mixc('cr', 'pp', .3), .05, 6),
         'stain': stain_mat(.42 if t != 'night' else .2), 'sheer': solid(mixc('pp', 'lp', .3), .02), 'curt': stripes('pk', mixc('pk', 'lp', .4), .2, 0),
@@ -277,7 +277,7 @@ def roman(t, w):
     # ---- 빈 곳 채우기: 옷 행거 · 구두 상자 · 구두 · 로망 초상화 · 벚꽃 화분 · 꽃 병풍 ----
     s.mats.update({'portrait': picture('/home/claude/app6/img/pink-c.png'), 'dress1': solid(mixc('pk', 'lp', .3), .05, 5), 'dress2': solid(LAV, .05, 5), 'dress3': solid(SB, .05, 5), 'dress4': solid(mixc('pp', 'lp', .3), .05, 5), 'dress5': solid(mixc('ro', 'pk', .5), .05, 5),
                    'sbox': stripes(mixc('lp', 'pp', .3), mixc('pk', 'lp', .3), .12, 0), 'shoe': solid(mixc('ro', 'pk', .4), .05, 6), 'shoeG': solid(np.array([236, 200, 130]) / 255, .05, 6),
-                   'scr': glinda_wall(mixc('pp', 'lp', .4), mixc('lp', 'pk', .2), 'pp', 'pk', np.array([232, 196, 124]) / 255, .45),
+                   'scr': crown_panel(mixc('lp', 'pk', .15), np.array([236, 200, 130]) / 255, 'ro'),
                    'sak': tuft_mat(mixc('pk', 'lp', .3), mixc('lp', 'pp', .3), 'pp')})
     # 로망 초상화 (왼쪽 벽)
     g = s.group()
@@ -309,6 +309,11 @@ def roman(t, w):
     for k in range(26):
         a = rng2.uniform(0, 6.28); r = rng2.uniform(0, .75); y = 2.2 + rng2.uniform(-.4, .5)
         s.add('ell', 'sak' if k % 3 else 'fw', (tx2 + math.cos(a) * r, y, tz2 + math.sin(a) * r * .7), rad=(.2, .17, .18))
+    # 왕관 무늬 병풍 (침대 발치 앞)
+    for k in range(3):
+        a = .35 * (1 if k % 2 else -1)
+        B(s, 'scr', (-3.0 + k * .02, 1.25, .2 + k * .78), (.04, 1.2, .38), R=rot('y', a))
+        B(s, 'goldL', (-3.0 + k * .02, 2.48, .2 + k * .78), (.05, .05, .4), R=rot('y', a))
     # 둥근 러그 (가운데) + 쿠션
     s.add('ell', 'rug', (-.2, .01, 2.3), rad=(3.2, .04, 1.8))
     s.add('ell', 'tuftL', (-4.0, .3, 3.6), rad=(.55, .28, .45)); s.add('ell', 'rose', (-3.4, .25, 4.1), rad=(.45, .23, .4))
