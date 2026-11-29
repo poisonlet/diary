@@ -1,8 +1,8 @@
 {
- "version": "3.3.0",
+ "version": "3.4.0",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "감정 표현을 말런은 초록, 로망은 분홍으로 바꿨어요. 다른 프로그램을 쓰는 동안에도 캐릭터와 비·눈이 계속 움직여요.",
+ "notes": "눈 오는 날 눈사람 만들기·눈싸움, 말런·로망 창에서 날씨 고르기. 다른 프로그램을 쓸 때도 비·눈이 계속 내려요.",
  "date": "2026-11-29",
  "files": [
   {
@@ -706,6 +706,26 @@
    "sha256": "014ad298eb4dc91f808378bb05086fc1deb35a3f8c6dae199a22578dc3e66c9e"
   },
   {
+   "path": "img/prop/sm1.png",
+   "size": 284,
+   "sha256": "cf868c864cdd9bd68c15d155e2e8b3adaa72c87773db4a1cc2283379cd68e172"
+  },
+  {
+   "path": "img/prop/sm2.png",
+   "size": 393,
+   "sha256": "f08f282240d04f7e705e9791ebd36ad6244b36bd7413db0304ee757a78746cc7"
+  },
+  {
+   "path": "img/prop/sm3.png",
+   "size": 542,
+   "sha256": "61e0891216a0d987ec108b7de8460b51a6d3723d5b16819931c2e598a807da08"
+  },
+  {
+   "path": "img/prop/snowball.png",
+   "size": 137,
+   "sha256": "fcaab0572238b261c536cef01f1471e116c61fc5b095f49b67b6faef3749625f"
+  },
+  {
    "path": "img/prop/snowcap-s.png",
    "size": 128,
    "sha256": "2f732dcd771d2f674c9c29d4ad95983ce6203c62dde0cef9aa257b1e83ffe6b0"
@@ -1337,8 +1357,8 @@
   },
   {
    "path": "index.html",
-   "size": 492329,
-   "sha256": "bbfb6bfcc411874b793084f0572a7b1a590762a20acf8477629c8727d435a64b"
+   "size": 501112,
+   "sha256": "9dabcc8e5d13d2b34e6af3bd1da2b348e28e8bc7e66c751b0d0d3cb23232d3c2"
   },
   {
    "path": "js/confetti.js",

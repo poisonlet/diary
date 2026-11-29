@@ -1967,6 +1967,26 @@ html body.glass.pix .spx.lg,.pxs.sp{background-position:-81px 0!important}
 .dkbk img{width:16px;height:16px;image-rendering:pixelated}
 .dkbk+.hlv{margin-left:6px}
 body.gift .modal{max-width:calc(100vw - 24px)}
+
+/* v15: 눈놀이 · 날씨 고르기 */
+.cacts button.cs{background:#f3fbf1;box-shadow:0 0 0 2px var(--sg),2px 2px 0 2px rgba(83,79,76,.2)}
+.stage .smb{position:absolute;left:50%;bottom:12px;width:40px;height:auto;margin-left:-20px;z-index:2;image-rendering:pixelated;pointer-events:none;transform-origin:50% 100%}
+.stage .smb.grow{animation:smGrow .5s steps(5)}
+@keyframes smGrow{0%{transform:scale(.6,1.2)}60%{transform:scale(1.15,.9)}100%{transform:none}}
+.sball{position:absolute;z-index:8;width:12px;height:12px;image-rendering:pixelated;pointer-events:none;margin:-6px 0 0 -6px}
+.splash{position:absolute;z-index:8;width:4px;height:4px;background:var(--pp);box-shadow:0 0 0 1px var(--sg);pointer-events:none;animation:splash .6s steps(6) forwards}
+@keyframes splash{to{transform:translate(var(--dx),var(--dy));opacity:0}}
+.chw.throw:not(.ride):not(.bubon){animation:eThrow .4s steps(4)!important}
+@keyframes eThrow{40%{transform:translateY(-4px) rotate(-6deg)}}
+.chw.who-r.throw:not(.ride):not(.bubon){animation-name:eThrowR!important}
+@keyframes eThrowR{40%{transform:translateY(-4px) rotate(6deg)}}
+.chw.hit:not(.ride):not(.bubon){animation:eHit .45s steps(5)!important}
+@keyframes eHit{30%{transform:translateX(5px) rotate(4deg)}60%{transform:translateX(-3px)}}
+.chw.who-r.hit:not(.ride):not(.bubon){animation-name:eHitR!important}
+@keyframes eHitR{30%{transform:translateX(-5px) rotate(-4deg)}60%{transform:translateX(3px)}}
+.wxpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
+.wxpick .btn{display:flex;align-items:center;justify-content:center;gap:6px}
+.wxpick img{width:18px;height:18px;image-rendering:pixelated}
 </style>
 </head>
 <body class="glass pix">
@@ -3857,7 +3877,7 @@ setInterval(()=>{if(document.hidden||talkBusy||!motion())return;const w=Math.ran
 function stageHTML(){const st=(n,i)=>`<img class="sst s${i}" src="img/px/${n}.png" alt="">`;return`<div class="stage"><i class="wxl" aria-hidden="true"></i>${st('sparkles',6)}${st('tulip',7)}${st('mushroom',8)}${st('cherry-blossom',9)}<div class="tb1" id="tb1"></div><div class="tb2" id="tb2"></div>${chibi('m','ch1','data-act="talk" data-k="m" title="말런"')}${chibi('r','ch2','data-act="talk" data-k="r" title="로망"')}<span class="heartfx" id="heartfx"></span><i class="bbl" style="left:22%"></i><i class="bbl" style="left:70%;animation-delay:-2s"></i><span class="ground"></span></div>`}
 function vDeskStage(){const d=P(T());return`<div class="page" id="page"><div class="dks"><div class="dkshd"><span class="hdate">${d.getMonth()+1}.${pad(d.getDate())} ${DOWE[d.getDay()]}</span>${wxTagHTML()}${cactsHTML(['broom','frog','wand','bubble'])}<span class="hlv" title="말런·로망 호감도">Lv.${lvOf(F().xp)}</span></div>${stageHTML()}</div></div>`}
 /* 성능: 창을 안 보고 있을 땐 장식 움직임 멈춤 */
-{const idle=on=>document.body.classList.toggle('fxidle',on);window.addEventListener('blur',()=>idle(true));window.addEventListener('focus',()=>idle(false));document.addEventListener('visibilitychange',()=>idle(document.hidden||!document.hasFocus()));if(!document.hasFocus())idle(true)}
+/* (v3.4) 다른 창을 볼 때 멈추던 기능은 없앴어요 */
 
 
 {const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null;
@@ -3931,6 +3951,55 @@ if(GIFT){document.body.classList.add('gift');
   return _a(el,e)}}}
 {const _v=vDeskStage;vDeskStage=function(){const h=_v();return GIFT?h.replace('<span class="hlv"','<button type="button" class="dkbk" data-act="giftstory" title="뒷이야기"><img src="img/px/books.png" alt=""></button><span class="hlv"'):h}}
 if(DWK==='stage')vWidget=vDeskStage;
+
+/* ===== 눈 오는 날 놀이 · 위젯 날씨 고르기 (v3.4) ===== */
+const SNOWX={
+ man:['r:눈사람 만들어요! 말로는 아래, 저는 위!#joy|m:무거운 쪽을 저한테 주시네요.#sweat|r:힘은 말로 담당이잖아요.#love',
+  'm:모자는 제 걸로 씌우겠습니다.|r:그럼 왕관은 제가 씌울게요. 둘이 합쳐서 우리예요.#love|m:…잘 어울리네요.#shy',
+  'r:눈사람 이름은 말로망이에요.#joy|m:…이름이 좀 그렇습니다.#sweat|r:좋으면서.#love',
+  'm:코는 당근이 없으니 나뭇가지로 하죠.|r:입은 하트 모양으로 해 줘요.#love|m:…만들기 어렵습니다.#sweat|r:말로라면 할 수 있어요.#joy',
+  'r:눈사람이 녹지 않게 마법 걸었어요. 반짝!#joy|m:오늘 밤까지만이라도 버텨 주면 좋겠네요.#shy',
+  'm:로망, 눈사람 옆에 서 보세요.|r:비교하는 거예요? 제가 더 하얗고 예쁘죠?#joy|m:…로망이 더 예쁩니다.#shy|r:알아요.#love'],
+ again:['r:눈사람이 아직 그대로예요! 제 마법 덕분이에요.#joy|m:추워서 그런 겁니다.#sweat',
+  'm:눈사람한테 목도리 하나 더 둘러 줄까요.#shy|r:말로는 눈사람한테도 다정하네요. 질투 나요.#angry'],
+ fight:['r:눈싸움이에요! 말로, 각오해요!#joy|m:…봐드리지 않겠습니다.|r:꺅! 진짜 던졌어요!#surprise|m:각오하라고 하셔서요.#sweat',
+  'm:로망, 왕관은 피해서 던지겠습니다.#shy|r:그런 배려는 필요 없어요. 받아요!#joy|m:…정통으로 맞았네요.#sweat',
+  'r:제 눈덩이엔 반짝이가 들어 있어요!#joy|m:맞으니까 반짝이긴 하네요.#dizzy|r:예쁘죠?#love',
+  'm:개굴아, 비켜 있어.|r:개구리 방패는 반칙이에요!#angry|m:…방패로 쓴 적 없습니다.#sweat',
+  'r:항복해요, 말로!#joy|m:로망이 먼저 하시죠.|r:저는 항복을 모르는 마녀예요!#angry|m:…마녀는 저입니다.#sweat',
+  'm:로망, 손 시리지 않으십니까?#shy|r:눈싸움 중에 걱정하는 사람이 어딨어요!#surprise|r:…조금 시려요. 녹여 줘요.#love']};
+const SNP=k=>SNOWX[k].map(c=>c.split('|').map(x=>[x[0],x.slice(2)]));
+cactsHTML=function(kinds){const L={broom:['img/px/broom.png','말런 빗자루 태우기'],frog:['img/px/frog.png','말런이랑 개구리 놀기'],wand:['img/px/magic-wand.png','로망 요술 지팡이'],bubble:['img/px/bubbles.png','로망 비눗방울 타기'],snowman:['img/prop/snowman.png','같이 눈사람 만들기'],snowfight:['img/prop/snowball.png','눈싸움하기']};
+ const ks=kinds.includes('broom')&&wxNow()==='snow'?[...kinds,'snowman','snowfight']:kinds;
+ return`<div class="cacts">${ks.map(k=>`<button type="button" data-act="cact" data-k="${k}" title="${L[k][1]}" aria-label="${L[k][1]}" class="${k.startsWith('snow')?'cs':''}"><img src="${L[k][0]}" alt=""></button>`).join('')}</div>`};
+function snowSplash(st,x,y){for(let i=0;i<6;i++){const s=document.createElement('i');s.className='splash';s.style.left=x+'px';s.style.top=y+'px';s.style.setProperty('--dx',(Math.random()*36-18).toFixed(0)+'px');s.style.setProperty('--dy',(-Math.random()*22-4).toFixed(0)+'px');st.appendChild(s);setTimeout(()=>s.remove(),700)}}
+function throwBall(from,to){const st=$('.stage')||$('.fscene'),a=chOf(from),b=chOf(to);if(!st||!a||!b)return;const sr=st.getBoundingClientRect(),ar=a.getBoundingClientRect(),br=b.getBoundingClientRect();
+ const x0=ar.left-sr.left+ar.width*(from==='m'?.7:.3),y0=ar.top-sr.top+ar.height*.45,x1=br.left-sr.left+br.width*.5,y1=br.top-sr.top+br.height*.3;
+ const ball=document.createElement('img');ball.src='img/prop/snowball.png';ball.className='sball';ball.style.left=x0+'px';ball.style.top=y0+'px';st.appendChild(ball);
+ a.classList.remove('throw');void a.offsetWidth;a.classList.add('throw');setTimeout(()=>a.classList.remove('throw'),400);try{sfx('blip')}catch(_){}
+ const dx=x1-x0,dy=y1-y0;const an=ball.animate([{transform:'translate(0,0)'},{transform:`translate(${dx*.5}px,${dy*.5-42}px)`},{transform:`translate(${dx}px,${dy}px)`}],{duration:620,easing:'steps(12)'});
+ an.onfinish=()=>{ball.remove();snowSplash(st,x1,y1);b.classList.remove('hit');void b.offsetWidth;b.classList.add('hit');setTimeout(()=>b.classList.remove('hit'),450);try{sfx('poof')}catch(_){}emote(to,to==='m'?pick(['sweat','surprise']):pick(['surprise','angry']),b)}}
+let snowBusy=false;
+function snowFight(){if(snowBusy)return;snowBusy=true;if($('#tb1'))playTalk(pick(SNP('fight')),{},false);
+ [['m','r',200],['r','m',1500],['m','r',2700],['r','m',3600],['r','m',4100],['m','r',5200]].forEach(([f,t,ms])=>setTimeout(()=>throwBall(f,t),ms));setTimeout(()=>{snowBusy=false},6000)}
+function snowmanHTML(){return wxNow()==='snow'&&F().snowman===T()?'<img class="smb done" src="img/prop/sm3.png" alt="눈사람">':''}
+function buildSnowman(){const st=$('.stage')||$('.fscene');if(!st||snowBusy)return;const f=F();
+ if(f.snowman===T()&&st.querySelector('.smb')){if($('#tb1'))playTalk(pick(SNP('again')),{},false);emote('r','love');return}
+ snowBusy=true;if($('#tb1'))playTalk(pick(SNP('man')),{},false);st.querySelectorAll('.smb').forEach(x=>x.remove());
+ const sm=document.createElement('img');sm.className='smb';sm.src='img/prop/sm1.png';sm.alt='눈사람';st.appendChild(sm);
+ ['m','r'].forEach(w=>{const c=chOf(w);if(c){c.classList.remove('e-joy');void c.offsetWidth;c.classList.add('e-joy');setTimeout(()=>c.classList.remove('e-joy'),1500)}});try{sfx('pop')}catch(_){}
+ setTimeout(()=>{sm.src='img/prop/sm2.png';sm.classList.add('grow');try{sfx('pop')}catch(_){}},1300);
+ setTimeout(()=>{sm.src='img/prop/sm3.png';sm.classList.remove('grow');void sm.offsetWidth;sm.classList.add('grow');try{sfx('fanfare')}catch(_){}try{burst(sm,['sparkles','glowing-star'],7)}catch(_){}emote('m','shy');emote('r','love');f.snowman=T();save();snowBusy=false},2700)}
+{const _s=stageHTML;stageHTML=function(){return _s().replace('<span class="ground"></span>',snowmanHTML()+'<span class="ground"></span>')}}
+{const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null;
+ if(a==='cact'&&el.dataset.k==='snowman'){buildSnowman();return}
+ if(a==='cact'&&el.dataset.k==='snowfight'){snowFight();return}
+ if(a==='wxtalk'&&DWK==='stage'){sfx('pop');const cur=S.prefs.wx||'auto';modal('날씨 고르기',`<div class="wxpick">${[['auto','자동 (랜덤)','sparkles'],['clear','맑음','sun-with-face'],['rain','비','bubbles'],['snow','눈','glowing-star']].map(([v,l,i])=>`<button type="button" class="btn ${cur===v?'r':''}" data-act="wxpick" data-v="${v}"><img src="img/px/${i}.png" alt=""> ${l}</button>`).join('')}</div><div class="btns"><button type="button" class="btn" data-act="wxtalk2">날씨 이야기 듣기</button><button type="button" class="btn" data-act="mclose">닫기</button></div>`);return}
+ if(a==='wxpick'){S.prefs.wx=el.dataset.v;save();try{closeModal()}catch(_){}applySky();render();island.flash(el.dataset.v==='auto'?'날씨를 자동으로 바꿔요':`지금부터 ${WXN[el.dataset.v]}`);setTimeout(()=>wxTalk('w'),500);return}
+ if(a==='wxtalk2'){try{closeModal()}catch(_){}wxTalk('tap');return}
+ return _a(el,e)}}
+/* 눈 오는 날엔 가끔 저절로 눈놀이 */
+setInterval(()=>{if(document.hidden||talkBusy||snowBusy||wxNow()!=='snow'||!$('.stage .ch1'))return;if(Math.random()<.18)(Math.random()<.6?snowFight:buildSnowman)()},20000);
 
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
