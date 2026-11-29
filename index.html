@@ -1953,8 +1953,8 @@ body[data-wx=snow] .wxl::after{background:url(img/sky/snow2.png) 30px 10px/96px 
 @keyframes wxT1{from{transform:translate(0,0)}to{transform:translate(-48px,96px)}}
 @keyframes wxT2{from{transform:translate(0,0)}to{transform:translate(0,96px)}}
 /* 최적화: 창을 안 보고 있을 땐 장식 멈춤 */
-html body.glass.pix.fxidle :is(.pxs,.bbl,.spx,.sst,.peek,.gi,.here,.qt,.sp,.bwrap i,.bwrap img){animation-play-state:paused!important}
-html body.glass.pix.fxidle:not(.deskw) *::before,html body.glass.pix.fxidle:not(.deskw) *::after,html body.glass.pix.fxidle :is(.here,.qt,.gi,.bwrap,.dnum)::before,html body.glass.pix.fxidle :is(.here,.qt,.gi,.bwrap,.dnum)::after,html body.glass.pix.fxidle:not(.deskw) :is(.chw,.prop,.wxl),html body.glass.pix.fxidle:not(.deskw) .wxl::before,html body.glass.pix.fxidle:not(.deskw) .wxl::after{animation-play-state:paused!important}
+html body.glass.pix.fxidle :is(.pxs,.spx,.peek,.gi,.here,.qt,.sp,.bwrap i,.bwrap img){animation-play-state:paused!important}
+html body.glass.pix.fxidle :is(.here,.qt,.gi,.bwrap,.dnum,.rbtn,.prog .pb i,.bctl .big1)::before,html body.glass.pix.fxidle :is(.here,.qt,.gi,.bwrap,.dnum,.rbtn,.prog .pb i,.bctl .big1)::after{animation-play-state:paused!important}
 
 /* 최적화: 반짝이를 합성 애니메이션으로 */
 @keyframes spr{0%{transform:scale(.25);opacity:0}34%{transform:scale(.5);opacity:1}67%{transform:scale(.75);opacity:1}100%{transform:scale(1);opacity:1}}
@@ -3832,7 +3832,7 @@ function autoEmo(t){if(/^…|…$/.test(t))return'sweat';if(/안 됩니다|하�
 function chOf(who){return who==='m'?($('.stage .ch1')||$('.fscene .fch1')||$('.wchi .wc1')):($('.stage .ch2')||$('.fscene .fch2')||$('.gch')||$('.wchi .wc2')||$('.dkft .chw'))}
 function emote(who,emo,el){el=el||chOf(who);if(!el||!emo)return;el.querySelectorAll(':scope>.emo,:scope>.blush').forEach(x=>x.remove());el.classList.remove(...EMOC);
  if(!motion()&&!EMO[emo]&&emo!=='shy'&&emo!=='love')return;void el.offsetWidth;el.classList.add('e-'+emo);
- let h='';if(EMO[emo])h+=`<img class="emo emo-${emo}" src="img/emo/${EMO[emo]}.png" alt="">`;if(emo==='shy'||emo==='love')h+='<img class="blush b1" src="img/emo/blush.png" alt=""><img class="blush b2" src="img/emo/blush.png" alt="">';
+ let h='';if(EMO[emo])h+=`<img class="emo emo-${emo}" src="img/emo/${who==="m"?"m":"r"}/${EMO[emo]}.png" alt="">`;if(emo==='shy'||emo==='love')h+='<img class="blush b1" src="img/emo/blush.png" alt=""><img class="blush b2" src="img/emo/blush.png" alt="">';
  if(h)el.insertAdjacentHTML('beforeend',h);clearTimeout(el._emoT);el._emoT=setTimeout(()=>{el.classList.remove('e-'+emo);el.querySelectorAll(':scope>.emo,:scope>.blush').forEach(x=>x.remove())},2700)}
 playTalk=function(script,v,snd){const b1=$('#tb1'),b2=$('#tb2');if(!b1||!b2)return;clearTimeout(talkT);talkBusy=true;let i=0;
  const step=()=>{const B1=$('#tb1'),B2=$('#tb2');if(!B1||!B2){talkBusy=false;return}

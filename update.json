@@ -1,8 +1,8 @@
 {
- "version": "3.2.0",
+ "version": "3.3.0",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "선물용 '말런 · 로망' 프로그램 모드",
+ "notes": "감정 표현을 말런은 초록, 로망은 분홍으로 바꿨어요. 다른 프로그램을 쓰는 동안에도 캐릭터와 비·눈이 계속 움직여요.",
  "date": "2026-11-29",
  "files": [
   {
@@ -531,9 +531,129 @@
    "sha256": "268423829f0bd80ab2245eeec05a66582713c22fa5d3c720be52055853b2c1b7"
   },
   {
+   "path": "img/emo/m/anger-symbol.png",
+   "size": 309,
+   "sha256": "fb25cbfd78ca374af3591e816b51cff1e0a9f125be75a00c2f5e37d27c1fb463"
+  },
+  {
+   "path": "img/emo/m/collision.png",
+   "size": 315,
+   "sha256": "a4551cd1bb7e1a87391fb3f9050e8ffe3bc99b332e0842b7516304b0174c10d3"
+  },
+  {
+   "path": "img/emo/m/dizzy.png",
+   "size": 331,
+   "sha256": "7b4ff1e95cb109f6cbbaea8bcfd9a725b28fb37f8ad5f472711d61778b6e8563"
+  },
+  {
+   "path": "img/emo/m/droplet.png",
+   "size": 223,
+   "sha256": "5d5f8a22ebe481affa29ee311a915464e56ecca1b31cc2b930da2588085fbb7c"
+  },
+  {
+   "path": "img/emo/m/growing-heart.png",
+   "size": 330,
+   "sha256": "54ddb2abc3c105e76542d022616ab82b6b886549bc5a6fe93f8eef4212c6bb91"
+  },
+  {
+   "path": "img/emo/m/light-bulb.png",
+   "size": 284,
+   "sha256": "b39633e98b89a13da0b7a2d61cdedec607cfaf84cced3e5933d04761f151e857"
+  },
+  {
+   "path": "img/emo/m/musical-notes.png",
+   "size": 228,
+   "sha256": "9d4ac301f9e9fdec4adfc7c8649d7dea25ac0bc90411637c4e872cd8b6ce71bb"
+  },
+  {
+   "path": "img/emo/m/red-exclamation-mark.png",
+   "size": 164,
+   "sha256": "75f7071b1178189fe24bf2baa3a964ac448d43af4ec527306ed6c7222ceefa57"
+  },
+  {
+   "path": "img/emo/m/red-question-mark.png",
+   "size": 258,
+   "sha256": "6b738329176ec3dc49598f4eb529646fd28ebdb2a5c85cd8c9acfda7fc8447f3"
+  },
+  {
+   "path": "img/emo/m/sparkling-heart.png",
+   "size": 312,
+   "sha256": "7f777eb4555a6ed05854f711c1ae46a90188cb307a14c60741c7a823c10e4695"
+  },
+  {
+   "path": "img/emo/m/sweat-droplets.png",
+   "size": 352,
+   "sha256": "0617fb2dbef0c5dd0c9769af559ee45b6415517f7db1777f9000ecf97cde2696"
+  },
+  {
+   "path": "img/emo/m/zzz.png",
+   "size": 311,
+   "sha256": "e578a872f96eb6fab0928d896793d4576389e77594fefe5d0a302c6b81814df7"
+  },
+  {
    "path": "img/emo/musical-notes.png",
    "size": 274,
    "sha256": "fbe8d7737f77b4e99c2ada01d60eb5efccc96fb336e7347c9cd1200d985ee015"
+  },
+  {
+   "path": "img/emo/r/anger-symbol.png",
+   "size": 309,
+   "sha256": "b3804eb21469b612f4cc11ae5bf3854b829c0b8b42c97c4b2ea74573eaa394c2"
+  },
+  {
+   "path": "img/emo/r/collision.png",
+   "size": 286,
+   "sha256": "b3d39514b0061683c9d173c716012ee3d6b5c9a749921a3b81e93d31b7c40062"
+  },
+  {
+   "path": "img/emo/r/dizzy.png",
+   "size": 291,
+   "sha256": "6bb2eaeacd39e46622c04f3749086f6fac7938fd6d2b82197782a0b9b73295ce"
+  },
+  {
+   "path": "img/emo/r/droplet.png",
+   "size": 220,
+   "sha256": "0292ef75b55608af14d5f94c8b9f3cee12734c45bca46f3b8a7ef047102ef99a"
+  },
+  {
+   "path": "img/emo/r/growing-heart.png",
+   "size": 285,
+   "sha256": "4c6e137408ff78f21ca40437e915af59db1d22a7b5e672a2bc4ca1d02fb24f1e"
+  },
+  {
+   "path": "img/emo/r/light-bulb.png",
+   "size": 261,
+   "sha256": "961b0c3ee1e138ef051cf443c0a86f4034ce86b29747becdccb718536023c97d"
+  },
+  {
+   "path": "img/emo/r/musical-notes.png",
+   "size": 277,
+   "sha256": "f6910c6ecce8d7f8216e2a8e838cf0906a797a5aabd8c62835b20c0f837c66c8"
+  },
+  {
+   "path": "img/emo/r/red-exclamation-mark.png",
+   "size": 158,
+   "sha256": "e1c73053bfcfb7778c89886edbca6a7b1ceddb830ba24e26737ab7c02c3ea780"
+  },
+  {
+   "path": "img/emo/r/red-question-mark.png",
+   "size": 265,
+   "sha256": "7820f5af4e5e034bbaf2edc3d5980263f3dd9d920e09b04de49e3551818dc7fd"
+  },
+  {
+   "path": "img/emo/r/sparkling-heart.png",
+   "size": 265,
+   "sha256": "e564d2a34945e86a1230d6091d08b6bb051164fc2d5043882c8f037d71545361"
+  },
+  {
+   "path": "img/emo/r/sweat-droplets.png",
+   "size": 358,
+   "sha256": "3af2101f6b79ac1397c671c970ec8eb9176dc3a36036d2df263dcb459b457d72"
+  },
+  {
+   "path": "img/emo/r/zzz.png",
+   "size": 321,
+   "sha256": "84d316dfbf00dfb9501e36b694362136eaf3a3cfa1c4ba3369afa43f650aa92d"
   },
   {
    "path": "img/emo/red-exclamation-mark.png",
@@ -1217,8 +1337,8 @@
   },
   {
    "path": "index.html",
-   "size": 492518,
-   "sha256": "2eb42b8c85af61ff707a726932337433904a1b72adfdffc0f59b1bcbd76576ea"
+   "size": 492329,
+   "sha256": "bbfb6bfcc411874b793084f0572a7b1a590762a20acf8477629c8727d435a64b"
   },
   {
    "path": "js/confetti.js",
