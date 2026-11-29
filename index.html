@@ -2822,7 +2822,7 @@ function updText(st){if(!st)return'';switch(st.state){case'checking':return'새 
 function updPaint(st){const m=$('#updMsg');if(m)m.textContent=updText(st)}
 function initUpd(){if(!APP||!APP.onUpd)return;
  APP.onUpd(st=>{updPaint(st);
-  if(st.state==='ready')modal('새 버전이 도착했어요',`<p style="margin:0">Diary <b>v${esc(st.version)}</b>을 받았어요.${st.notes?`<br><br>${esc(st.notes).replace(/\n/g,'<br>')}`:''}</p><div class="btns"><button type="button" class="btn" data-act="mclose">나중에</button><button type="button" class="btn r" id="updGo">${ic('arrow-clockwise',16)} 지금 적용하기</button></div>`,m=>{$('#updGo',m).onclick=()=>{save();sfx('fanfare');setTimeout(()=>APP.updApply(),250)}});
+  if(st.state==='ready')modal('새 버전이 도착했어요',`<p style="margin:0">${/[?&]gift=1/.test(location.search)?'말런 · 로망':'Diary'} <b>v${esc(st.version)}</b>을 받았어요.${st.notes?`<br><br>${esc(st.notes).replace(/\n/g,'<br>')}`:''}</p><div class="btns"><button type="button" class="btn" data-act="mclose">나중에</button><button type="button" class="btn r" id="updGo">${ic('arrow-clockwise',16)} 지금 적용하기</button></div>`,m=>{$('#updGo',m).onclick=()=>{save();sfx('fanfare');setTimeout(()=>APP.updApply(),250)}});
   else if(st.state==='shell')modal('프로그램을 새로 받아 주세요',`<p style="margin:0">v${esc(st.version)}은 프로그램 뼈대가 바뀌어서 새로 받아야 해요. 받은 뒤 압축을 풀어 덮어쓰면 기록은 그대로예요.</p><div class="btns"><button type="button" class="btn" data-act="mclose">나중에</button><button type="button" class="btn r" id="updOpen">받으러 가기</button></div>`,m=>{$('#updOpen',m).onclick=()=>{APP.updOpen();closeModal()}});
   else if(st.state==='latest'&&st.manual&&!window.__updQuiet)island.flash(updText(st));
   else if(st.state==='error'&&st.manual&&!window.__updQuiet)island.flash(updText(st))});

@@ -1,5 +1,5 @@
 {
- "version": "3.4.1",
+ "version": "3.4.2",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
  "notes": "뒷이야기 창과 위젯 안 창의 여백을 넉넉하게 바꿨어요.",
@@ -1357,8 +1357,8 @@
   },
   {
    "path": "index.html",
-   "size": 502286,
-   "sha256": "9bed64902f6549160f0d1a084a3484634469373e76ad32697f707dbb49ea79cb"
+   "size": 502345,
+   "sha256": "45f056aa2b7033acff124002f0f75ad1e5534802af07c8fb3d2571cd12d6f917"
   },
   {
    "path": "js/confetti.js",
