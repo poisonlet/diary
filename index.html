@@ -487,7 +487,17 @@ body.deco .stk{pointer-events:auto;cursor:grab}
 .nstate{display:flex;align-items:center;gap:8px;font:650 14px var(--t);margin-bottom:8px}
 .nstate i{width:10px;height:10px;border-radius:50%;background:#bbb}.nstate i.on{background:#2fb35a}.nstate i.off{background:var(--red)}
 
+
+.dprop{position:absolute;z-index:6;pointer-events:none;image-rendering:pixelated}
+.dez{animation:dPop .3s steps(3)}.dez.r{z-index:6}
+.dcup{width:clamp(22px,7%,44px);transform:translateY(-50%);animation:dPop .3s steps(3);transition:none}
+.dcup.pass{transition:left .8s steps(8),top .8s steps(8)}
+.dcup.sip{animation:dCupSip 1.2s steps(3) 3}
+@keyframes dCupSip{0%,100%{rotate:0;translate:0 0}50%{rotate:-22deg;translate:0 -40%}}
+@keyframes dPop{from{scale:.3;opacity:0}to{scale:1;opacity:1}}
+.dpic.m .cv img.bad{width:86%;filter:none!important;transform:rotate(-2deg)!important}
 /* v4.6 둘이 함께 */
+html body.glass.pix .stage:not(.house) .chw.ch1,html body.glass.pix .stage:not(.house) .chw.ch2{scale:.8}
 .dfx,.ddrip,.dz,.dconf{position:absolute;font-style:normal;font-weight:700;font-size:clamp(11px,3.2cqh,22px);pointer-events:none;z-index:7;opacity:0;text-shadow:1px 1px 0 #fff,-1px -1px 0 #fff;animation:hNote 2.6s ease-out forwards}
 .ddrip{animation:dDrip 1s steps(6) forwards;text-shadow:none}
 @keyframes dDrip{0%{opacity:0;transform:translateY(0)}20%{opacity:1}100%{opacity:0;transform:translateY(40px)}}
@@ -496,7 +506,7 @@ body.deco .stk{pointer-events:auto;cursor:grab}
 .dconf{animation:dConf 3.4s ease-in forwards}
 @keyframes dConf{0%{opacity:0;transform:translate(0,-20px) rotate(0)}10%{opacity:1}100%{opacity:0;transform:translate(var(--dx),260px) rotate(360deg)}}
 .chw.dfly{animation:dFly 5.2s ease-in-out forwards!important}
-@keyframes dFly{0%{transform:translate(0,0) rotate(0)}15%{transform:translate(-60%,-55%) rotate(-6deg)}35%{transform:translate(-110%,-85%) rotate(-3deg)}55%{transform:translate(20%,-110%) rotate(5deg)}75%{transform:translate(90%,-60%) rotate(4deg)}90%{transform:translate(30%,-15%) rotate(0)}100%{transform:translate(0,0)}}
+@keyframes dFly{0%{transform:translate(0,0)}14%{transform:translate(calc(var(--W)*-.12),calc(var(--H)*-.26))}30%{transform:translate(calc(var(--W)*-.24),calc(var(--H)*-.46))}50%{transform:translate(calc(var(--W)*.02),calc(var(--H)*-.56))}68%{transform:translate(calc(var(--W)*.2),calc(var(--H)*-.4))}84%{transform:translate(calc(var(--W)*.1),calc(var(--H)*-.14))}100%{transform:translate(0,0)}}
 .chw.dride{z-index:1!important}.chw.ride{z-index:3!important}.chw.dride>img:not(.emo):not(.blush){rotate:-8deg}
 .chw.dhold{animation:dSway 1.4s ease-in-out infinite!important}
 @keyframes dSway{0%,100%{rotate:-2deg}50%{rotate:2deg}}
@@ -5095,14 +5105,14 @@ document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.clo
  const P={
   broom:c=>run(async c=>{const d=gap(c);cl('m',1,'ride');mv('m',d*.55,-4,900);mv('r',-d*.3,0,900);say([['m','타세요, 로망. 꽉 잡으세요.'],['r','흥, 무서운 거 하나도 없어요.#sweat']]);await wait(1100);
    cl('r',1,'dride');mv('r',-d*.45-38,-9,500);await wait(600);tone([392,523,659,784],'triangle',.12,.07);
-   cl('m',1,'dfly');cl('r',1,'dfly');await wait(400);say([['r','꺄악! 말로, 너무 높아요!#surprise'],['m','안 떨어뜨립니다. 약속해요.'],['r','…그럼 이렇게 꽉 안고 있을게요.#shy']]);fx(c.st,50,30,10,'♡✦','#f58fa6 #fdb2bf #afecc3'.split(' '));
+   {const s=c.st;s.style.setProperty('--W',s.clientWidth+'px');s.style.setProperty('--H',s.clientHeight+'px')}cl('m',1,'dfly');cl('r',1,'dfly');await wait(400);say([['r','꺄악! 말로, 너무 높아요!#surprise'],['m','안 떨어뜨립니다. 약속해요.'],['r','…그럼 이렇게 꽉 안고 있을게요.#shy']]);fx(c.st,50,30,10,'♡✦','#f58fa6 #fdb2bf #afecc3'.split(' '));
    await wait(5200);cl('m',0,'dfly','ride');cl('r',0,'dfly','dride');addAlb('broom','빗자루를 타고 같이 하늘을 날았다')}),
   hands:c=>run(async c=>{await holdHands(c)}),
-  tea:c=>run(async c=>{teaPanel(c)}),
-  draw:c=>run(async c=>{cl('m',1,'ddraw');cl('r',1,'ddraw');say([['r','가만히 있어요, 말로. 지금 그리는 중이니까.'],['m','…로망도 움직이지 마세요.#sweat']]);
+  tea:c=>run(async c=>{await teaPanel(c)}),
+  draw:c=>run(async c=>{cl('m',1,'ddraw');cl('r',1,'ddraw');const box_=c.st.querySelector('.hroom')||c.st;const ez=w=>{const[x,y]=cx(c[w],c.st),e=c[w].getBoundingClientRect(),s=c.st.getBoundingClientRect();const i=document.createElement('img');i.src='img/prop/easel.png';i.className='dprop dez '+w;i.style.left=(x+(w==='m'?1:-1)*(e.width/s.width*100*.42)-((e.height/s.height)*100*.6*30/44/ (s.width/s.height))/2)+'%';i.style.height=(e.height/s.height*100*.6)+'%';box_.appendChild(i);return i};const E1=ez('m'),E2=ez('r');say([['r','가만히 있어요, 말로. 지금 그리는 중이니까.'],['m','…로망도 움직이지 마세요.#sweat']]);
    for(let i=0;i<5;i++){const[x1,y1]=cx(c.m,c.st),[x2,y2]=cx(c.r,c.st);fx(c.st,x1+6,y1+30,2,'✎✦','#2c5849 #98dd9c'.split(' '));fx(c.st,x2-6,y2+30,2,'✎✦','#c0506f #fdb2bf'.split(' '));await wait(520)}
-   cl('m',0,'ddraw');cl('r',0,'ddraw');
-   modal('서로 그려 준 그림',`<div class="dpics"><figure class="dpic r"><div class="cv"><img src="img/witch-c.png" alt=""><img class="crown" src="img/px/crown.png" alt=""><i>✦</i><i>✦</i></div><figcaption>로망이 그린 말런 — 「나의 왕자님」</figcaption></figure><figure class="dpic m"><div class="cv"><img src="img/pink-c.png" alt=""><img class="frog" src="img/prop/frog.png" alt=""></div><figcaption>말런이 그린 로망 — 「정성껏… 그렸습니다」</figcaption></figure></div>`);
+   cl('m',0,'ddraw');cl('r',0,'ddraw');E1.remove();E2.remove();
+   modal('서로 그려 준 그림',`<div class="dpics"><figure class="dpic r"><div class="cv"><img src="img/witch-c.png" alt=""><img class="crown" src="img/px/crown.png" alt=""><i>✦</i><i>✦</i></div><figcaption>로망이 그린 말런 — 「나의 왕자님」</figcaption></figure><figure class="dpic m"><div class="cv"><img class="bad" src="img/prop/draw-r.png" alt=""></div><figcaption>말런이 그린 로망 — 「정성껏… 그렸습니다」</figcaption></figure></div>`);
    await wait(400);say([['r','말로, 제 얼굴이 왜 개구리 닮았어요?#angry'],['m','…제가 제일 좋아하는 걸 닮게 그렸습니다.#shy'],['r','…그런 말 하면 화를 못 내잖아요.#shy']]);addAlb('artist-palette','서로의 초상화를 그려 주었다');await wait(3000)}),
   dance:c=>run(async c=>{await dance(c)}),
   umb:c=>run(async c=>{await umbrella(c)}),
@@ -5135,13 +5145,15 @@ document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.clo
   await wait(2200);cl('m',0,'ushare');cl('r',0,'ushare');addAlb('rainbow','우산 하나를 같이 썼다')}
  /* 티타임 */
  function teaPanel(c){const st=c.st;let pk={};const G=[['잎',['장미','민트','얼그레이']],['설탕',['없이','한 스푼','세 스푼']],['꽃잎',['벚꽃','라벤더','넣지 않기']]];
-  st.insertAdjacentHTML('beforeend',`<div class="brew dtea"><b>로망의 차 대접</b><p>말런에게 줄 차를 골라 주세요.</p>${G.map(([g,o],gi)=>`<div class="bings"><span class="dg">${g}</span>${o.map((x,i)=>`<button type="button" class="chip p" data-tg="${gi}" data-ti="${i}">${x}</button>`).join('')}</div>`).join('')}<button type="button" class="chip c bx" data-tgo>대접하기</button></div>`);
-  return new Promise(res=>{const p=st.querySelector('.dtea');p.addEventListener('click',async e=>{const b=e.target.closest('[data-tg]');if(b){pk[b.dataset.tg]=+b.dataset.ti;p.querySelectorAll(`[data-tg="${b.dataset.tg}"]`).forEach(x=>x.classList.toggle('on',x===b));return}
+  st.insertAdjacentHTML('beforeend',`<div class="brew dtea"><b>로망의 차 대접</b><p>말런에게 줄 차를 골라 주세요.</p>${G.map(([g,o],gi)=>`<div class="bings"><span class="dg">${g}</span>${o.map((x,i)=>`<button type="button" class="chip p" data-tg="${gi}" data-ti="${i}">${x}</button>`).join('')}</div>`).join('')}<div class="bings"><button type="button" class="chip c bx" data-tgo>대접하기</button><button type="button" class="chip p" data-tclose>그만두기</button></div></div>`);
+  return new Promise(res=>{const p=st.querySelector('.dtea');p.addEventListener('click',async e=>{if(e.target.closest('[data-tclose]')){p.remove();res();return}const b=e.target.closest('[data-tg]');if(b){pk[b.dataset.tg]=+b.dataset.ti;p.querySelectorAll(`[data-tg="${b.dataset.tg}"]`).forEach(x=>x.classList.toggle('on',x===b));return}
    if(e.target.closest('[data-tgo]')){p.remove();const score=(pk[0]===0?1:0)+(pk[1]===1?1:0)+(pk[2]===0?1:0)+(pk[0]==null?0:0);const d=gap(c);
-    mv('r',-d*.55,0,1100);cl('r',1,'dserve');say([['r','말로, 제가 직접 끓인 차예요. 감사히 마셔요.']]);await wait(1300);cl('m',1,'dsip');await wait(900);
+    const bx=c.st.querySelector('.hroom')||c.st;const cup=(w,f)=>{const i=document.createElement('img');i.src='img/prop/teacup.png';i.className='dprop dcup';bx.appendChild(i);i._at=(w2,f2)=>{const[x,y]=cx(c[w2],c.st),e=c[w2].getBoundingClientRect(),s=c.st.getBoundingClientRect();i.style.left=(x+f2*e.width/s.width*100*.3-3)+'%';i.style.top=(y+e.height/s.height*100*.62)+'%'};i._at(w,f);return i};
+    mv('r',-d*.55,0,1100);cl('r',1,'dserve');const C1=cup('r',-1),C2=cup('r',1);const fol=setInterval(()=>{C1._at('r',-1);C2._at('r',1)},90);say([['r','말로, 제가 직접 끓인 차예요. 감사히 마셔요.']]);await wait(1300);clearInterval(fol);const fol2=setInterval(()=>C2._at('r',1),120);
+    C1.classList.add('pass');C1._at('m',1);await wait(800);cl('m',1,'dsip');C1.classList.add('sip');C2.classList.add('sip');await wait(900);
     if(score>=2){emote('m','joy');fx(c.st,cx(c.m,c.st)[0]+6,cx(c.m,c.st)[1]+10,7,'♡✦','#f58fa6 #fffcda'.split(' '));say([['m','…정말 맛있습니다. 이건 진심이에요.#joy'],['r','당연하죠. 말로 취향은 제가 제일 잘 알아요.#love']])}
     else{emote('m','sweat');say([['m','…맛있습니다.#sweat'],['r','거짓말. 지금 눈썹이 떨렸어요!#angry'],['m','마음이 맛있습니다. 진짜로요.#shy']])}
-    await wait(5200);cl('m',0,'dsip');cl('r',0,'dserve');addAlb('teacup-without-handle',score>=2?'로망의 차가 정말 맛있었다':'로망의 차를 (용감하게) 다 마셨다');res()}})})}
+    await wait(5200);clearInterval(fol2);bx.querySelectorAll('.dcup').forEach(e=>e.remove());cl('m',0,'dsip');cl('r',0,'dserve');addAlb('teacup-without-handle',score>=2?'로망의 차가 정말 맛있었다':'로망의 차를 (용감하게) 다 마셨다');res()}})})}
  /* 잠든 모습 (새벽에 오래 두면) */
  const sleep=()=>{const c=CH();if(!c.m||!c.r||busy||talkBusy||c.st.classList.contains('dsleep'))return;const d=gap(c);c.st.classList.add('dsleep');mv('m',d*.28,0,1400);mv('r',-d*.28,0,1400);
   c._z=setInterval(()=>{const[x1,y1]=cx(c.m,c.st);fx(c.st,x1+8,y1+6,2,'zZ','#cfe6fb #fffcda'.split(' '),'dz')},1600);sleep._c=c};

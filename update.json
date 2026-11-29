@@ -1,8 +1,8 @@
 {
- "version": "4.6.0",
+ "version": "4.6.1",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "둘이 같이 놀기: 빗자루 데이트·손잡기(둘을 끌어 붙이기)·티타임·그림·춤·우산·잠든 모습·타이머 응원·마감 전날·추억 앨범·기념일",
+ "notes": "같이 놀기 다듬기: 빗자루 비행 함께 움직이기, 분홍 찻잔, 이젤, 말런이 그린 로망 그림, 에메랄드 시티 캐릭터 크기 줄임",
  "date": "2026-11-29",
  "files": [
   {
@@ -1336,6 +1336,16 @@
    "sha256": "60ea8ccee4e01b0ef41b58467c757318db85f72914bd6696ef97abf29fba8eb5"
   },
   {
+   "path": "img/prop/draw-r.png",
+   "size": 1295,
+   "sha256": "b2676b2be57a465f6d583ec71a7ca2569c201b172007979eed204b036b369ef2"
+  },
+  {
+   "path": "img/prop/easel.png",
+   "size": 431,
+   "sha256": "6a555d413d7dd408b9361244ee5ede7b57879a64d6bb700670da32167787302f"
+  },
+  {
    "path": "img/prop/frog.png",
    "size": 345,
    "sha256": "c8795bbbaf64c8d840bcca20b6fc58d3b660cfd90abcdbe7561c5ae09d2e90a5"
@@ -1374,6 +1384,11 @@
    "path": "img/prop/snowman.png",
    "size": 406,
    "sha256": "b23e4ad3baffe6e40906d46a622fa7337f47aea55b4c3598f9eece8b4407e983"
+  },
+  {
+   "path": "img/prop/teacup.png",
+   "size": 341,
+   "sha256": "c22ac3e99bb6256e3aec9a4a96a19d3a8b34c682ea26fa510a0ec3f86206d8b2"
   },
   {
    "path": "img/prop/umb-g.png",
@@ -2167,8 +2182,8 @@
   },
   {
    "path": "index.html",
-   "size": 663838,
-   "sha256": "2d7a13a48fea89752ecd5cf09babae334af52be6e99ca267ea02230db3e62320"
+   "size": 666055,
+   "sha256": "5e0948ab49a4fdaa0dc9954dcf6146e156450c12dc6029f670b6e7a9d5cceaf4"
   },
   {
    "path": "js/confetti.js",
