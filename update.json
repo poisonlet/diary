@@ -1,8 +1,8 @@
 {
- "version": "4.5.0",
+ "version": "4.5.1",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "말런 방 상호작용 7개 추가(불 지피기·물약 마시기·랜턴·약초·화분·촛불·상자)",
+ "notes": "집 안 누르는 곳: 네모 테두리 없이 마우스 옆에 이름만",
  "date": "2026-11-29",
  "files": [
   {
@@ -2167,8 +2167,8 @@
   },
   {
    "path": "index.html",
-   "size": 638260,
-   "sha256": "ab3890057b92e698312bd8d318993bfec1b0143a27f6755d43cb4f3f6f4bdca0"
+   "size": 639185,
+   "sha256": "8eacd51fd8feefbfab89afeecd1da471c21dc48849c777b851db4689d8d15176"
   },
   {
    "path": "js/confetti.js",

@@ -2362,6 +2362,12 @@ html body .stage.house .hwin{overflow:hidden!important}
 html body .stage .chw.mglow>img:not(.emo):not(.blush){filter:brightness(1.25) drop-shadow(0 0 6px rgba(152,240,180,.95)) drop-shadow(0 0 14px rgba(120,230,170,.6))!important}
 .chw.mhic{animation:mHic .7s steps(2) infinite!important}
 @keyframes mHic{0%,70%,100%{translate:0 0}80%{translate:0 -5%}}
+
+/* v4.5.1 집 안 누르는 곳: 네모 없이 이름만 (마우스 따라) */
+html body .hspot2::after,html body .hspot2:hover::after,html body .hspot2:focus-visible::after,html body .h-m .hspot2:hover::after{box-shadow:none!important;outline:none!important}
+html body .hspot2{outline:none!important}
+html body .hspot2 span{left:var(--mx,50%)!important;top:var(--my,0px)!important;transform:translate(-50%,calc(-100% - 8px))!important;font-size:11px!important;padding:3px 8px!important;box-shadow:0 2px 0 rgba(0,0,0,.18);z-index:20}
+html body .hspot2:focus-visible span{left:50%!important;top:0!important}
 </style>
 </head>
 <body class="glass pix">
@@ -5002,6 +5008,9 @@ HOUSE2.m.spots=[['books','책 읽기',[9,12,15,50]],['cauldron','물약 끓이�
  const _a=act;act=function(el,e){const a=el&&el.dataset&&el.dataset.act;
   if(a==='hdo'&&document.querySelector('.stage.h-m')&&A[el.dataset.k]){try{sfx('pop')}catch(_){}el.classList.remove('used');void el.offsetWidth;el.classList.add('used');try{gainXP('house',4)}catch(_){}A[el.dataset.k]();return}
   return _a.apply(this,arguments)}}
+
+/* v4.5.1 이름표가 마우스를 따라가게 */
+document.addEventListener('mousemove',e=>{const b=e.target.closest&&e.target.closest('.hspot2');if(!b)return;const r=b.getBoundingClientRect();b.style.setProperty('--mx',(e.clientX-r.left)+'px');b.style.setProperty('--my',(e.clientY-r.top)+'px')},{passive:true});
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
  const it={id:uid(),title:v,date:t.dataset.k,done:false};S.todos.push(it);ui.fresh=it.id;save();island.flash('할 일을 저장했어요');
