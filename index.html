@@ -1987,6 +1987,24 @@ body.gift .modal{max-width:calc(100vw - 24px)}
 .wxpick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:4px}
 .wxpick .btn{display:flex;align-items:center;justify-content:center;gap:6px}
 .wxpick img{width:18px;height:18px;image-rendering:pixelated}
+
+/* 뒷이야기 목록 */
+.gst{padding:6px 8px 2px}
+.gsth{margin:0 0 14px;font:400 12px/1.7 var(--t);color:var(--br)}
+.gsth b{color:var(--wi);margin-left:4px}
+.gstl{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;max-height:52vh;overflow:auto;padding-right:4px}
+.gstl li{display:block}
+.gstl li>*,.gstl li{font:400 12px/1.5 var(--t)}
+.gstl li:not(.on){display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--cr2);color:var(--ol);box-shadow:0 0 0 2px var(--pa)}
+.gstl button{display:flex;align-items:center;gap:10px;width:100%;padding:10px 12px;border:0;background:var(--pp);color:var(--dk);text-align:left;cursor:pointer;box-shadow:0 0 0 2px var(--du),2px 3px 0 2px rgba(83,79,76,.15)}
+.gstl button:hover{background:var(--lp)}
+.gstl em{font-style:normal;font-weight:700;color:var(--wi);white-space:nowrap;flex:none}
+.gstl li:not(.on) em{color:var(--ol)}
+.gstl span{flex:1;min-width:0}
+.gstl img{width:16px;height:16px;image-rendering:pixelated;flex:none;opacity:.8}
+
+body.deskw .modal .mh{padding:6px 8px 10px!important}
+body.deskw .modal{padding-left:14px!important;padding-right:14px!important}
 </style>
 </head>
 <body class="glass pix">
@@ -3947,7 +3965,7 @@ if(GIFT){document.body.classList.add('gift');
  {const f=F(),t=T();if(f.gvisit!==t){f.gvisit=t;setTimeout(()=>gain(5),3000)}}
  {const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null;
   if(a==='talk')gain(1);else if(a==='cact')gain(2);
-  if(a==='giftstory'){const l=lvOf(F().xp);sfx('page');modal('말런 · 로망의 뒷이야기',`<p style="margin:0 0 10px">호감도가 오를 때마다 한 장씩 열려요. (지금 Lv.${l})</p><ul class="list" style="list-style:none;padding:0;margin:0;display:grid;gap:6px">${STORY.map((s,i)=>i<l?`<li><button type="button" class="btn sm" data-act="story" data-k="${i}">${i+1}장 · ${esc(s.t)}</button></li>`:`<li class="muted" style="font-size:12px">${i+1}장 · Lv.${i+1}에 열려요</li>`).join('')}</ul><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`);return}
+  if(a==='giftstory'){const l=lvOf(F().xp);sfx('page');modal('말런 · 로망의 뒷이야기',`<div class="gst"><p class="gsth">호감도가 오를 때마다 한 장씩 열려요. <b>지금 Lv.${l}</b></p><ol class="gstl">${STORY.map((s,i)=>i<l?`<li class="on"><button type="button" data-act="story" data-k="${i}"><em>${i+1}장</em><span>${esc(s.t)}</span><img src="img/px/books.png" alt=""></button></li>`:`<li><em>${i+1}장</em><span>호감도 Lv.${i+1}에 열려요</span><img src="img/px/key.png" alt=""></li>`).join('')}</ol></div><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`);return}
   return _a(el,e)}}}
 {const _v=vDeskStage;vDeskStage=function(){const h=_v();return GIFT?h.replace('<span class="hlv"','<button type="button" class="dkbk" data-act="giftstory" title="뒷이야기"><img src="img/px/books.png" alt=""></button><span class="hlv"'):h}}
 if(DWK==='stage')vWidget=vDeskStage;
