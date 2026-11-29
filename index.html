@@ -2319,6 +2319,9 @@ html body .stage .chw.qsulk>img:not(.emo):not(.blush){filter:brightness(.88) sat
 /* v4.2.3 위쪽 앱 막대 항상 고정 */
 html:has(body.inapp),html body.inapp{transform:none!important;filter:none!important;contain:none!important;will-change:auto!important;perspective:none!important;backdrop-filter:none!important}
 html body.inapp>.apptb{position:fixed!important;top:0!important;left:0!important;right:0!important;width:auto!important;transform:none!important;translate:none!important;margin:0!important;z-index:9999!important}
+
+/* v4.3 새벽: 꽃비 어둡게 */
+html body[data-tod=night] .fp.spin,html body[data-tod=night][data-wx=flower] .wxl::before,html body[data-tod=night][data-wx=flower] .wxl::after,html body[data-tod=night][data-wx=flower] .wxl .spl{filter:brightness(.58) saturate(.8)}
 </style>
 </head>
 <body class="glass pix">
@@ -4689,7 +4692,7 @@ HOUSE2.r.spots=[['mirror','거울 보기',[84,25,9,30]],['wardrobe','옷 고르�
 {const cache={};
  const lum=url=>cache[url]||(cache[url]=new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=64;c.height=36;const x=c.getContext('2d');x.drawImage(im,0,0,64,36);const d=x.getImageData(16,14,32,22).data;let t=0;for(let i=0;i<d.length;i+=4)t+=.299*d[i]+.587*d[i+1]+.114*d[i+2];res(t/(d.length/4)/255)}catch(_){res(.6)}};im.onerror=()=>res(.6);im.src=url}));
  const upd=()=>{try{const t=todNow(),w=wxNow(),st=document.querySelector('.stage');let url=`img/sky2/oz-${t}-${w}.png`;if(st&&st.classList.contains('house'))url=`img/house/room-${st.classList.contains('h-m')?'m':'r'}-${t}-${w}.png`;
-  lum(url).then(L=>{const b=Math.max(.6,Math.min(1.06,.52+L*.72)),sa=Math.max(.78,Math.min(1.05,.78+L*.35));document.body.style.setProperty('--cb',b.toFixed(3));document.body.style.setProperty('--cs',sa.toFixed(3))})}catch(_){}};
+  lum(url).then(L=>{const b=Math.max(todNow()==='night'?.86:.72,Math.min(1.06,.6+L*.62)),sa=Math.max(.78,Math.min(1.05,.78+L*.35));document.body.style.setProperty('--cb',b.toFixed(3));document.body.style.setProperty('--cs',sa.toFixed(3))})}catch(_){}};
  const _a=applySky;applySky=function(){const r=_a.apply(this,arguments);upd();return r};
  const _r=render;render=function(){const r=_r.apply(this,arguments);upd();return r};
  setTimeout(upd,300)}
@@ -4895,6 +4898,13 @@ function quarrel(snd){if(talkBusy||!$('#tb1'))return false;const sc=pick(QUAR);c
 
 /* v4.2.3 앱 막대가 늘 body 맨 앞에 있게 */
 {const keep=()=>{const b=document.getElementById('apptb');if(b&&b.parentElement!==document.body)document.body.prepend(b)};setInterval(keep,2000);addEventListener('scroll',()=>{const b=document.getElementById('apptb');if(b&&b.getBoundingClientRect().top!==0){b.style.top='0px';document.body.prepend(b)}},{passive:true})}
+
+/* v4.3 말런·로망 창: 화면 위쪽에 알맞은 크기로 뜨기 */
+if(DWK==='stage')setTimeout(()=>{try{const aT=screen.availTop||0,aL=screen.availLeft||0,W=Math.min(720,screen.availWidth-40),H=Math.min(540,screen.availHeight-40);
+ if(outerWidth<W-20||outerHeight<H-20)resizeTo(W,H);
+ const x=Math.max(aL+10,Math.min(screenX,aL+screen.availWidth-W-10));
+ if(screenY>aT+screen.availHeight*.3||screenY<aT||screenX!==x)moveTo(x,aT+30);
+ scrollTo(0,0);document.documentElement.scrollTop=0}catch(_){}},650);
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
  const it={id:uid(),title:v,date:t.dataset.k,done:false};S.todos.push(it);ui.fresh=it.id;save();island.flash('할 일을 저장했어요');

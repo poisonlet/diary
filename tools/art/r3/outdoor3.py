@@ -35,7 +35,7 @@ def roadx(z): return math.sin(z * .05) * 1.2
 def scene(kind, t, w):
     e = env(t, w)
     s = Scene(320, 180)
-    s.palette = make_palette([(24, 16, 24), (36, 44, 40)], md=110, shades=True)
+    s.palette = make_palette([(24, 16, 24), (36, 44, 40), (142, 190, 234), (164, 204, 240), (188, 218, 246), (212, 232, 250), (234, 244, 252), (214, 228, 246), (250, 252, 255), (120, 170, 220)], md=110, shades=True)
     s.camera((0, 2.4, 12), (0, 4.4, -40), fov=46)
     s.lstep, s.bandd = .12, .6
     s.ink = (30, 22, 30); s.olL = (.5, 1.2); s.olk = .6

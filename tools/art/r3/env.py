@@ -3,9 +3,9 @@ import numpy as np
 from engine import C, mixc, norm, fbm, hash1, BAY4
 
 SKY = {
-    'clear': {'morn': ['lp', 'pk', mixc('pk', 'cr2', .5), 'cr2', 'cr'],
+    'clear': {'morn': [np.array([142, 190, 234]) / 255, np.array([164, 204, 240]) / 255, np.array([188, 218, 246]) / 255, np.array([212, 232, 250]) / 255, np.array([234, 244, 252]) / 255],
               'noon': [mixc('gr', 'mi', .4), 'mi', mixc('mi', 'pp', .5), 'pp', 'cr'],
-              'eve': ['wi', mixc('wi', 'ro', .5), 'ro', 'pk', 'cr2'],
+              'eve': ['lp', 'pk', mixc('pk', 'cr2', .5), 'cr2', 'cr'],
               'night': ['dp', mixc('dp', 'fo', .5), 'fo', mixc('fo', 'mo', .5), mixc('mo', 'du', .35)]},
     'rain': {'morn': [mixc('sg', 'ol', .5), 'sg', mixc('sg', 'pa', .5), 'pa', mixc('pa', 'cr2', .5)],
              'noon': ['ol', mixc('ol', 'sg', .5), 'sg', mixc('sg', 'pa', .5), 'pa'],
@@ -18,7 +18,7 @@ SKY = {
 }
 # 해/달이 오는 방향 (뒤쪽 창 너머, -z)
 SUN = {'morn': (-.75, .42, -1), 'noon': (-.25, 1.25, -1), 'eve': (.8, .3, -1), 'night': (.45, .7, -1)}
-SUNC = {'morn': mixc('cr2', 'pk', .35), 'noon': C('cr'), 'eve': mixc('pk', 'ro', .35), 'night': mixc('mi', 'cr', .3)}
+SUNC = {'morn': np.array([255, 250, 236]) / 255, 'noon': C('cr'), 'eve': mixc('cr2', 'pk', .45), 'night': mixc('mi', 'cr', .3)}
 
 
 def env(t, w):
@@ -49,6 +49,9 @@ def env(t, w):
               'snow': C('pp') if t != 'night' else mixc('fo', 'sg', .5)}[w]
         cm = (cl > thr) & (D[:, 1] > .02)
         col = np.where(cm[:, None], cc[None] * .9 + col * .1, col)
+        if t == 'morn' and w == 'clear':
+            shade = (cl > thr) & (cl < thr + .05) & (D[:, 1] > .02)
+            col = np.where(shade[:, None], np.array([214, 228, 246])[None] / 255, col)
         cm2 = (cl > thr + .08) & (D[:, 1] > .02)
         col = np.where(cm2[:, None], np.minimum(cc[None] * 1.08, 1), col)
         if t == 'night' and w == 'clear':
