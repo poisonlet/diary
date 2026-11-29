@@ -1744,6 +1744,54 @@ html body.glass.pix .htop .hdate,html body.glass.pix .htop .hlv{white-space:nowr
 .htop .cacts{margin-left:2px;gap:3px}
 .htop .cacts button{width:22px;height:22px}
 .htop .cacts img{width:16px;height:16px}
+/* v12: 설정 붙이기 · 컷 타이머 · 바탕화면 위젯 */
+html body.glass.pix .setg{display:block;columns:330px 3;column-gap:10px}
+html body.glass.pix .setg>.box{display:inline-block;width:100%;break-inside:avoid;margin:0 0 10px!important;vertical-align:top}
+.ctimer{margin-top:12px;padding:12px 12px 10px;background:var(--pp);box-shadow:0 0 0 2px var(--du),3px 3px 0 2px rgba(83,79,76,.18)}
+.ctimer .cth{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ctimer .cth img{width:18px;height:18px;image-rendering:pixelated}
+.ctimer .cth b{font:700 12px var(--t);color:var(--wi);margin-right:auto}
+.ctseg{display:flex;gap:4px}
+.ctseg button{font:700 11px var(--t);padding:4px 7px;border:0;background:var(--cr);color:var(--br);box-shadow:0 0 0 2px var(--pa);cursor:pointer}
+.ctseg button[aria-pressed=true]{background:var(--pk);color:var(--wi);box-shadow:0 0 0 2px var(--ro)}
+.ctseg button:disabled{cursor:default;opacity:.55}
+.ctseg button[aria-pressed=true]:disabled{opacity:1}
+.ctrow{display:flex;align-items:baseline;gap:10px;margin:10px 0 6px;flex-wrap:wrap}
+.ctdisp{font:700 30px/1 'Galmuri11';color:var(--fo);letter-spacing:.02em;font-variant-numeric:tabular-nums}
+.ctimer.over .ctdisp{color:var(--wi);animation:ctblink 1s steps(2) infinite}
+.ctimer.paused .ctdisp{color:var(--ol)}
+@keyframes ctblink{50%{opacity:.35}}
+.ctmsg{font:400 11px var(--t);color:var(--br)}
+.ctimer.over .ctmsg{color:var(--wi);font-weight:700}
+.ctbar{height:8px;background:var(--cr2);box-shadow:0 0 0 2px var(--pa);overflow:hidden}
+.ctbar i{display:block;height:100%;background:repeating-linear-gradient(90deg,var(--gr) 0 6px,var(--mo) 6px 8px);transition:width .9s steps(4)}
+.ctimer.over .ctbar i{background:repeating-linear-gradient(90deg,var(--pk) 0 6px,var(--ro) 6px 8px)}
+.ctbtns{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.ctbtns .btn{font-size:12px}
+.ctauto{display:flex;align-items:center;gap:6px;margin-top:8px;font:400 11px var(--t);color:var(--br);cursor:pointer}
+.ctimer.mini{margin:0;padding:0;background:none;box-shadow:none}
+.ctimer.mini .ctdisp{font-size:24px}
+.ctimer.mini .ctseg button{padding:3px 5px;font-size:10px}
+body.deskw{padding:0!important;overflow-x:hidden}
+body.deskw .layout{padding:0 8px!important}
+body.deskw #apptb{display:none}
+#wbar{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:6px;height:34px;padding:0 6px 0 10px;background:var(--fo);color:var(--cr);-webkit-app-region:drag;box-shadow:0 2px 0 var(--dp);margin-bottom:10px}
+#wbar>img{width:18px;height:18px;image-rendering:pixelated}
+#wbar b{font:700 12px 'Galmuri11'}
+#wbar .grow{flex:1}
+#wbar button{-webkit-app-region:no-drag;width:26px;height:26px;border:0;display:grid;place-items:center;background:transparent;color:var(--cr);font:700 13px var(--t);cursor:pointer}
+#wbar button img{width:16px;height:16px;image-rendering:pixelated;opacity:.6}
+#wbar button[aria-pressed=true]{background:var(--mo)}
+#wbar button[aria-pressed=true] img,#wbar button:hover img{opacity:1}
+#wbar button:hover{background:var(--mo)}
+#wbar button[data-wb=close]:hover{background:var(--wi)}
+body.deskw.wlock #wbar{-webkit-app-region:no-drag}
+body.deskw .wdg{gap:8px}
+body.deskw .wbox{padding:12px}
+body.deskw .island{display:none!important}
+body.deskw::-webkit-scrollbar{width:6px}
+body.deskw::-webkit-scrollbar-thumb{background:var(--du)}
+body.deskw::-webkit-scrollbar-track{background:transparent}
 </style>
 </head>
 <body class="glass pix">
@@ -2220,7 +2268,7 @@ function vManu(){const t=T(),list=S.projects.slice().sort((a,b)=>(!!a.archived-!
  const center=`<section class="box pad"><div class="phead"><h3>${esc(p.title)}</h3><span class="dl ${c.status==='active'||c.status==='done'?'ok':''}">${c.status==='done'?'완료!':c.dd<0?`마감 ${-c.dd}일 지남`:c.dd===0?'오늘 마감':`마감까지 ${c.dd}일`}</span><button type="button" class="ghostb" data-act="editproj" data-id="${esc(p.id)}" aria-label="고치기">${ic('pencil-simple',18)}</button></div><div class="pbar"><i style="width:${c.pct}%"></i></div><div class="muted">총 ${c.total}컷 · 작업일 ${countWork(p.start,p.due,p.wd)}일 중 ${c.days}일 남음 · ${c.pct}% · ${md(p.start)} → ${md(p.due)}</div></section>
   <section class="box pad" style="margin-top:10px"><div class="bx-h"><h2>TODAY</h2><span class="ko">오늘 ${DOW[P(t).getDay()]}요일</span>${cactsHTML(['wand','bubble'])}</div>
    <div class="big"><div class="bn"><span>${c.status==='done'?'다 끝났어요!':'오늘 한 컷'}</span><b class="ink" id="bigNum">${Math.floor(c.todayDone)}</b><small id="bigSub">${c.status==='done'?`전체 ${c.total}컷 완성`:c.goalToday?`오늘 목표 <b>${c.goalToday}</b>컷 · ${Math.floor(c.todayDone)>=c.goalToday?'목표 달성!':`<b>${c.goalToday-Math.floor(c.todayDone)}</b>컷 남음`}`:`오늘은 쉬는 날 · 작업일 하루 평균 <b>${c.avg}</b>컷`} · 전체 남은 ${c.remain}컷</small></div>
-   <div class="gstage" data-act="gtap" data-id="${esc(p.id)}" title="눌러서 말 걸기"><i class="wxl" aria-hidden="true"></i><div class="gsay" id="gsay">${esc(gLine(p,'idle'))}</div>${chibi('r','gch')}</div><div class="bctl"><button type="button" class="btn ic" data-act="cut" data-id="${esc(p.id)}" data-n="-1" aria-label="한 컷 빼기">${ic('minus',18)}</button><button type="button" class="btn r big1" data-act="cut" data-id="${esc(p.id)}" data-n="1">${ic('plus',20)} 1컷</button><button type="button" class="btn b" data-act="cut" data-id="${esc(p.id)}" data-n="5">+5컷</button></div></div>
+   <div class="gstage" data-act="gtap" data-id="${esc(p.id)}" title="눌러서 말 걸기"><i class="wxl" aria-hidden="true"></i><div class="gsay" id="gsay">${esc(gLine(p,'idle'))}</div>${chibi('r','gch')}</div><div class="bctl"><button type="button" class="btn ic" data-act="cut" data-id="${esc(p.id)}" data-n="-1" aria-label="한 컷 빼기">${ic('minus',18)}</button><button type="button" class="btn r big1" data-act="cut" data-id="${esc(p.id)}" data-n="1">${ic('plus',20)} 1컷</button><button type="button" class="btn b" data-act="cut" data-id="${esc(p.id)}" data-n="5">+5컷</button></div>${ctHTML(p)}</div>
    <div class="plans">${pl('due','마감일에 맞춰',due)}${pl('mid','절충안',mid)}${pl('mine','내 작업 속도에 맞춰',mine)}</div>
    <div class="adv"><b>제안</b>${esc(adv[0])}${adv.length>1?`<details style="margin-top:6px"><summary class="muted" style="cursor:pointer">조언 ${adv.length-1}개 더 보기</summary><ul>${adv.slice(1).map(a=>`<li>${esc(a)}</li>`).join('')}</ul></details>`:''}</div></section>
   <section class="box pad" style="margin-top:10px"><div class="bx-h"><h2>PROGRESS</h2><span class="ko">진행 ${c.status==='over'?`· 마감 ${-c.dd}일 지남`:''}</span><span class="grow"></span><div class="seg">${[['graph','그래프'],['days','작업일'],['pat','작업 패턴']].map(([k,l])=>`<button type="button" data-act="ptab" data-k="${k}" aria-pressed="${ui.ptab===k}">${l}</button>`).join('')}</div></div>
@@ -2260,7 +2308,7 @@ function vSet(){const inApp=!!(notif.dk&&notif.dk.notification);return`<div clas
  ${box('','VIEW','보기',`<div class="fld"><span>한 주 시작</span><div class="seg">${[[0,'일요일'],[1,'월요일']].map(([v,l])=>`<button type="button" data-act="ws" data-v="${v}" aria-pressed="${S.prefs.ws===v}">${l}</button>`).join('')}</div></div><div class="fld" style="margin-top:10px"><span>효과음</span><div class="seg"><button type="button" data-act="sfxon" aria-pressed="${S.prefs.sfx!==false}">켜기</button><button type="button" data-act="sfxoff" aria-pressed="${S.prefs.sfx===false}">끄기</button><button type="button" data-act="sfxtest">들어 보기</button></div></div><div class="fld" style="margin-top:10px"><span>날씨</span><div class="seg">${[['auto','자동 (랜덤)'],['clear','맑음'],['rain','비'],['snow','눈']].map(([v,l])=>`<button type="button" data-act="wxset" data-v="${v}" aria-pressed="${(S.prefs.wx||'auto')===v}">${l}</button>`).join('')}</div></div><div class="fld" style="margin-top:10px"><span>집중이 흐트러지면</span><div class="seg"><button type="button" data-act="still" aria-pressed="${!!S.prefs.still}">움직임 줄이기</button><button type="button" data-act="big" aria-pressed="${!!S.prefs.big}">글자 크게</button></div></div><div class="row" style="margin-top:10px"><button type="button" class="btn sm" data-act="labels">${ic('tag',15)} 태그와 색</button><button type="button" class="btn sm" data-act="view" data-v="routine">${ic('pill',15)} 루틴 고치기</button></div>`)}
  ${box('','CREDITS','꾸밈 재료 출처',`<ul class="list" style="font-size:13.5px">${[['Pretendard','한글 글꼴 · OFL'],['NES.css','픽셀 아이콘 · MIT'],['갈무리 Galmuri','픽셀 한글 글꼴 (quiple) · OFL'],['Fluent Emoji Flat','픽셀로 다시 찍은 스티커 (Microsoft) · MIT'],['pixelarticons','픽셀 아이콘 (Gerrit Halfmann) · MIT'],['Phosphor Icons','아이콘 · MIT'],['OpenMoji','스티커 · CC BY-SA 4.0'],['Rough.js · GSAP · canvas-confetti','손그림 선 · 움직임 · 색종이']].map(([a,b])=>`<li style="grid-template-columns:1fr;gap:0;cursor:default"><span class="d" style="text-align:left">${a}</span><span class="x">${b}</span></li>`).join('')}</ul>`)}
  ${APP&&APP.updCheck?box('','UPDATE','업데이트',`<div id="updBox" class="updbox"><p class="muted" style="margin:0 0 10px">GitHub(poisonlet/diary)에 새 버전이 올라오면 프로그램이 켜질 때, 10분마다, 그리고 창을 다시 볼 때 알아서 받아요.</p><div class="row"><button type="button" class="btn r" id="updBtn">${ic('arrow-clockwise',15)} 지금 업데이트 확인</button></div><p id="updMsg" style="margin:10px 0 0"></p></div>`):''}
- ${box('','WIDGET','휴대폰 위젯',`<p style="margin:0 0 10px">휴대폰에서 Diary를 열면 오늘 할 일 · 컷 · 루틴만 모은 <b>위젯 보기</b>로 열려요. 브라우저 메뉴의 <b>홈 화면에 추가</b>를 누르면 앱처럼 아이콘이 생겨요.</p><div class="row"><button type="button" class="btn sm r" data-act="widgeton">위젯 보기 미리 보기</button></div>`)}
+ ${box('','WIDGET','위젯',`${APP&&APP.wdgCmd?`<p style="margin:0 0 10px"><b>바탕화면 위젯</b>은 오늘 컷 · 컷 타이머 · 할 일 · 루틴을 작은 창으로 띄워 둬요. 메인 창을 닫아도 남아 있고, 다음에 켤 때도 그 자리에 다시 떠요.</p><div class="row" style="margin-bottom:14px"><button type="button" class="btn sm r" data-act="deskw"><img src="img/px/glowing-star.png" alt="" style="width:16px;height:16px;image-rendering:pixelated"><span>바탕화면 위젯</span></button></div>`:APP?`<p style="margin:0 0 14px"><b>바탕화면 위젯</b>은 새 프로그램(v2.8)부터 쓸 수 있어요. 받은 zip을 풀어 덮어쓰면 기록은 그대로예요.</p>`:''}<p style="margin:0 0 10px"><b>휴대폰</b>에서 Diary를 열면 오늘 할 일 · 컷 · 루틴만 모은 <b>위젯 보기</b>로 열려요. 브라우저 메뉴의 <b>홈 화면에 추가</b>를 누르면 앱처럼 아이콘이 생겨요.</p><div class="row"><button type="button" class="btn sm r" data-act="widgeton">위젯 보기 미리 보기</button></div>`)}
  ${box('','SHORTCUTS','단축키',`<ul class="list">${[['Ctrl K','찾기 · 명령 · 바로 넣기'],['1–5','화면 바꾸기'],['N','새 일정'],['T','오늘로'],['M','포스트잇 열고 닫기'],['Esc','닫기']].map(([k,v])=>`<li style="cursor:default;grid-template-columns:64px 1fr"><span class="d" style="color:var(--blue)">${k}</span><span class="x">${v}</span></li>`).join('')}</ul>`)}
  ${box('','BACKUP','백업',`<p style="margin-top:0">${cloud.ready?'Claude 계정에 자동 저장돼요. 다른 기기에서 열어도 그대로예요.':'지금은 이 브라우저에만 저장돼요. 가끔 백업을 복사해 두세요.'}</p><div class="row"><button type="button" class="btn sm" data-act="backup">${ic('copy',15)} 백업 복사</button><button type="button" class="btn sm" data-act="restore">백업 붙여넣기</button></div>`)}
  </div></div>`}
@@ -2575,6 +2623,7 @@ function initApp(){if(!APP)return;document.body.classList.add('inapp');
  bar.innerHTML=`<img class="ai" src="img/px/magic-wand.png" alt=""><b>Diary</b><span class="sub">말런 · 로망의 마감 다이어리</span><span class="grow"></span>
   <button type="button" class="ab memo" id="atbMemo" data-act="rail"><img src="img/px/memo.png" alt=""><span>포스트잇</span></button>
   <button type="button" class="ab" id="atbNew" data-act="newnote" title="새 포스트잇"><img src="img/px/love-letter.png" alt=""><span>새 메모</span></button>
+  <button type="button" class="ab" data-act="deskw" title="바탕화면 위젯 켜기/끄기" style="${APP.wdgCmd?'':'display:none'}"><img src="img/px/glowing-star.png" alt=""><span>바탕화면 위젯</span></button>
   <button type="button" class="ab" id="atbDock" title="포스트잇 창 옆에 다시 붙이기"><img src="img/px/key.png" alt=""><span>다시 붙이기</span></button>
   <span class="wbtn"><button type="button" class="wb" id="wMin" aria-label="최소화">–</button><button type="button" class="wb" id="wMax" aria-label="최대화">□</button><button type="button" class="wb x" id="wClose" aria-label="닫기">×</button></span>`;
  document.body.prepend(bar);
@@ -2847,7 +2896,7 @@ function vWidget(){const t=T(),d=P(t),tds=S.todos.filter(x=>x.date===t),open=tds
  const ev=evAll(t).filter(e=>!e.done)[0];
  return`<div class="page" id="page"><div class="wdg">
   <div class="wtop"><div><b>${d.getMonth()+1}.${pad(d.getDate())}</b><small>${DOWE[d.getDay()]}${HOL[t]?' · '+esc(HOL[t]):''}</small></div><div class="wchi">${chibi('m','wc1',`data-act="talk" data-k="m"`)}${chibi('r','wc2',`data-act="talk" data-k="r"`)}<div class="tb1" id="tb1"></div><div class="tb2" id="tb2"></div><span class="heartfx" id="heartfx"></span></div></div>
-  ${p?`<section class="wbox wcut"><div><small>${esc(p.x.title)} · ${p.c.dl}</small><b id="bigNum">${Math.floor(p.c.todayDone)}</b><small>오늘 한 컷 · 목표 ${p.c.goalToday||p.c.avg}컷</small></div><button type="button" class="btn r big1" data-act="cut" data-id="${esc(p.x.id)}" data-n="1">+1컷</button></section>`:''}
+  ${p?`<section class="wbox wcut"><div><small>${esc(p.x.title)} · ${p.c.dl}</small><b id="bigNum">${Math.floor(p.c.todayDone)}</b><small>오늘 한 컷 · 목표 ${p.c.goalToday||p.c.avg}컷</small></div><button type="button" class="btn r big1" data-act="cut" data-id="${esc(p.x.id)}" data-n="1">+1컷</button></section><section class="wbox wct">${ctHTML(p.x,true)}</section>`:''}
   ${ev?`<section class="wbox wev"><img src="img/px/alarm-clock.png" alt=""><span>${esc(ev.time||'종일')}</span><b>${esc(ev.title)}</b></section>`:''}
   <section class="wbox"><div class="wh">오늘 할 일 <em>${tds.length-open.length}/${tds.length}</em><button type="button" class="btn xs" data-act="oneopen">지금 하나만</button></div><ul class="todo">${open.map(x=>todoLi(x)).join('')}</ul><label class="addl">${ic('plus',16)}<input type="text" data-add="daytodo" data-k="${t}" placeholder="할 일 적기"></label></section>
   ${rs.length?`<section class="wbox"><div class="wh">루틴 <em>${rs.filter(r=>rState(t,r.id)===1).length}/${rs.length}</em></div><div class="rlist">${rs.map(r=>`<button type="button" class="rbtn" style="--c:${esc(r.color)}" data-act="rtoggle" data-id="${esc(r.id)}" data-k="${t}" data-s="${rState(t,r.id)}"><span class="ri">${ic(r.icon,16)}</span><span><b>${esc(r.name)}</b></span></button>`).join('')}</div></section>`:''}
@@ -3208,6 +3257,57 @@ function charAct(k,talk){const a=CACT[k],el=chEl(a.who);if(!el)return;if(el.clas
  return _a(el,e)}}
 setInterval(()=>{if(document.hidden||!motion()||talkBusy||!$('.stage .ch1'))return;if(Math.random()<.22)charAct(pick(['broom','frog','frog','wand','wand','bubble']))},15000);
 
+/* ===== 컷 타이머 · 바탕화면 위젯 · 창끼리 맞추기 (v2.8) ===== */
+const DESKW=/[?&]deskw=1/.test(location.search);
+const CT_MIN=[15,20,35,60];
+function ctLeft(c){const now=c.pausedAt||Date.now();return c.min*60000-(now-c.start-(c.held||0))}
+function ctFmt(ms){const o=ms<0,a=Math.abs(ms),s=o?Math.floor(a/1000):Math.ceil(a/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),x=s%60;return(o?'+':'')+(h?h+':'+pad(m):pad(m))+':'+pad(x)}
+function ctHTML(p,mini){const c=S.ctimer&&S.ctimer.pid===p.id?S.ctimer:null,m=c?c.min:(S.prefs.ctMin||20),left=c?ctLeft(c):m*60000,other=S.ctimer&&!c?S.projects.find(x=>x.id===S.ctimer.pid):null;
+ const st=!c?'idle':c.pausedAt?'paused':left<=0?'over':'run',pc=c?Math.max(0,Math.min(100,100-left/(c.min*600))):0;
+ return`<div class="ctimer ${mini?'mini':''} ${st}" data-ctwrap>
+  <div class="cth"><img src="img/px/alarm-clock.png" alt=""><b>컷 타이머</b><span class="ctseg" role="group" aria-label="한 컷에 쓸 시간">${CT_MIN.map(v=>`<button type="button" data-act="ctmin" data-v="${v}" aria-pressed="${m===v}" ${c?'disabled':''}>${v<60?v+'분':'1시간'}</button>`).join('')}</span></div>
+  <div class="ctrow"><span class="ctdisp" data-ct>${ctFmt(left)}</span><span class="ctmsg" data-ctmsg>${st==='idle'?(other?`‘${esc(other.title)}’ 타이머가 돌고 있어요`:'한 컷에 쓸 시간을 고르고 시작해요'):st==='paused'?'잠깐 멈춤':st==='over'?'시간 다 됐어요! 완료를 누르면 +1컷':`한 컷 ${c.min<60?c.min+'분':'1시간'} 집중`}</span></div>
+  <div class="ctbar"><i data-ctbar style="width:${pc}%"></i></div>
+  <div class="ctbtns">${!c?`<button type="button" class="btn r" data-act="ctstart" data-id="${esc(p.id)}">${ic('play',16)} 시작</button>`
+   :`<button type="button" class="btn r" data-act="ctdone">${ic('check',16)} 완료 +1컷</button><button type="button" class="btn" data-act="ctpause">${c.pausedAt?ic('play',16)+' 이어서':ic('pause',16)+' 멈춤'}</button><button type="button" class="btn ghost" data-act="ctstop">그만</button>`}</div>
+  ${mini?'':`<label class="ctauto"><input type="checkbox" data-act="ctauto" ${S.prefs.ctAuto!==false?'checked':''}> 완료하면 다음 컷 타이머 바로 시작</label>`}</div>`}
+const CTL={start:['시작이에요. 이 컷은 우아하게 끝내 봐요.','타이머 켰어요. 제가 시간 재 드릴게요.','좋아요, 한 컷만 집중해요. 그다음은 그다음이에요.'],
+ over:['시간 됐어요! 다 그렸으면 완료를 눌러요.','딩동! 한 컷 시간이 끝났어요. 완성했죠?','시간 끝! 조금 더 필요하면 그대로 이어 가도 돼요.'],
+ done:['한 컷 완성! 역시 제가 응원한 보람이 있네요.','+1컷이에요. 다음 컷도 이 기세로요.','훌륭해요. 숫자가 올라가는 소리, 들리죠?']};
+function gSet(txt){const g=$('#gsay');if(!g)return;g.textContent=txt;g.classList.remove('gpop');void g.offsetWidth;g.classList.add('gpop')}
+function ctTick(){const c=S.ctimer;if(!c)return;const left=ctLeft(c),pc=Math.max(0,Math.min(100,100-left/(c.min*600)));
+ document.querySelectorAll('[data-ct]').forEach(e=>e.textContent=ctFmt(left));document.querySelectorAll('[data-ctbar]').forEach(e=>e.style.width=pc+'%');
+ if(left<=0){document.querySelectorAll('[data-ctwrap].run').forEach(w=>{w.classList.replace('run','over');const m=w.querySelector('[data-ctmsg]');if(m)m.textContent='시간 다 됐어요! 완료를 누르면 +1컷'});
+  if(!c.rang&&!c.pausedAt){c.rang=true;save();const p=S.projects.find(x=>x.id===c.pid);if(!DESKW||!document.hasFocus||true)notif.send(`컷 타이머 ${c.min<60?c.min+'분':'1시간'} 끝! ${p?'‘'+p.title+'’ ':''}완료를 누르면 +1컷이 돼요.`);try{sfx('fanfare')}catch(_){}gSet(pick(CTL.over))}}
+ if(document.title!=='Diary'&&!S.ctimer)document.title='Diary';}
+setInterval(ctTick,1000);
+{const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null;
+ if(a==='ctmin'){S.prefs.ctMin=+el.dataset.v;sfx('blip');save();render();return}
+ if(a==='ctauto'){S.prefs.ctAuto=el.checked;save();return}
+ if(a==='ctstart'){S.ctimer={pid:el.dataset.id,min:S.prefs.ctMin||20,start:Date.now(),pausedAt:null,held:0,rang:false};sfx('pop');save();render();gSet(pick(CTL.start));return}
+ if(a==='ctpause'){const c=S.ctimer;if(!c)return;if(c.pausedAt){c.held=(c.held||0)+Date.now()-c.pausedAt;c.pausedAt=null}else c.pausedAt=Date.now();sfx('blip');save();render();return}
+ if(a==='ctstop'){S.ctimer=null;sfx('uncheck');save();render();return}
+ if(a==='ctdone'){const c=S.ctimer;if(!c)return;const p=S.projects.find(x=>x.id===c.pid);S.ctimer=S.prefs.ctAuto!==false&&p?{pid:c.pid,min:c.min,start:Date.now(),pausedAt:null,held:0,rang:false}:null;
+  const b=document.querySelector(`[data-act="cut"][data-id="${c.pid}"][data-n="1"]`);
+  if(p){if(b)_a(b,e);else{const r=addCuts(p,1);if(r>0){sfx('coin');floatTxt(el,'+1컷','pk')}delete p.sample;save();render()}}else{save();render()}
+  setTimeout(()=>gSet(pick(CTL.done)),200);return}
+ if(a==='widgetoff'&&DESKW){APP.wdgCmd('main');return}
+ if(a==='deskw'){if(APP&&APP.wdgCmd){sfx('pop');APP.wdgCmd('toggle')}return}
+ return _a(el,e)}}
+/* 다른 창(위젯 ↔ 메인)에서 바꾼 기록 바로 반영 */
+window.addEventListener('storage',e=>{if(e.key!==LS||!e.newValue)return;try{S=JSON.parse(e.newValue);fix()}catch(_){return}
+ const ae=document.activeElement;if(ae&&/^(INPUT|TEXTAREA)$/.test(ae.tagName)&&ae.value)return;if($('.modal'))return;render();try{if(sidePanel.open)sidePanel(sidePanel.open)}catch(_){}});
+/* 바탕화면 위젯 창 */
+let WST={open:false,top:false,lock:false};
+function paintW(st){if(st)WST=st;const b=$('#wbar');if(b){b.querySelector('[data-wb=top]').setAttribute('aria-pressed',!!WST.top);b.querySelector('[data-wb=lock]').setAttribute('aria-pressed',!!WST.lock);document.body.classList.toggle('wlock',!!WST.lock)}
+ document.querySelectorAll('[data-act=deskw]').forEach(x=>{x.setAttribute('aria-pressed',!!WST.open);const s=x.querySelector('span');if(s)s.textContent=WST.open?'위젯 끄기':'바탕화면 위젯'})}
+if(DESKW){document.body.classList.add('deskw','wmode');ui.view='widget';checkAlerts=function(){};checkLetter=function(){};
+ const bar=document.createElement('div');bar.id='wbar';
+ bar.innerHTML=`<img src="img/px/magic-wand.png" alt=""><b>Diary</b><span class="grow"></span><button type="button" data-wb="top" title="항상 맨 위에 두기"><img src="img/px/glowing-star.png" alt=""></button><button type="button" data-wb="lock" title="자리 고정"><img src="img/px/key.png" alt=""></button><button type="button" data-wb="main" title="다이어리 열기"><img src="img/px/books.png" alt=""></button><button type="button" data-wb="close" title="위젯 닫기">✕</button>`;
+ document.body.prepend(bar);bar.addEventListener('click',e=>{const b=e.target.closest('[data-wb]');if(!b)return;try{sfx('pop')}catch(_){}APP.wdgCmd(b.dataset.wb)})}
+if(APP&&APP.onWdg){APP.onWdg(paintW);APP.wdgGet().then(paintW).catch(()=>{})}
+{const _r=render;render=function(){if(DESKW)ui.view='widget';const x=_r.apply(this,arguments);try{paintW()}catch(_){}return x}}
+
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
  const it={id:uid(),title:v,date:t.dataset.k,done:false};S.todos.push(it);ui.fresh=it.id;save();island.flash('할 일을 저장했어요');
@@ -3215,7 +3315,7 @@ document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t
   if(ae&&!isTd&&(ae.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName)))return;
   const k=isTd?ae.dataset.k:null,val=isTd?ae.value:'',inSide=isTd&&!!ae.closest('.side');window.__tdSkip=isTd;try{render();if(sidePanel.open)sidePanel(sidePanel.open)}finally{window.__tdSkip=false}
   if(isTd){const n=$((inSide?'.side ':'')+`[data-add="daytodo"][data-k="${k}"]`);if(n){n.value=val;n.focus();try{n.setSelectionRange(val.length,val.length)}catch(_){}}}},220)});
-initApp();initUpd();progressCheck(true);applyPrefs();render(true);setTimeout(checkLetter,2500);setInterval(()=>{if(new Date().getMinutes()===0)checkLetter()},60000);setInterval(tick,1000);tick();checkAlerts();initCloud();initAI();initVoice();notif.init();
+if(!DESKW)initApp();initUpd();progressCheck(true);applyPrefs();render(true);setTimeout(checkLetter,2500);setInterval(()=>{if(new Date().getMinutes()===0)checkLetter()},60000);setInterval(tick,1000);tick();checkAlerts();initCloud();initAI();initVoice();notif.init();
 if(rolled)setTimeout(()=>island.flash(`어제까지 못 한 할 일 ${rolled}개를 오늘로 옮겼어요`),900);
 }
 </script>

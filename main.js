@@ -51,7 +51,7 @@ async function checkUpdate(manual) {
 }
 ipcMain.handle('upd:check', () => checkUpdate(true));
 ipcMain.handle('upd:info', () => ({ ui: uiVersion(), shell: SHELL_VER, state: updState }));
-ipcMain.on('upd:apply', () => { if (win && !win.isDestroyed()) win.loadFile(path.join(uiDir(), 'index.html')); });
+ipcMain.on('upd:apply', () => { if (win && !win.isDestroyed()) win.loadFile(path.join(uiDir(), 'index.html')); if (wdg && !wdg.isDestroyed()) wdg.loadFile(path.join(uiDir(), 'index.html'), { query: { deskw: '1' } }); });
 ipcMain.on('upd:open', () => shell.openExternal(RELEASES));
 
 app.setAppUserModelId('Diary'); // 윈도우 알림에 'Diary'로 표시
@@ -218,6 +218,48 @@ ipcMain.on('note:cmd', (e, d) => {
 });
 ipcMain.on('note:ready', (e, id) => { const n = notes.find(x => x.id === id); if (n) sendData(n); });
 
+/* ---------- 바탕화면 위젯 ---------- */
+const WDG_FILE = () => path.join(app.getPath('userData'), 'widget.json');
+let wdg = null, wcfg = { open: false, top: false, lock: false, b: null };
+try { wcfg = Object.assign(wcfg, JSON.parse(fs.readFileSync(WDG_FILE(), 'utf8'))); } catch (_) {}
+const wsave = () => { try { fs.writeFileSync(WDG_FILE(), JSON.stringify(wcfg)); } catch (_) {} };
+const wAlive = () => wdg && !wdg.isDestroyed();
+function wState() { return { open: wAlive(), top: !!wcfg.top, lock: !!wcfg.lock }; }
+function sendW() { const st = wState(); for (const w of [win, wdg]) if (w && !w.isDestroyed()) w.webContents.send('wdg:state', st); if (tray && trayMenu) tray.setContextMenu(trayMenu()); }
+function openWidget() {
+  if (wAlive()) { wdg.showInactive(); return; }
+  const wa = screen.getPrimaryDisplay().workArea;
+  let b = wcfg.b || { width: 310, height: 560 };
+  if (b.x == null || !screen.getAllDisplays().some(d => { const r = d.workArea; return b.x < r.x + r.width - 40 && b.x + b.width > r.x + 40 && b.y >= r.y - 10 && b.y < r.y + r.height - 40; }))
+    b = { width: b.width || 310, height: b.height || 560, x: wa.x + wa.width - (b.width || 310) - 24, y: wa.y + 24 };
+  wdg = new BrowserWindow({
+    ...b, minWidth: 250, minHeight: 280, frame: false, title: 'Diary 위젯', icon, backgroundColor: '#fff5f8',
+    skipTaskbar: true, alwaysOnTop: !!wcfg.top, resizable: !wcfg.lock, movable: !wcfg.lock,
+    minimizable: false, maximizable: false, fullscreenable: false, show: false,
+    webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false, preload: PRELOAD }
+  });
+  wdg.loadFile(path.join(uiDir(), 'index.html'), { query: { deskw: '1' } });
+  wdg.once('ready-to-show', () => wdg.showInactive());
+  wdg.webContents.setWindowOpenHandler(({ url }) => { shell.openExternal(url); return { action: 'deny' }; });
+  wdg.webContents.on('will-navigate', (e, url) => { if (!url.startsWith('file:')) { e.preventDefault(); shell.openExternal(url); } });
+  const keep = () => { if (wAlive()) { wcfg.b = wdg.getBounds(); wsave(); } };
+  wdg.on('moved', keep); wdg.on('resized', keep);
+  wdg.on('closed', () => { wdg = null; sendW(); });
+  wcfg.open = true; wsave(); sendW();
+}
+function closeWidget() { wcfg.open = false; wsave(); if (wAlive()) wdg.close(); sendW(); }
+ipcMain.handle('wdg:get', () => wState());
+ipcMain.on('wdg:cmd', (e, c) => {
+  if (c === 'open') openWidget();
+  else if (c === 'close') closeWidget();
+  else if (c === 'toggle') wAlive() ? closeWidget() : openWidget();
+  else if (c === 'top') { wcfg.top = !wcfg.top; wsave(); if (wAlive()) wdg.setAlwaysOnTop(wcfg.top); }
+  else if (c === 'lock') { wcfg.lock = !wcfg.lock; wsave(); if (wAlive()) { wdg.setMovable(!wcfg.lock); wdg.setResizable(!wcfg.lock); } }
+  else if (c === 'main') show();
+  sendW();
+});
+let trayMenu = null;
+
 /* ---------- 시작 ---------- */
 app.on('second-instance', show);
 app.whenReady().then(() => {
@@ -225,18 +267,21 @@ app.whenReady().then(() => {
   session.defaultSession.setPermissionCheckHandler((wc, perm) => ['notifications', 'clipboard-sanitized-write'].includes(perm));
   createWindow();
   setTimeout(() => checkUpdate(false), 8000);
-  setInterval(() => checkUpdate(false), 6 * 3600e3);
+  setInterval(() => checkUpdate(false), 10 * 60e3);
+  if (wcfg.open) setTimeout(openWidget, 1200);
   tray = new Tray(icon.resize({ width: 16, height: 16 }));
   tray.setToolTip('Diary');
   const startup = () => app.getLoginItemSettings().openAtLogin;
   const menu = () => Menu.buildFromTemplate([
     { label: 'Diary 열기', click: show },
+    { label: '바탕화면 위젯', type: 'checkbox', checked: wAlive(), click: () => (wAlive() ? closeWidget() : openWidget()) },
     { label: '업데이트 확인', click: () => { show(); checkUpdate(true); } },
     { label: '포스트잇 보이기/숨기기', click: () => { notesOn = !notesOn; applyVisibility(); if (mainReady()) win.webContents.send('notes:shown', notesOn); } },
     { label: '윈도우 시작할 때 같이 켜기', type: 'checkbox', checked: startup(), click: m => { app.setLoginItemSettings({ openAtLogin: m.checked, args: ['--hidden'] }); tray.setContextMenu(menu()); } },
     { type: 'separator' },
     { label: '완전히 끄기', click: () => { quitting = true; app.quit(); } }
   ]);
+  trayMenu = menu;
   tray.setContextMenu(menu());
   tray.on('click', show);
 });

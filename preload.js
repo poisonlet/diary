@@ -23,5 +23,9 @@ contextBridge.exposeInMainWorld('diaryApp', {
   updInfo: () => ipcRenderer.invoke('upd:info'),
   updApply: () => ipcRenderer.send('upd:apply'),
   updOpen: () => ipcRenderer.send('upd:open'),
-  onUpd: cb => on('upd:status', cb)
+  onUpd: cb => on('upd:status', cb),
+  // 바탕화면 위젯
+  wdgGet: () => ipcRenderer.invoke('wdg:get'),
+  wdgCmd: c => ipcRenderer.send('wdg:cmd', c),
+  onWdg: cb => on('wdg:state', cb)
 });
