@@ -15,7 +15,7 @@ def scene(kind, t, w):
     e = env(t, w)
     s = Scene(320, 180)
     s.palette = make_palette([(24, 16, 24), (36, 44, 40)], md=110, shades=True)
-    s.camera((0, 2.4, 12), (0, 3.6, -40), fov=46)
+    s.camera((0, 2.4, 12), (0, 4.4, -40), fov=46)
     s.lstep, s.bandd = .12, .6
     s.ink = (30, 22, 30); s.olL = (.5, 1.2); s.olk = .6
     s.sky = e['sky']; s.skyglow = True; s.skyk = 1.0
@@ -56,29 +56,98 @@ def scene(kind, t, w):
             s.add('cyl', 'post', (x, 0, z), r=.08, hgt=.9)
             if k < 13: s.add('box', 'post', (x, .62, z - 1.3), h=(.04, .05, 1.3), R=rot('y', 0))
     # 언덕들
-    for x, z, r, h, m in [(-26, -55, 18, 5, 'hill'), (24, -60, 20, 5.5, 'hill'), (-60, -110, 40, 12, 'hillf'), (55, -120, 45, 13, 'hillf'), (0, -150, 70, 9, 'hillf'),
-                          (-12, -26, 7, 1.6, 'grass2'), (13, -30, 8, 1.8, 'grass2'), (0, -48, 11, 2.6, 'hill')]:
+    for x, z, r, h, m in [(-30, -62, 18, 5, 'hill'), (30, -66, 20, 5.5, 'hill'), (-60, -110, 40, 12, 'hillf'), (55, -120, 45, 13, 'hillf'), (0, -150, 70, 9, 'hillf'),
+                          (-12, -26, 7, 1.6, 'grass2'), (13, -30, 8, 1.8, 'grass2'), (0, -60, 16, 2.0, 'hill')]:
         s.add('ell', m, (x, 0, z), rad=(r, h, r * .7))
-    # 성
-    cz = -50; base = 2.2
-    twr = [(0, 0, 2.0, 15, 9), (-3.2, 1, 1.25, 10, 5), (3.3, .6, 1.3, 11, 5.5), (-5.6, 2.2, .95, 7, 4), (5.8, 2.2, 1.0, 7.5, 4), (-1.7, -1.5, 1.0, 12.5, 6), (1.8, -1.8, .9, 13, 6.5)]
-    if not em: twr = [(dx, dz, r * 1.05, h * .85, rh * .8) for dx, dz, r, h, rh in twr]
-    for dx, dz, r, h, rh in twr:
-        g = s.group()
-        s.add('cyl', 'wall', (dx, base, cz + dz), r=r, hgt=h, oid=g)
-        s.add('cone', 'roof', (dx, base + h, cz + dz), r=r * (1.05 if em else 1.25), hgt=rh, oid=g)
-        s.add('ell', 'gold', (dx, base + h + rh + .15, cz + dz), rad=(.18, .3, .18))
-        for k in range(int(h // 2.2)):
-            for a in (-.35, .35):
-                s.add('box', 'win', (dx + math.sin(a) * r * .97, base + 1.4 + k * 2.1, cz + dz + math.cos(a) * r * .97), h=(.16, .38, .06), R=rot('y', a), noline=True, cast=False)
-    g = s.group()
-    s.add('box', 'wall', (0, base + 1.8, cz + 1.8), h=(6.5, 1.8, 1.4), oid=g)
-    for k in range(-6, 7): s.add('box', 'wall', (k * 1.0, base + 3.8, cz + 3.1), h=(.3, .25, .12), oid=g)
-    s.add('box', 'roof', (0, base + 1.3, cz + 3.25), h=(.7, 1.3, .05), noline=True)
-    s.lights.append(dict(type='pt', pos=np.array([0, base + 5, cz + 6]), col=C('cr'), range=18, k=.8 * e['lamp'], shadow=False))
-    # 나무들
     rng = np.random.default_rng(3 if em else 4)
-    spots = [(-7, -8), (-11, -14), (-6.5, -20), (-15, -24), (7.5, -10), (12, -16), (6.8, -22), (16, -26), (-20, -36), (20, -40), (-9, -34), (10, -36), (-4.5, -44), (5, -46)]
+    # 성 (화려하게: 테라스 · 유리 돔 · 첨탑 · 날개 건물 · 정원)
+    cz = -40.0; base = .0
+    wl, wl2, gl1, gl2 = (mixc('lg', 'bg2', .25), mixc('mi', 'lg', .4), 'mi', mixc('lg', 'gr', .4)) if em else (mixc('lp', 'pk', .25), mixc('lp', 'cr2', .4), 'lp', mixc('pk', 'ro', .3))
+    winon = lampon or e['night']
+    def winpat(c, c2, ww=.9, wh=1.5, gx=1.6, gy=2.6):
+        A, Bc = C(c), C(c2)
+        def f(P, lp, n, p):
+            a = np.abs(n).argmax(1)
+            u = np.where(a == 0, P[:, 2], P[:, 0])
+            if p.kind == 'cyl': u = np.arctan2(lp[:, 0], lp[:, 2]) * p.k['r']
+            v = P[:, 1]
+            fu = (u / gx) % 1 - .5; fv = (v / gy) % 1
+            win = (np.abs(fu) < ww / gx / 2) & (fv > .25) & (fv < .25 + wh / gy) & (np.abs(n[:, 1]) < .5)
+            top = win & (fv > .25 + wh / gy - .12) & (np.abs(fu) > ww / gx / 3)
+            win &= ~top
+            frame = (~win) & (np.abs(fu) < ww / gx / 2 + .06) & (fv > .2) & (fv < .3 + wh / gy) & (np.abs(n[:, 1]) < .5)
+            alb = np.tile(A, (len(P), 1)); alb = np.where(frame[:, None], C('cr2')[None] * .9, alb)
+            wc = C('cr') if winon else Bc
+            alb = np.where(win[:, None], wc[None] * (1 if winon else .8), alb)
+            emi = np.where(win[:, None], C('cr')[None] * (.9 if winon else 0), 0)
+            return (alb, emi)
+        return f
+    def glass(c, c2):
+        A, Bc = C(c), C(c2)
+        def f(P, lp, n, p):
+            ang = np.arctan2(lp[:, 0], lp[:, 2]); rib = ((ang * 12 / np.pi) % 1 < .12)
+            ring = ((lp[:, 1] / p.k['rad'][1] * 5) % 1 < .1)
+            alb = np.where((rib | ring)[:, None], C('cr2')[None] * .95, A[None] * (.85 + .3 * (lp[:, 1:2] / p.k['rad'][1])))
+            emi = np.where((rib | ring)[:, None], 0, Bc[None] * (.25 if winon else .1))
+            return (alb, emi)
+        return f
+    s.mats.update({'cwall': MS(winpat(wl, mixc(gl2, 'dp', .3))), 'cwall2': MS(solid(wl2, .04)), 'cglass': glass(gl1, gl2),
+                   'groof': MS(solid(roof, .04, 1, c2=roof2)), 'flag': solid('ro' if em else 'wi', .05), 'stair': MS(solid(mixc(wl2, 'sa', .3), .05)),
+                   'topi': MS(solid('mo', .25, 2, c2='gr')), 'bed1': solid('ro', .15, 4, c2='pk'), 'bed2': solid(mixc('du', 'wi', .2), .15, 4, c2='lp'), 'cyp': MS(solid('fo', .25, 2, c2='mo'))})
+    # 테라스와 계단
+    s.add('box', 'stair', (0, .5, cz + 2), h=(14, .5, 6))
+    for k in range(4): s.add('box', 'stair', (0, .12 + k * .25, cz + 8.6 - k * .5), h=(2.4, .125, .3 + k * .02), noline=True)
+    for x in np.arange(-13.5, 13.6, .7):
+        if abs(x) > 2.6: s.add('cyl', 'cwall2', (x, 1.0, cz + 7.8), r=.12, hgt=.6, noline=True)
+    s.add('box', 'cwall2', (-8, 1.65, cz + 7.8), h=(5.5, .06, .16)); s.add('box', 'cwall2', (8, 1.65, cz + 7.8), h=(5.5, .06, .16))
+    b0 = 1.0
+    # 날개 건물
+    for sg in (-1, 1):
+        g = s.group()
+        s.add('box', 'cwall', (sg * 7.5, b0 + 2.6, cz + 1), h=(4.2, 2.6, 2.6), oid=g)
+        s.add('box', 'cwall2', (sg * 7.5, b0 + 5.3, cz + 1), h=(4.4, .15, 2.8), oid=g)
+        for k in range(-3, 4): s.add('box', 'cwall2', (sg * 7.5 + k * 1.2, b0 + 5.65, cz + 3.6), h=(.15, .2, .08))
+        s.add('box', 'groof', (sg * 7.5, b0 + 6.2, cz + 1), h=(3.8, .8, 2.2), oid=g)
+        for dx in (-3.6, 3.6):
+            tx = sg * 7.5 + dx
+            s.add('cyl', 'cwall', (tx, b0, cz + 3.4), r=.8, hgt=7.5)
+            s.add('tor', 'gold', (tx, b0 + 7.5, cz + 3.4), RR=.85, r=.1)
+            s.add('cone', 'groof', (tx, b0 + 7.5, cz + 3.4), r=1.0, hgt=4.2)
+            s.add('ell', 'gold', (tx, b0 + 11.9, cz + 3.4), rad=(.14, .3, .14))
+            s.add('box', 'flag', (tx + .35, b0 + 12.5, cz + 3.4), h=(.35, .18, .02), noline=True)
+            s.add('cyl', 'gold', (tx, b0 + 11.7, cz + 3.4), r=.03, hgt=1.0)
+    # 가운데 본관 + 유리 돔
+    g = s.group()
+    s.add('cyl', 'cwall', (0, b0, cz), r=3.6, hgt=6.0, oid=g)
+    s.add('tor', 'gold', (0, b0 + 6.0, cz), RR=3.65, r=.16)
+    s.add('cyl', 'cwall2', (0, b0 + 6.0, cz), r=3.3, hgt=.5)
+    s.add('ell', 'cglass', (0, b0 + 6.5, cz), rad=(3.2, 3.4, 3.2))
+    s.add('cyl', 'cwall', (0, b0 + 9.6, cz), r=1.0, hgt=1.4); s.add('tor', 'gold', (0, b0 + 11.0, cz), RR=1.05, r=.08)
+    s.add('cone', 'groof', (0, b0 + 11.0, cz), r=1.2, hgt=2.4); s.add('ell', 'gold', (0, b0 + 13.6, cz), rad=(.2, .4, .2)); s.add('cyl', 'gold', (0, b0 + 13.4, cz), r=.04, hgt=1.6)
+    # 정문 아치
+    s.add('box', 'cwall2', (0, b0 + 2.2, cz + 3.8), h=(2.2, 2.2, .5))
+    s.add('tor', 'gold', (0, b0 + 3.0, cz + 4.35), R=rot('x', math.pi / 2), RR=1.25, r=.14)
+    s.add('box', 'win', (0, b0 + 1.6, cz + 4.32), h=(1.0, 1.6, .02), noline=True)
+    # 뒤쪽 높은 첨탑들
+    for dx, dz, r, h in [(-3.6, -3.5, 1.0, 13), (3.6, -3.5, 1.0, 13), (-1.6, -5.5, .8, 17), (1.6, -5.5, .8, 17), (0, -7, 1.1, 20), (-6, -5, .7, 10), (6, -5, .7, 10)]:
+        s.add('cyl', 'cwall', (dx, b0, cz + dz), r=r, hgt=h)
+        s.add('tor', 'gold', (dx, b0 + h, cz + dz), RR=r * 1.05, r=.09)
+        s.add('cone', 'groof', (dx, b0 + h, cz + dz), r=r * 1.2, hgt=h * .45)
+        s.add('ell', 'gold', (dx, b0 + h * 1.45 + .2, cz + dz), rad=(.14, .3, .14))
+        s.add('box', 'flag', (dx + .35, b0 + h * 1.45 + .9, cz + dz), h=(.35, .18, .02), noline=True)
+        s.add('cyl', 'gold', (dx, b0 + h * 1.45, cz + dz), r=.03, hgt=1.2)
+    # 정원: 동그란 나무 · 측백 · 꽃밭
+    for x in (-11.5, -9.5, -4.2, 4.2, 9.5, 11.5):
+        s.add('ell', 'topi', (x, 1.0 + .9, cz + 6.6), rad=(.8, .9, .8))
+    for x in (-13, -5.5, 5.5, 13):
+        s.add('cone', 'cyp', (x, 1.0, cz + 6.2), r=.6, hgt=3.2)
+    for k in range(90):
+        sg = -1 if k % 2 else 1
+        x = sg * rng.uniform(2.8, 13.5); z = cz + rng.uniform(7.0, 10.5)
+        s.add('ell', 'bed1' if k % 3 else 'bed2', (x, .25 if z > cz + 8.6 else 1.15, z), rad=(.22, .2, .22), noline=True)
+    s.lights.append(dict(type='pt', pos=np.array([0, b0 + 6, cz + 8]), col=C('cr'), range=22, k=.9 * e['lamp'], shadow=False))
+    # 나무들
+    spots = [(-7, -8), (-11, -14), (-6.5, -20), (-15, -24), (7.5, -10), (12, -16), (6.8, -22), (16, -26), (-20, -36), (20, -40), (-16, -30), (16, -30)]
     for i, (x, z) in enumerate(spots):
         sc = rng.uniform(.8, 1.2)
         g = s.group()

@@ -2162,6 +2162,9 @@ body[data-wx=snow]{--wb:1.02;--ws:.9}
 .stage.house.h-m{--hb:.86}
 .stage.house.h-r{--hb:1.12}
 :is(.stage,.fscene,.gstage) .chw>img:not(.emo):not(.blush){filter:brightness(calc(var(--tb) * var(--wb) * var(--hb))) saturate(calc(var(--ts) * var(--ws))) sepia(var(--tp))}
+
+/* v3.9.2 캐릭터 밝기 = 주변 그림 밝기 */
+html body :is(.stage,.fscene,.gstage) .chw>img:not(.emo):not(.blush){filter:brightness(var(--cb,1)) saturate(var(--cs,1))!important;transition:filter .6s}
 </style>
 </head>
 <body class="glass pix">
@@ -4525,6 +4528,17 @@ HOUSE2.r.spots=[['mirror','거울 보기',[84,24,10,30]],['wardrobe','옷 고르
  else{const P=[[14,80],[30,72],[47,86],[63,78],[78,70],[22,60],[56,64],[88,84],[38,90]];P.forEach(([x,y],i)=>fx+=`<i class="hbbl" style="left:${x}%;top:${y}%;--dx:${30+(i%3)*25}%;animation-delay:-${(i*1.25).toFixed(2)}s;animation-duration:${10+(i%4)*1.5}s;width:${2.2+(i%3)*.8}%"></i>`)}
  return h.replace(/(<div class="hroom)("[^>]*>)/,'$1 rm-'+k+'$2'+fx)}}
 {const fill=()=>document.querySelectorAll('.wxl:not(.wf)').forEach(e=>{e.classList.add('wf');e.innerHTML='<b class="spl"></b><b class="mst"></b>'});const _r=render;render=function(){const r=_r.apply(this,arguments);try{fill()}catch(_){}return r};setTimeout(fill,0);setInterval(fill,2000)}
+
+/* v3.9.2 캐릭터 밝기: 주변 그림 밝기를 재서 맞추기 */
+HOUSE2.r.spots=[['mirror','거울 보기',[84,25,9,30]],['wardrobe','옷 고르기',[71.6,27.8,10,40]],['piano','피아노 치기',[24.4,51.7,14.1,12.2]],['tea','티파티',[81.2,62.8,18.8,37.2]],['flower','꽃 꽂기',[61.5,46,7,25]],['bed','낮잠',[1.6,16.1,36,70]]];
+{const _h=houseHTML;houseHTML=function(k){let h=_h(k);if(k==='r')h=h.replace(/(<i class="hwin" style=")[^"]*/,'$1left:41.6%;top:31.4%;width:16.8%;height:37.8%');return h}}
+{const cache={};
+ const lum=url=>cache[url]||(cache[url]=new Promise(res=>{const im=new Image();im.onload=()=>{try{const c=document.createElement('canvas');c.width=64;c.height=36;const x=c.getContext('2d');x.drawImage(im,0,0,64,36);const d=x.getImageData(16,14,32,22).data;let t=0;for(let i=0;i<d.length;i+=4)t+=.299*d[i]+.587*d[i+1]+.114*d[i+2];res(t/(d.length/4)/255)}catch(_){res(.6)}};im.onerror=()=>res(.6);im.src=url}));
+ const upd=()=>{try{const t=todNow(),w=wxNow(),st=document.querySelector('.stage');let url=`img/sky2/oz-${t}-${w}.png`;if(st&&st.classList.contains('house'))url=`img/house/room-${st.classList.contains('h-m')?'m':'r'}-${t}-${w}.png`;
+  lum(url).then(L=>{const b=Math.max(.6,Math.min(1.06,.52+L*.72)),sa=Math.max(.78,Math.min(1.05,.78+L*.35));document.body.style.setProperty('--cb',b.toFixed(3));document.body.style.setProperty('--cs',sa.toFixed(3))})}catch(_){}};
+ const _a=applySky;applySky=function(){const r=_a.apply(this,arguments);upd();return r};
+ const _r=render;render=function(){const r=_r.apply(this,arguments);upd();return r};
+ setTimeout(upd,300)}
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
  const it={id:uid(),title:v,date:t.dataset.k,done:false};S.todos.push(it);ui.fresh=it.id;save();island.flash('할 일을 저장했어요');

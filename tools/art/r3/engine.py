@@ -159,7 +159,7 @@ class Scene:
         s.amb_up, s.amb_dn = C('pp') * .5, C('pk') * .3
         s.fog, s.fogd = C('pp'), 0.0
         s.oidn = 0
-        s.vol = None; s.levels = 1; s.lstep = .2; s.bandd = .5; s._pix = None; s.skyglow = False; s.skyk = 3.0; s.tm = (.68, 3.0); s.knee = .72; s.expo = 1.0; s.fog0 = 0; s.olfar = (1e8, 2e8); s.ink = (24, 16, 24); s.olL = (.45, 1.1); s.olk = .62; s.olsat = 1.6; s.olmix = .25; s.inkmix = .3
+        s.vol = None; s.levels = 1; s.lstep = .2; s.bandd = .5; s._pix = None; s.skyglow = False; s.skyk = 3.0; s.tm = (.68, 3.0); s.knee = .72; s.expo = 1.0; s.fog0 = 0; s.olfar = (1e8, 2e8); s.ink = (24, 16, 24); s.olL = (.45, 1.1); s.olk = .62; s.olsat = 1.6; s.olmix = .25; s.inkmix = .3; s.olA = .5; s.olB = .2; s.olS = 1.5
         s.palette = make_palette([(24, 16, 24), (44, 30, 40), (30, 40, 38)])
 
     def add(s, kind, mat, pos=(0, 0, 0), R=None, oid=None, **k):
@@ -353,10 +353,9 @@ class Scene:
             bright = np.clip((L - s.olL[0]) / (s.olL[1] - s.olL[0]), 0, 1)
             for y, x in zip(*np.nonzero(ol)):
                 f = max(far[y, x], bright[y, x])
-                loc = out[y, x] * (.3 + .34 * f)
-                m_ = loc.mean(); loc = m_ + (loc - m_) * 1.35
-                c = np.clip(loc * (1 - s.inkmix) + ink * s.inkmix * (1 - f * .5), 0, 255)
-                out[y, x] = nearest(c, s.palette)
+                loc = out[y, x] * (s.olA + s.olB * f)
+                m_ = loc.mean(); loc = m_ + (loc - m_) * s.olS
+                out[y, x] = np.clip(loc, 0, 255)
         s.out = out.astype(np.uint8)
         return s.out
 

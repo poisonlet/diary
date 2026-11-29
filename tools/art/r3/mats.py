@@ -135,3 +135,31 @@ def panels(c, c2, pw=1.4, ph=1.2, y0=0):
         alb = np.where(ring[:, None], b[None], a[None])
         return (alb,)
     return f
+
+
+def coffer(c, c2, gold, s=1.1):
+    A, Bc, G = C(c), C(c2), C(gold)
+    def f(P, lp, n, p):
+        u = P[:, 0] / s; v = P[:, 2] / s
+        fu = u - np.floor(u) - .5; fv = v - np.floor(v) - .5
+        d = np.maximum(np.abs(fu), np.abs(fv))
+        alb = np.where((d > .42)[:, None], G[None], np.where((d > .32)[:, None], A[None] * .82, Bc[None]))
+        ros = (np.hypot(fu, fv) < .1)
+        ros2 = (np.abs(np.hypot(fu, fv) - .2) < .03)
+        alb = np.where((ros | ros2)[:, None], G[None], alb)
+        return (alb,)
+    return f
+
+
+def banner(c, border, emb):
+    A, Bd, E = C(c), C(border), C(emb)
+    def f(P, lp, n, p):
+        h = np.array(p.k['h']); x = lp[:, 0] / h[0]; y = lp[:, 1] / h[1]
+        alb = np.tile(A, (len(P), 1))
+        bd = (np.abs(x) > .82) | (y > .9) | (y < -.86)
+        crown = (np.abs(x) < .45) & (y > .05) & (y < .3) | ((np.abs(x) < .45) & (y >= .3) & (y < .55) & ((np.floor((x + .45) / .3) % 2) == 0))
+        heart = (x * x + (y + .35 - np.abs(x) * .6) ** 2 < .1)
+        alb = np.where(bd[:, None], Bd[None], alb)
+        alb = np.where((crown | heart)[:, None], E[None], alb)
+        return (alb,)
+    return f

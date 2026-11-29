@@ -291,128 +291,149 @@ def malrun(t, w):
     return s
 
 
-# ====================== 로망의 방 ======================
+# ====================== 로망의 방 (공주방) ======================
 def roman(t, w):
     e = env(t, w)
     e['amb'] = max(e['amb'], .86) * (1.0 if t != 'night' else .95)
     s = Scene(320, 180)
-    s.palette = make_palette([(70, 44, 60), (120, 70, 96), (236, 160, 180)], keys='pk lp pp ro du wi cr cr2 sa mi gr lg bg2 mo'.split(), md=105, shades=True)
-    s.camera((0, 3.0, 8.6), (0, 2.75, -8), fov=48)
+    s.palette = make_palette([(150, 70, 100), (196, 110, 140), (232, 150, 170), (120, 60, 90)], keys='pk lp ro du wi cr cr2 sa mi gr lg bg2 mo'.split(), md=105, shades=True)
+    s.camera((0, 3.0, 8.6), (0, 2.85, -8), fov=48)
     s.lstep, s.bandd = .12, .6
-    s.ink = (120, 60, 90); s.olL = (.55, 1.25); s.olk = .78
-    s.sky = e['sky']; s.skyglow = True; s.skyk = 1.2
+    s.olA, s.olB, s.olS = .55, .2, 1.4
+    s.sky = e['sky']; s.skyglow = True; s.skyk = 1.0
     s.mats.update({
-        'back': stripes('pp', mixc('lp', 'pp', .25), .42, 0),
-        'side': stripes('pp', mixc('lp', 'pp', .25), .42, 2),
-        'floor': checker('pp', mixc('lp', 'pk', .2), 1.1, .16), 'mint': solid('mi', .02, 4),
-        'ceil': solid(mixc('pp', 'cr', .3), .01),
-        'wains': panels('pp', mixc('pk', 'lp', .3)), 'mold': solid('pp', .03), 'gold': solid(mixc('sa', 'cr', .45), .1, 6),
-        'curt': stripes(mixc('pk', 'lp', .3), 'lp', .2, 0), 'sheer': solid(mixc('pp', 'lp', .4), .05), 'val': solid('pk', .08, 4),
-        'white': solid('pp', .01), 'cream': solid(mixc('cr2', 'pp', .5), .01), 'pink': solid('pk', .02, 4), 'rose': solid('ro', .02, 4), 'lpink': solid('lp', .02, 4),
-        'mirror': emit(mixc('mi', 'pp', .5), .5), 'key': stripes('pp', mixc('pp', 'du', .25), .12, 0), 'piano': solid(mixc('pp', 'lp', .3), .05),
-        'flame': emit('cr', 2.6), 'wax': solid('pp', .03), 'crys': emit('mi', .6, alb='pp'),
-        'rug': rings(['ro', 'pk', 'cr2', 'pk', mixc('mi', 'pp', .3), 'pp'], 1.0),
-        'cake': stripes('pp', 'pk', .12, 1), 'berry': solid('wi', .05), 'leaf': solid('gr', .2, 6, c2='lg'),
+        'back': damask(mixc('lp', 'pk', .15), mixc('pk', 'lp', .45), .62), 'side': damask(mixc('lp', 'pk', .2), mixc('pk', 'lp', .4), .62),
+        'floor': checker(mixc('lp', 'cr2', .25), mixc('pk', 'lp', .45), 1.1, .26),
+        'ceil': coffer(mixc('lp', 'cr2', .3), mixc('lp', 'pk', .3), mixc('sa', 'cr', .5), 1.15),
+        'wains': panels(mixc('pk', 'lp', .4), mixc('sa', 'cr', .45)), 'mold': solid(mixc('cr2', 'lp', .4), .02), 'gold': solid(mixc('sa', 'cr', .3), .1, 6),
+        'curt': stripes(mixc('pk', 'lp', .3), mixc('lp', 'cr2', .3), .2, 0), 'sheer': solid(mixc('lp', 'cr2', .4), .03), 'val': solid('pk', .05, 4),
+        'cream': solid(mixc('cr2', 'lp', .5), .02), 'pink': solid('pk', .03, 4), 'rose': solid('ro', .04, 4), 'lpink': solid('lp', .03, 4), 'wine': solid(mixc('wi', 'ro', .4), .04, 4),
+        'mirror': emit(mixc('mi', 'lp', .5), .45), 'key': stripes(mixc('cr2', 'lp', .3), mixc('du', 'wi', .3), .12, 0), 'piano': solid(mixc('pk', 'lp', .35), .03),
+        'flame': emit('cr', 2.4), 'wax': solid(mixc('cr2', 'lp', .4), .02), 'crys': emit('mi', .5, alb='lp'),
+        'rug': rings(['wi', 'ro', 'pk', mixc('ro', 'pk', .4), 'pk', 'lp'], 1.0),
+        'cake': stripes(mixc('cr2', 'lp', .4), 'pk', .12, 1), 'berry': solid('wi', .05), 'leaf': solid('gr', .2, 6, c2='lg'),
         'rosef': solid('pk', .15, 9, c2='ro'), 'rosef2': solid('lp', .15, 9, c2='pk'), 'tulip': solid('ro', .1, 5), 'tulipy': solid('cr', .1, 5), 'stem': solid('gr', 0),
-        'bear': solid(mixc('cr2', 'pk', .3), .1, 6), 'blanket': stripes('pk', 'lp', .3, 2), 'nose': solid('wi', 0), 'cup': solid('pp', .03),
-        'bal': solid('pp', .03), 'frame': solid(mixc('sa', 'cr', .45), .06), 'paint': solid(mixc('mi', 'pp', .3), .2, 2, c2='lp'),
+        'blanket': damask(mixc('ro', 'pk', .4), mixc('pk', 'lp', .3), .35), 'cup': solid(mixc('cr2', 'lp', .3), .02),
+        'bal': solid(mixc('cr2', 'lp', .4), .02), 'tap': banner(mixc('ro', 'pk', .3), mixc('sa', 'cr', .45), mixc('sa', 'cr', .45)),
+        'col': solid(mixc('lp', 'cr2', .35), .03), 'wood': solid(mixc('du', 'sa', .3), .1, 5),
     })
-    wx0, wx1, wy0, wy1 = -2.4, 2.4, 0.0, 5.0
+    wx0, wx1, wy0, wy1 = -2.2, 2.2, 0.0, 5.0
     shell(s, 'back', 'side', 'floor', 'ceil', (wx0, wx1, wy0, wy1))
     outside(s, 'r', t, w)
-    # 아치 꼭대기 (반원) + 창살
     g = s.prims[0].oid
-    for k in range(11):
-        a = math.pi * (k + .5) / 11
-        B(s, 'back', (math.cos(a) * 3.4, wy1 - 2.4 + math.sin(a) * 3.4, RZ0 - .4), (.7, 1.0, .4), R=rot('z', a - math.pi / 2), oid=g, noline=True)
+    # 뾰족 아치 + 장식 창살 (원형 트레이서리)
+    for sg in (-1, 1): B(s, 'back', (sg * 1.25, wy1 + .1, RZ0 - .4), (1.35, .85, .4), R=rot('z', -sg * .55), oid=g, noline=True)
+    g2 = s.group()
+    s.add('tor', 'gold', (0, 3.9, RZ0 - .25), R=rot('x', math.pi / 2), RR=.75, r=.07, oid=g2)
+    for sg in (-1, 1): s.add('tor', 'gold', (sg * 1.1, 3.1, RZ0 - .25), R=rot('x', math.pi / 2), RR=.45, r=.05, oid=g2)
+    B(s, 'gold', (0, 1.6, RZ0 - .25), (.05, 1.6, .05), oid=g2)
+    for x in (wx0 - .14, wx1 + .14): B(s, 'col', (x, 2.8, RZ0 + .02), (.18, 2.8, .2))
+    # 발코니
     g = s.group()
-    for x in (-.8, .8): B(s, 'mold', (x, wy1 / 2, RZ0 - .3), (.06, wy1 / 2 + .6, .06), oid=g)
-    B(s, 'mold', (0, 3.4, RZ0 - .3), (2.4, .06, .06), oid=g)
-    for x in (wx0 - .14, wx1 + .14): B(s, 'mold', (x, 2.8, RZ0 + .02), (.18, 2.8, .2))
-    # 바깥 발코니 난간
-    g = s.group()
-    B(s, 'bal', (0, 1.3, RZ0 - 2.6), (3.2, .1, .14), oid=g)
-    for k in range(-10, 11): s.add('cyl', 'bal', (k * .3, 0, RZ0 - 2.6), r=.07, hgt=1.25, oid=g)
-    B(s, 'bal', (0, -.05, RZ0 - 1.6), (3.3, .05, 1.2), noline=True)
-    # 커튼 (주름 + 묶은 끈 + 얇은 커튼)
+    B(s, 'bal', (0, 1.3, RZ0 - 2.6), (3.0, .1, .14), oid=g)
+    for k in range(-9, 10): s.add('cyl', 'bal', (k * .3, 0, RZ0 - 2.6), r=.07, hgt=1.25, oid=g)
+    B(s, 'bal', (0, -.05, RZ0 - 1.6), (3.1, .05, 1.2), noline=True)
+    # 꽃 덩굴 (창 아치를 따라)
+    for k in range(30):
+        a = math.pi * k / 29
+        x = math.cos(a) * 2.7; y = 4.0 + math.sin(a) * 1.9
+        s.add('ell', 'rosef' if k % 3 else 'leaf', (x, y, RZ0 + .35), rad=(.18, .16, .12))
+    for sg in (-1, 1):
+        for k in range(10): s.add('ell', 'rosef2' if k % 2 else 'leaf', (sg * (2.7 + (k % 2) * .1), 4.0 - k * .32, RZ0 + .38), rad=(.16, .15, .1))
+    # 기둥 + 태피스트리
+    for x in (-4.6, 4.6):
+        s.add('cyl', 'col', (x, 0, RZ0 + .45), r=.32, hgt=RY - .5); s.add('box', 'gold', (x, RY - .55, RZ0 + .45), h=(.45, .15, .45))
+        s.add('box', 'gold', (x, .15, RZ0 + .45), h=(.42, .15, .42))
+    for x in (-5.85, 5.85):
+        B(s, 'gold', (x, 5.25, RZ0 + .2), (.7, .04, .06))
+        B(s, 'tap', (x, 3.65, RZ0 + .15), (.6, 1.5, .03))
+    # 커튼 (얇은 커튼 + 분홍 휘장)
     for sg in (-1, 1):
         g = s.group()
-        for k in range(7):
+        for k in range(6):
             x = sg * (wx1 + .15 + k * .2)
-            s.add('cyl', 'pink' if k % 2 else 'curt', (x, 0, RZ0 + .5 + (k % 2) * .08), r=.15, hgt=RY - .5, oid=g)
-        s.add('ell', 'gold', (sg * (wx1 + .75), 2.3, RZ0 + .75), rad=(.8, .1, .2))
-        s.add('ell', 'rose', (sg * (wx1 + .2), 2.3, RZ0 + .8), rad=(.15, .15, .1))
-        for k in range(3): s.add('cyl', 'sheer', (sg * (wx1 - .15 - k * .18), 0, RZ0 + .3), r=.1, hgt=RY - .5, noline=True)
-    for k in range(-8, 9): s.add('ell', 'val', (k * .55, RY - .7, RZ0 + .75), rad=(.32, .26, .16))
-    B(s, 'gold', (0, RY - .45, RZ0 + .7), (4.8, .06, .08))
-    # 징두리 + 몰딩 + 걸개 그림
-    B(s, 'wains', (-(RX - wx1) / 2 - wx1, 1.0, RZ0 + .05), ((RX - wx1) / 2, 1.0, .08), noline=True)
-    B(s, 'wains', ((RX + wx1) / 2, 1.0, RZ0 + .05), ((RX - wx1) / 2, 1.0, .08), noline=True)
-    for sg in (-1, 1): B(s, 'wains', (sg * (RX - .05), 1.0, (RZ0 + RZ1) / 2), (.08, 1.0, (RZ1 - RZ0) / 2), noline=True)
-    B(s, 'mold', (0, 2.05, RZ0 + .12), (RX, .07, .12)); B(s, 'gold', (0, RY - .12, RZ0 + .15), (RX, .14, .16))
+            s.add('cyl', 'pink' if k % 2 else 'curt', (x, 0, RZ0 + .55 + (k % 2) * .08), r=.15, hgt=RY - .5, oid=g)
+        s.add('ell', 'gold', (sg * (wx1 + .7), 2.3, RZ0 + .8), rad=(.75, .1, .2))
+        for k in range(3): s.add('cyl', 'sheer', (sg * (wx1 - .1 - k * .2), 0, RZ0 + .35), r=.1, hgt=RY - .5, noline=True)
+    for k in range(-8, 9): s.add('ell', 'val', (k * .55, RY - .75, RZ0 + .8), rad=(.32, .26, .16))
+    B(s, 'gold', (0, RY - .5, RZ0 + .75), (4.8, .06, .08))
+    # 징두리 + 몰딩
+    B(s, 'wains', (-(RX + wx1) / 2, .9, RZ0 + .05), ((RX - wx1) / 2, .9, .08), noline=True)
+    B(s, 'wains', ((RX + wx1) / 2, .9, RZ0 + .05), ((RX - wx1) / 2, .9, .08), noline=True)
+    for sg in (-1, 1): B(s, 'wains', (sg * (RX - .05), .9, (RZ0 + RZ1) / 2), (.08, .9, (RZ1 - RZ0) / 2), noline=True)
+    B(s, 'gold', (0, 1.85, RZ0 + .12), (RX, .06, .12)); B(s, 'gold', (0, RY - .12, RZ0 + .15), (RX, .14, .16))
     for sg in (-1, 1):
-        B(s, 'mold', (sg * (RX - .12), 2.05, (RZ0 + RZ1) / 2), (.12, .07, (RZ1 - RZ0) / 2))
+        B(s, 'gold', (sg * (RX - .12), 1.85, (RZ0 + RZ1) / 2), (.12, .06, (RZ1 - RZ0) / 2))
         B(s, 'gold', (sg * (RX - .15), RY - .12, (RZ0 + RZ1) / 2), (.16, .14, (RZ1 - RZ0) / 2))
-    for x in (-5.0, 5.0):
-        B(s, 'frame', (x, 4.0, RZ0 + .1), (.9, 1.1, .08)); B(s, 'paint', (x, 4.0, RZ0 + .18), (.75, .95, .03), noline=True)
-    # 샹들리에
+    # 천장 메달리온 + 샹들리에 (2단)
+    s.add('cyl', 'gold', (0, RY - .02, -2.2), r=1.6, hgt=.02, noline=True); s.add('tor', 'gold', (0, RY - .05, -2.2), RR=1.6, r=.08)
+    s.add('tor', 'gold', (0, RY - .05, -2.2), RR=1.0, r=.05)
     s.add('cyl', 'gold', (0, RY - 1.0, -2.2), r=.03, hgt=1.0)
     g = s.group()
-    s.add('tor', 'gold', (0, RY - 1.5, -2.2), RR=1.0, r=.07, oid=g); s.add('ell', 'gold', (0, RY - 1.45, -2.2), rad=(.25, .35, .25), oid=g)
-    for k in range(8):
-        a = k * math.pi / 4; x, z = math.cos(a), -2.2 + math.sin(a)
-        s.add('cyl', 'wax', (x, RY - 1.48, z), r=.05, hgt=.3)
-        s.add('ell', 'flame', (x, RY - 1.08, z), rad=(.04, .08, .01), cast=False, noline=True)
-        s.add('ell', 'crys', (math.cos(a + .4) * .8, RY - 1.75, -2.2 + math.sin(a + .4) * .8), rad=(.05, .09, .05), cast=False)
-    s.lights.append(dict(type='pt', pos=np.array([0, RY - 1.2, -2.2]), col=C('cr'), range=10, k=.9 * (.3 + .7 * e['lamp']), shadow=False))
-    # 캐노피 침대 (왼쪽, 머리를 왼쪽 벽에)
-    bx, bz = -4.6, -2.2
+    for lv, (y, R0, nn) in enumerate([(RY - 1.5, 1.1, 10), (RY - 1.15, .6, 6)]):
+        s.add('tor', 'gold', (0, y, -2.2), RR=R0, r=.06, oid=g)
+        for k in range(nn):
+            a = k * 2 * math.pi / nn; x, z = math.cos(a) * R0, -2.2 + math.sin(a) * R0
+            s.add('cyl', 'wax', (x, y + .02, z), r=.045, hgt=.26)
+            s.add('ell', 'flame', (x, y + .36, z), rad=(.035, .075, .035), cast=False, noline=True)
+            s.add('ell', 'crys', (math.cos(a + .3) * (R0 - .1), y - .25, -2.2 + math.sin(a + .3) * (R0 - .1)), rad=(.045, .09, .045), cast=False)
+    s.add('ell', 'gold', (0, RY - 1.45, -2.2), rad=(.25, .4, .25), oid=g)
+    s.lights.append(dict(type='pt', pos=np.array([0, RY - 1.2, -2.2]), col=C('cr'), range=10, k=.85 * (.35 + .65 * e['lamp']), shadow=False))
+    # 캐노피 침대 (왼쪽)
+    bx, bz = -4.6, -2.0
     g = s.group()
     for dx in (-1.9, 1.9):
-        for dz in (-1.4, 1.4): s.add('cyl', 'gold', (bx + dx, 0, bz + dz), r=.09, hgt=5.0, oid=g, tag='bed')
-    B(s, 'pink', (bx, 5.1, bz), (2.1, .16, 1.6), oid=g, tag='bed')
-    for k in range(11): s.add('ell', 'pink', (bx - 2.0 + k * .4, 4.85, bz + 1.6), rad=(.24, .24, .1), tag='bed')
+        for dz in (-1.4, 1.4): s.add('cyl', 'gold', (bx + dx, 0, bz + dz), r=.1, hgt=5.0, oid=g, tag='bed')
+    B(s, 'wine', (bx, 5.1, bz), (2.15, .18, 1.65), oid=g, tag='bed')
+    s.add('ell', 'gold', (bx - 1.95, 5.6, bz), rad=(.2, .5, .5), tag='bed')
+    for k in range(11): s.add('ell', 'pink', (bx - 2.0 + k * .4, 4.85, bz + 1.65), rad=(.24, .24, .1), tag='bed')
     for sg in (-1, 1):
-        for k in range(3): s.add('cyl', 'sheer' if k % 2 else 'curt', (bx + 1.95 - k * .15, .2, bz + sg * 1.45), r=.12, hgt=4.8, tag='bed')
-    B(s, 'cream', (bx, .55, bz), (1.85, .3, 1.35), tag='bed')
-    B(s, 'blanket', (bx + .4, .92, bz), (1.5, .14, 1.38), tag='bed')
-    for dz in (-.6, .6): s.add('ell', 'white', (bx - 1.4, 1.15, bz + dz), rad=(.3, .28, .55), tag='bed')
-    s.add('ell', 'pink', (bx - 1.1, 1.15, bz), rad=(.25, .22, .35), tag='bed')
-    B(s, 'pink', (bx - 1.95, 1.8, bz), (.1, 1.2, 1.3), tag='bed')
-    B(s, 'pink', (bx + 2.6, .45, bz), (.35, .2, .9), tag='bed')
-    for dz in (-.7, .7): s.add('cyl', 'gold', (bx + 2.6, 0, bz + dz), r=.06, hgt=.3)
+        for k in range(4): s.add('cyl', 'sheer' if k % 2 else 'curt', (bx + 1.95 - k * .14, .3, bz + sg * 1.5), r=.12, hgt=4.7, tag='bed')
+        s.add('ell', 'gold', (bx + 1.9, 2.4, bz + sg * 1.5), rad=(.3, .08, .2))
+    B(s, 'lpink', (bx, .55, bz), (1.85, .3, 1.35), tag='bed')
+    B(s, 'blanket', (bx + .4, .92, bz), (1.5, .14, 1.4), tag='bed')
+    for dz in (-.6, .6): s.add('ell', 'lpink', (bx - 1.4, 1.15, bz + dz), rad=(.3, .28, .55), tag='bed')
+    s.add('ell', 'rose', (bx - 1.1, 1.15, bz), rad=(.25, .22, .35), tag='bed')
+    B(s, 'wood', (bx - 1.95, 1.9, bz), (.1, 1.3, 1.4), tag='bed'); s.add('ell', 'gold', (bx - 1.92, 3.2, bz), rad=(.12, .35, .7), tag='bed')
+    B(s, 'pink', (bx + 2.7, .5, bz), (.38, .22, .95), tag='bed')
+    for dz in (-.75, .75): s.add('cyl', 'gold', (bx + 2.7, 0, bz + dz), r=.06, hgt=.3)
     # 피아노 (왼쪽 뒤)
-    px_, pz = -4.2, -6.6
+    px_, pz = -4.4, -6.6
     g = s.group()
-    B(s, 'piano', (px_, 1.35, pz), (1.6, .3, .7), oid=g, tag='piano')
-    B(s, 'piano', (px_ - .7, 2.15, pz - .25), (.9, .06, .5), R=rot('z', .5), oid=g, tag='piano')
-    B(s, 'key', (px_, 1.5, pz + .8), (1.4, .06, .14), tag='piano')
-    for dx in (-1.3, 1.3): s.add('cyl', 'gold', (px_ + dx, 0, pz + .4), r=.08, hgt=1.05, oid=g)
-    s.add('cyl', 'pink', (px_ + .9, 1.65, pz - .2), r=.15, hgt=.25, tag='piano')
+    B(s, 'piano', (px_, 1.35, pz), (1.5, .3, .7), oid=g, tag='piano')
+    B(s, 'piano', (px_ - .7, 2.15, pz - .25), (.85, .06, .5), R=rot('z', .5), oid=g, tag='piano')
+    B(s, 'key', (px_, 1.5, pz + .8), (1.3, .06, .14), tag='piano')
+    for dx in (-1.2, 1.2): s.add('cyl', 'gold', (px_ + dx, 0, pz + .4), r=.08, hgt=1.05, oid=g)
+    for k in range(3):
+        s.add('cyl', 'wax', (px_ + .4 + k * .25, 1.65, pz - .3), r=.04, hgt=.35 + k * .08); s.add('ell', 'flame', (px_ + .4 + k * .25, 2.07 + k * .08, pz - .3), rad=(.03, .07, .03), cast=False, noline=True)
+    s.lights.append(dict(type='pt', pos=np.array([px_ + .6, 2.3, pz + .3]), col=C('cr'), range=3.5, k=.8 * (.4 + .6 * e['lamp']), shadow=False))
     # 옷장 (오른쪽 벽 뒤)
     g = s.group()
     wxx, wzz = RX - .7, -5.9
-    B(s, 'white', (wxx, 2.5, wzz), (.65, 2.5, 1.4), oid=g, tag='wardrobe')
+    B(s, 'pink', (wxx, 2.5, wzz), (.65, 2.5, 1.4), oid=g, tag='wardrobe')
     B(s, 'gold', (wxx - .05, 5.05, wzz), (.75, .12, 1.55), oid=g, tag='wardrobe')
-    s.add('ell', 'pink', (wxx - .3, 5.35, wzz), rad=(.2, .32, .5), tag='wardrobe')
+    s.add('ell', 'gold', (wxx - .3, 5.4, wzz), rad=(.15, .35, .6), tag='wardrobe')
     for dz in (-.68, .68):
         B(s, 'lpink', (wxx - .67, 2.8, wzz + dz), (.03, 1.6, .55), tag='wardrobe')
-        B(s, 'cream', (wxx - .69, 2.8, wzz + dz), (.02, 1.35, .44), tag='wardrobe')
+        B(s, 'mirror', (wxx - .69, 3.2, wzz + dz), (.02, .8, .3), tag='wardrobe')
     for dz in (-.12, .12): s.add('ell', 'gold', (wxx - .74, 2.6, wzz + dz), rad=(.05, .08, .05))
     # 화장대 + 거울 (오른쪽 벽 가운데)
     g = s.group()
     s.add('ell', 'gold', (RX - .1, 3.8, -2.4), rad=(.12, 1.2, .82), oid=g, tag='mirror')
     s.add('ell', 'mirror', (RX - .18, 3.8, -2.4), rad=(.08, 1.04, .68), oid=g, tag='mirror')
-    s.add('ell', 'pink', (RX - .15, 5.1, -2.4), rad=(.1, .22, .25), tag='mirror')
+    s.add('ell', 'rose', (RX - .15, 5.1, -2.4), rad=(.1, .22, .25), tag='mirror')
     g = s.group()
-    B(s, 'white', (RX - .6, 1.4, -2.4), (.55, .1, 1.3), oid=g, tag='mirror'); B(s, 'mint', (RX - .6, 1.0, -2.4), (.5, .3, 1.2), oid=g, tag='mirror')
+    B(s, 'lpink', (RX - .6, 1.4, -2.4), (.55, .1, 1.3), oid=g, tag='mirror'); B(s, 'pink', (RX - .6, 1.0, -2.4), (.5, .3, 1.2), oid=g, tag='mirror')
     for dz in (-1.1, 1.1): s.add('cyl', 'gold', (RX - .95, 0, -2.4 + dz), r=.06, hgt=.7, oid=g)
     s.add('cyl', 'pink', (RX - .75, 1.5, -2.9), r=.1, hgt=.32, tag='mirror'); s.add('ell', 'gold', (RX - .7, 1.62, -1.9), rad=(.18, .12, .18), tag='mirror')
-    s.add('cyl', 'pink', (RX - 1.8, 0, -2.4), r=.45, hgt=.7); s.add('ell', 'lpink', (RX - 1.8, .72, -2.4), rad=(.45, .12, .45))
-    # 장미 · 튤립 화병 (창 양옆)
+    for dz in (-3.4, -1.4):
+        s.add('cyl', 'gold', (RX - .55, 1.5, dz), r=.04, hgt=.5); s.add('ell', 'flame', (RX - .55, 2.12, dz), rad=(.04, .08, .04), cast=False, noline=True)
+    s.lights.append(dict(type='pt', pos=np.array([RX - 1.0, 2.3, -2.4]), col=C('cr'), range=4, k=.8 * (.4 + .6 * e['lamp']), shadow=False))
+    s.add('cyl', 'rose', (RX - 1.8, 0, -2.4), r=.45, hgt=.7); s.add('ell', 'pink', (RX - 1.8, .72, -2.4), rad=(.45, .12, .45))
+    # 장미 · 튤립 화병
     def vase(x, z, kind_, tag=None, sc=1.0):
-        s.add('cyl', 'white', (x, 0, z), r=.3 * sc, hgt=1.4 * sc, tag=tag); s.add('cyl', 'gold', (x, 1.4 * sc, z), r=.45 * sc, hgt=.1, tag=tag)
-        s.add('ell', 'lpink', (x, 1.9 * sc, z), rad=(.3 * sc, .4 * sc, .3 * sc), tag=tag)
+        s.add('cyl', 'lpink', (x, 0, z), r=.3 * sc, hgt=1.4 * sc, tag=tag); s.add('cyl', 'gold', (x, 1.4 * sc, z), r=.45 * sc, hgt=.1, tag=tag)
+        s.add('ell', 'pink', (x, 1.9 * sc, z), rad=(.3 * sc, .4 * sc, .3 * sc), tag=tag)
         if kind_ == 'rose':
             for k, (dx, dy, dz) in enumerate([(-.4, 2.7, 0), (0, 3.0, .1), (.4, 2.75, -.1), (-.2, 2.45, .3), (.25, 2.5, .3), (0, 2.6, -.3), (-.55, 2.4, -.2), (.55, 2.35, .1)]):
                 s.add('ell', 'rosef' if k % 2 else 'rosef2', (x + dx * sc, dy * sc, z + dz * sc), rad=(.21 * sc, .19 * sc, .21 * sc), tag=tag)
@@ -422,39 +443,35 @@ def roman(t, w):
                 hh = (2.4 + (k % 3) * .25) * sc
                 s.add('cyl', 'stem', (x + dx * sc, 2.0 * sc, z + dz * sc), r=.03, hgt=hh - 2.0 * sc)
                 s.add('ell', 'tulip' if k % 2 else 'tulipy' if k == 4 else 'rosef', (x + dx * sc, hh + .12, z + dz * sc), rad=(.13 * sc, .2 * sc, .13 * sc), tag=tag)
-    vase(wx1 + 1.5, RZ0 + .9, 'rose', 'flower'); vase(wx0 - 1.5, RZ0 + .9, 'tulip', 'flower')
-    # 티 테이블 + 찻잔 + 케이크 (오른쪽 앞)
+    vase(wx1 + 1.4, RZ0 + 1.1, 'rose', 'flower'); vase(wx0 - 1.4, RZ0 + 1.1, 'tulip', 'flower')
+    # 티 테이블 + 찻잔 + 케이크 (오른쪽 앞) + 안락의자
     tx, tz = 4.3, 2.0
     g = s.group()
-    s.add('cyl', 'white', (tx, 0, tz), r=.14, hgt=1.3, oid=g, tag='tea'); s.add('cyl', 'pink', (tx, 1.3, tz), r=1.2, hgt=.1, oid=g, tag='tea')
-    s.add('cyl', 'white', (tx, 1.4, tz), r=1.1, hgt=.04, oid=g, tag='tea')
-    s.add('cyl', 'cake', (tx - .3, 1.44, tz - .2), r=.42, hgt=.48, tag='tea'); s.add('cyl', 'white', (tx - .3, 1.92, tz - .2), r=.44, hgt=.06, tag='tea')
+    s.add('cyl', 'gold', (tx, 0, tz), r=.14, hgt=1.3, oid=g, tag='tea'); s.add('cyl', 'rose', (tx, 1.3, tz), r=1.2, hgt=.1, oid=g, tag='tea')
+    s.add('cyl', 'lpink', (tx, 1.4, tz), r=1.1, hgt=.04, oid=g, tag='tea')
+    s.add('cyl', 'cake', (tx - .3, 1.44, tz - .2), r=.42, hgt=.48, tag='tea'); s.add('cyl', 'lpink', (tx - .3, 1.92, tz - .2), r=.44, hgt=.06, tag='tea')
     s.add('ell', 'berry', (tx - .3, 2.07, tz - .2), rad=(.1, .1, .1), tag='tea')
     for dx, dz in ((.5, .45), (.65, -.45), (-.3, .7)):
-        s.add('cyl', 'cream', (tx + dx, 1.44, tz + dz), r=.24, hgt=.03, tag='tea'); s.add('cyl', 'cup', (tx + dx, 1.47, tz + dz), r=.13, hgt=.16, tag='tea')
+        s.add('cyl', 'gold', (tx + dx, 1.44, tz + dz), r=.24, hgt=.03, tag='tea'); s.add('cyl', 'cup', (tx + dx, 1.47, tz + dz), r=.13, hgt=.16, tag='tea')
         s.add('cyl', 'rose', (tx + dx, 1.6, tz + dz), r=.1, hgt=.02, noline=True)
     g2 = s.group()
-    s.add('ell', 'white', (tx + .3, 1.75, tz - .2), rad=(.3, .3, .3), oid=g2, tag='tea'); s.add('ell', 'pink', (tx + .3, 2.08, tz - .2), rad=(.1, .08, .1), oid=g2, tag='tea')
-    for k in range(2):
-        g3 = s.group()
-        s.add('cyl', 'lpink', (tx - 1.6 + k * 3.2, .8, tz + .2), r=.45, hgt=.12, oid=g3); s.add('cyl', 'gold', (tx - 1.6 + k * 3.2, 0, tz + .2), r=.06, hgt=.8, oid=g3)
-    # 러그 + 곰 인형 + 쿠션 + 화분 튤립
+    s.add('ell', 'cup', (tx + .3, 1.75, tz - .2), rad=(.3, .3, .3), oid=g2, tag='tea'); s.add('ell', 'gold', (tx + .3, 2.08, tz - .2), rad=(.1, .08, .1), oid=g2, tag='tea')
+    g3 = s.group()
+    B(s, 'pink', (tx + 1.9, .8, tz - .4), (.7, .2, .7), oid=g3); B(s, 'pink', (tx + 2.5, 1.7, tz - .4), (.15, .8, .7), oid=g3)
+    for sg in (-1, 1): B(s, 'rose', (tx + 1.9, 1.2, tz - .4 + sg * .7), (.7, .2, .1), oid=g3)
+    for dx in (-.55, .55):
+        for dz in (-.55, .55): s.add('cyl', 'gold', (tx + 1.9 + dx, 0, tz - .4 + dz), r=.06, hgt=.6, oid=g3)
+    # 러그 + 쿠션 + 촛대 (앞쪽)
     s.add('ell', 'rug', (0, .01, 2.4), rad=(3.6, .04, 1.9))
-    bx2, bz2 = -4.6, 2.6
-    g = s.group()
-    s.add('ell', 'bear', (bx2, .4, bz2), rad=(.38, .4, .34), oid=g); s.add('ell', 'bear', (bx2, 1.0, bz2), rad=(.3, .28, .28), oid=g)
-    for dx in (-.22, .22): s.add('ell', 'bear', (bx2 + dx, 1.25, bz2), rad=(.1, .1, .08), oid=g)
-    s.add('ell', 'nose', (bx2, .98, bz2 + .28), rad=(.05, .04, .03), oid=g); s.add('ell', 'rose', (bx2, .75, bz2 + .2), rad=(.2, .06, .1))
-    s.add('ell', 'pink', (-3.4, .3, 3.4), rad=(.6, .3, .5)); s.add('ell', 'lpink', (-2.9, .25, 3.9), rad=(.5, .25, .45))
-    vase(5.6, -.8, 'tulip', None, .7)
-    # 빛 (파스텔: 그늘도 밝은 분홍)
-    for px2, pz2 in ((-1.6 - 2.4, RZ0 + .9), (6.0, 3.6)):
-        s.add('cyl', 'white', (px2, 0, pz2), r=.45, hgt=.8); s.add('tor', 'gold', (px2, .8, pz2), RR=.45, r=.06)
-        for k2, (dx, dy, dz, r) in enumerate([(0, 1.5, 0, .55), (-.45, 1.2, .2, .42), (.45, 1.25, -.1, .45), (.1, 1.95, .1, .4), (-.3, 1.8, -.25, .35)]):
-            s.add('ell', 'leaf', (px2 + dx, dy, pz2 + dz), rad=(r, r * .8, r))
-    vol = lights_common(s, e, 0, mixc('pp', 'cr', .3) * 1.08, mixc('pp', 'lp', .3) * 1.0, C('cr'), .025, k=.6)
-    if e['night']: s.amb_up = s.amb_up * .9 + mixc('mi', 'lp', .5) * .15
-    s.render(ao_n=6, ao_r=.8, bloom=(.85, 1.6, 6.0, .28), dither=.05, vol=vol)
+    s.add('ell', 'pink', (-3.4, .3, 3.4), rad=(.6, .3, .5)); s.add('ell', 'rose', (-2.9, .25, 3.9), rad=(.5, .25, .45))
+    for x in (-5.9, ):
+        s.add('cyl', 'gold', (x, 0, 3.2), r=.08, hgt=2.6); s.add('cyl', 'gold', (x, 2.6, 3.2), r=.35, hgt=.05)
+        for k in range(3):
+            s.add('cyl', 'wax', (x - .25 + k * .25, 2.65, 3.2), r=.05, hgt=.4); s.add('ell', 'flame', (x - .25 + k * .25, 3.15, 3.2), rad=(.04, .08, .04), cast=False, noline=True)
+        s.lights.append(dict(type='pt', pos=np.array([x + .4, 3.2, 3.4]), col=C('cr'), range=4, k=.8 * (.4 + .6 * e['lamp']), shadow=False))
+    # 빛 (따뜻한 분홍 노을빛)
+    vol = lights_common(s, e, 0, mixc('lp', 'pk', .25) * 1.08, mixc('pk', 'lp', .4) * 1.0, mixc('cr', 'pk', .3), .03, k=.6)
+    s.render(ao_n=6, ao_r=.8, bloom=(.82, 1.6, 6.0, .32), dither=.05, vol=vol)
     dust(s, C('cr'), 22)
     return s
 
