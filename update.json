@@ -1,8 +1,8 @@
 {
- "version": "4.5.1",
+ "version": "4.6.0",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "집 안 누르는 곳: 네모 테두리 없이 마우스 옆에 이름만",
+ "notes": "둘이 같이 놀기: 빗자루 데이트·손잡기(둘을 끌어 붙이기)·티타임·그림·춤·우산·잠든 모습·타이머 응원·마감 전날·추억 앨범·기념일",
  "date": "2026-11-29",
  "files": [
   {
@@ -2167,8 +2167,8 @@
   },
   {
    "path": "index.html",
-   "size": 639185,
-   "sha256": "8eacd51fd8feefbfab89afeecd1da471c21dc48849c777b851db4689d8d15176"
+   "size": 663838,
+   "sha256": "2d7a13a48fea89752ecd5cf09babae334af52be6e99ca267ea02230db3e62320"
   },
   {
    "path": "js/confetti.js",
