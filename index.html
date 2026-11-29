@@ -2328,6 +2328,24 @@ html body.deskw{display:block!important;padding-top:44px!important;margin:0!impo
 html body.deskw>#wbar{position:fixed!important;top:0!important;left:0!important;right:0!important;width:auto!important;height:34px!important;margin:0!important;transform:none!important;translate:none!important;z-index:9999!important}
 html body.deskw .layout,html body.deskw #view,html body.deskw .page{width:auto!important;max-width:none!important;margin:0!important;transform:none!important;translate:none!important}
 html body.dk-stage .dks{margin:0 8px 8px!important;height:calc(100vh - 52px)!important}
+
+/* v4.4 집 안에서는 날씨가 창문 밖에만 */
+html body .stage.house>.wxl,html body .stage.house .wxl:not(.hwin .wxl){display:none!important}
+html body .stage.house .hwin{overflow:hidden!important}
+/* 로망 방 상호작용 */
+.hnote{position:absolute;font-style:normal;font-size:clamp(12px,3.2cqh,22px);font-weight:700;text-shadow:0 0 0 #fff,1px 1px 0 #fff,-1px -1px 0 #fff;pointer-events:none;z-index:6;opacity:0;animation:hNote 2.6s ease-out forwards}
+@keyframes hNote{0%{opacity:0;transform:translate(0,0) scale(.6)}15%{opacity:1}100%{opacity:0;transform:translate(var(--dx),-90px) scale(1.2)}}
+.chw.hhop{animation:hHop .35s steps(3) 4!important}
+@keyframes hHop{0%,100%{translate:0 0}50%{translate:0 -10%}}
+.chw.hhide{animation:hHide 2.6s steps(13) forwards!important}
+@keyframes hHide{0%{translate:0 0;opacity:1}25%{translate:-60% 0;opacity:0}75%{translate:-60% 0;opacity:0}100%{translate:0 0;opacity:1}}
+.chw.hspin{animation:hSpin 1.2s steps(12)!important}
+@keyframes hSpin{from{transform:rotateY(0)}to{transform:rotateY(360deg)}}
+.chw.hpoint{animation:hPoint .6s steps(4) 2!important}
+@keyframes hPoint{0%,100%{rotate:0deg}50%{rotate:-6deg}}
+.stage.h-r .hroom::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .6s;mix-blend-mode:screen;background:radial-gradient(30% 28% at 50% 24%,rgba(255,236,200,.55),transparent 70%),radial-gradient(60% 50% at 50% 40%,rgba(255,214,230,.25),transparent 70%)}
+.stage.h-r.lit .hroom::after{opacity:1;animation:hlF 2.4s steps(6) infinite}
+.stage.h-r .chw.who-r::after{content:"";position:absolute;left:30%;right:30%;bottom:2%;height:6%;border-radius:50%;background:var(--sc,transparent);opacity:.0;filter:blur(1px)}
 </style>
 </head>
 <body class="glass pix">
@@ -4914,6 +4932,35 @@ if(DWK==='stage')setTimeout(()=>{try{const aT=screen.availTop||0,aL=screen.avail
 
 /* v4.3.1 제목 막대를 늘 body 맨 앞으로 */
 if(DESKW){const fixBar=()=>{const b=document.getElementById('wbar');if(b&&b.parentElement!==document.body)document.body.prepend(b);scrollTo(0,0)};setTimeout(fixBar,100);setTimeout(fixBar,900);addEventListener('resize',fixBar)}
+
+/* v4.4 로망 방: 창문 위치 + 가구 상호작용 더 */
+{const _h=houseHTML;houseHTML=function(k){let h=_h(k);if(k==='r')h=h.replace(/(<i class="hwin" style=")[^"]*/,'$1left:34.5%;top:41.6%;width:31.1%;height:27.3%');return h}}
+HOUSE2.r.spots=[['mirror','거울 보기',[29.4,46.7,8.4,19.4]],['wardrobe','옷 고르기',[67,30.6,12,23]],['piano','피아노 치기',[63.4,54,11.5,14]],['tea','티파티',[79,60.6,16,35]],['flower','꽃 꽂기',[35.5,30,5,11]],['bed','낮잠',[13.4,30,6,26]],
+ ['portrait','초상화 보기',[.5,21.7,7.5,24]],['rack','드레스 고르기',[.5,49.5,11,26]],['shoes','구두 신기',[.5,77,16,22]],['screen','병풍 뒤로',[19.2,56.5,10,38]],['harp','하프 켜기',[75,58.6,5.5,26]],['chand','샹들리에',[42,18.8,16,14]],['globe','지구본 돌리기',[37.5,59,4,6]]];
+{const AC2=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(_){return null}};
+ const tone=(seq,type='triangle',gap=.16,vol=.12)=>{const c=AC2();if(!c||S.prefs.sfx===false)return;let t=c.currentTime+.02;seq.forEach(f=>{if(f){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+gap*2.6);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+gap*2.8)}t+=gap})};
+ const N={C:523,D:587,E:659,F:698,G:784,A:880,B:988,c:1047,d:1175,e:1319,g:1568,a3:440,g3:392};
+ const notes=(x,y,n=7,ch='♪♫✦')=>{const st=document.querySelector('.stage.h-r .hroom');if(!st)return;let h='';for(let i=0;i<n;i++)h+=`<i class="hnote" style="left:${(x+Math.random()*8-4).toFixed(1)}%;top:${(y+Math.random()*6-3).toFixed(1)}%;--dx:${(Math.random()*60-30).toFixed(0)}px;animation-delay:${(i*.14).toFixed(2)}s;color:${['#f58fa6','#8ec3ee','#c9a6f0','#e6b45c'][i%4]}">${ch[i%ch.length]}</i>`;st.insertAdjacentHTML('beforeend',h);setTimeout(()=>st.querySelectorAll('.hnote').forEach((e,i)=>i<n&&e.remove()),3200)};
+ const spin=(cls,ms)=>document.querySelectorAll('.stage.h-r .chw.who-r').forEach(e=>{e.classList.remove(cls);void e.offsetWidth;e.classList.add(cls);setTimeout(()=>e.classList.remove(cls),ms)});
+ const say=s=>playTalk(s.map(x=>[x[0],x.slice(2)]),{},false);
+ const DR=[['분홍','#fdb2bf'],['하늘','#9fd0f2'],['라벤더','#cdb6f0'],['크림','#ffe7b8'],['장미','#f58fa6']];
+ const A={
+  portrait:()=>{say(pick([['r:제 초상화예요. 화가가 제 미모를 반밖에 못 담았대요.','m:…반만으로도 충분히 눈부십니다.#shy'],['m:이 그림, 볼 때마다 다르게 보입니다.','r:당연하죠. 제가 매일 더 예뻐지니까요.#love'],['r:말로, 이 그림이랑 저 중에 누가 더 좋아요?#question','m:…그림은 말대꾸를 안 합니다.#sweat','r:그래서 누가 더 좋냐고요!#angry','m:로망입니다.#shy']]));notes(4,30,5,'✦✧')},
+  rack:()=>{const st=document.querySelector('.stage.h-r');if(!st)return;st.querySelector('.brew')?.remove();st.insertAdjacentHTML('beforeend',`<div class="brew rdress"><b>오늘의 드레스</b><p>로망이 갈아입을 색을 골라 주세요.</p><div class="bings">${DR.map(([n,c],i)=>`<button type="button" class="chip p" data-act="rdpick" data-i="${i}"><i style="display:inline-block;width:12px;height:12px;background:${c};box-shadow:0 0 0 2px #fff"></i>${n}</button>`).join('')}</div><button type="button" class="chip c bx" data-act="brewx">닫기</button></div>`)},
+  shoes:()=>{spin('hhop',1400);tone([N.G,0,N.G,0,N.c],'square',.12,.05);say(pick([['r:또각또각. 이 구두 신으면 키가 말로만큼 커져요.','m:…저는 모자까지 재면 더 큽니다.#sweat'],['r:구두가 스물세 켤레인데 오늘은 이걸로.','m:어제도 그거였습니다.','r:어제 건 핑크, 오늘 건 연핑크예요!#angry'],['m:발 아프면 말씀하세요. 업어 드리겠습니다.','r:…그럼 일부러 아파 볼까요.#love']]))},
+  screen:()=>{spin('hhide',2600);setTimeout(()=>{notes(50,55,8,'✦✧♡');try{sfx('pop')}catch(_){}},2100);say(pick([['r:보지 마세요! 갈아입는 중이에요.','m:…창밖 보고 있겠습니다.#sweat','r:짠! 어때요?#love','m:…말이 안 나옵니다.#shy'],['r:병풍 뒤에서 기다려요. 놀라게 해 줄 테니까.','m:긴장됩니다.','r:두구두구… 짠!#surprise']]))},
+  harp:()=>{tone([N.C,N.E,N.G,N.c,N.e,N.c,N.G,N.E],'triangle',.11,.1);notes(77,62,8);say(pick([['r:하프는 공주의 기본 소양이에요.','m:…개구리들이 춤을 춥니다.'],['m:손끝에서 별이 떨어지는 소리 같습니다.','r:말로, 그거 칭찬 중에 제일 예뻐요.#love'],['r:이 곡 제목은 「말로 바보」예요.#angry','m:…멜로디는 다정한데요.#sweat']]))},
+  chand:()=>{const st=document.querySelector('.stage.h-r');if(!st)return;st.classList.toggle('lit');tone(st.classList.contains('lit')?[N.c,N.e,N.g]:[N.g,N.e,N.c],'sine',.09,.08);say(st.classList.contains('lit')?pick([['r:샹들리에 켜요! 반짝반짝, 저처럼.#love'],['m:불을 켜니 크리스털이 무지개를 뿌립니다.','r:무지개도 제 방이 좋은가 봐요.']]):pick([['r:조금 어둡게. 분위기 있게요.','m:…분위기, 좋습니다.#shy'],['m:불을 끄니 별빛이 보이네요.']]))},
+  globe:()=>{spin('hpoint',1200);say(pick([['r:말로, 여기 가 봤어요? 바다가 분홍색이래요.','m:…다음 휴가는 거기로 하죠.'],['m:지구본을 돌려서 멈춘 곳으로 가 볼까요.','r:멈춘 데가 바다 한가운데예요.#sweat','m:빗자루 타고 가면 됩니다.'],['r:세상은 넓은데 제일 좋은 곳은 여기예요.','m:…로망 옆이요?#shy','r:눈치 늘었네요.#love']]))},
+  piano:null};
+ const _a=act;act=function(el,e){const a=el&&el.dataset&&el.dataset.act;
+  if(a==='hdo'&&document.querySelector('.stage.h-r')){const k=el.dataset.k;
+   if(k==='piano'){tone([N.E,N.D,N.C,N.D,N.E,N.E,N.E,0,N.D,N.D,N.D,0,N.E,N.G,N.G],'triangle',.15,.1);notes(68,58,9)}
+   if(A[k]){try{sfx('pop')}catch(_){}el.classList.remove('used');void el.offsetWidth;el.classList.add('used');try{gainXP('house',4)}catch(_){}A[k]();return}}
+  if(a==='rdpick'){const i=+el.dataset.i,[n,c]=DR[i];document.querySelector('.stage.h-r .rdress')?.remove();spin('hspin',1300);
+   const st=document.querySelector('.stage.h-r .hroom');if(st){st.style.setProperty('--sc',c);notes(56,50,10,'✦✧♡')}tone([N.G,N.c,N.e,N.g],'sine',.1,.09);
+   say(pick([[`r:${n}색 드레스예요! 말로, 어때요?#love`,'m:…오늘 본 것 중에 제일 예쁩니다.#shy'],[`r:${n}색이 제 피부를 살려 줘요.`,'m:로망은 뭘 입어도 살아납니다.',`r:그건 그렇죠.#love`],[`m:${n}색, 잘 어울립니다.`,'r:말로가 골라 준 거니까 더 잘 어울리는 거예요.#shy']]));return}
+  return _a.apply(this,arguments)}}
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
  const it={id:uid(),title:v,date:t.dataset.k,done:false};S.todos.push(it);ui.fresh=it.id;save();island.flash('할 일을 저장했어요');
