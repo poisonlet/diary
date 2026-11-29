@@ -219,7 +219,7 @@ ipcMain.on('note:cmd', (e, d) => {
 ipcMain.on('note:ready', (e, id) => { const n = notes.find(x => x.id === id); if (n) sendData(n); });
 
 /* ---------- 바탕화면 위젯 (먼슬리 · 컷 타이머) ---------- */
-const KINDS = { month: { w: 660, h: 470, mw: 500, mh: 380, title: 'Diary 먼슬리' }, timer: { w: 290, h: 420, mw: 250, mh: 360, title: 'Diary 컷 타이머' }, stage: { w: 460, h: 330, mw: 330, mh: 250, title: '말런 · 로망' } };
+const KINDS = { month: { w: 660, h: 470, mw: 500, mh: 380, title: 'Diary 먼슬리' }, timer: { w: 290, h: 420, mw: 250, mh: 360, title: 'Diary 컷 타이머' }, stage: { w: 720, h: 540, mw: 420, mh: 320, title: '말런 · 로망' } };
 const WDG_FILE = () => path.join(app.getPath('userData'), 'widget.json');
 let wcfg = { month: { open: false, top: false, lock: false, b: null }, timer: { open: false, top: false, lock: false, b: null }, stage: { open: false, top: false, lock: false, b: null } };
 try {

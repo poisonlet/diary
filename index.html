@@ -2054,9 +2054,9 @@ html body.glass.pix .stage.house{background-size:cover!important;background-posi
 .stage.house .hspot.used{animation:hUse .5s steps(5)}
 @keyframes hUse{30%{transform:translateY(-6px) scale(1.08)}}
 html body.glass.pix .stage.house .chw.ch1,html body.glass.pix .stage.house .chw.ch2{position:absolute;bottom:6%;z-index:4}
-html body.glass.pix .stage.house .chw.ch1{left:35%}
-html body.glass.pix .stage.house .chw.ch2{left:53%}
-html body.glass.pix .stage.house .ch1,html body.glass.pix .stage.house .ch2,html body.glass.pix .stage.house .ch2.chw{height:84px!important;margin:0!important}
+html body.glass.pix .stage.house .chw.ch1{left:41%}
+html body.glass.pix .stage.house .chw.ch2{left:56%}
+html body.glass.pix .stage.house .ch1,html body.glass.pix .stage.house .ch2,html body.glass.pix .stage.house .ch2.chw{height:clamp(70px,34cqh,175px)!important;margin:0!important}
 .stage.house .chw .snowman,.stage.house .chw .umbm,.stage.house .chw .umbr,.stage.house .chw .capm1,.stage.house .chw .capm2,.stage.house .chw .capr{display:none}
 .hpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .hpick button{border:0;padding:8px;background:var(--pp);cursor:pointer;display:flex;flex-direction:column;gap:6px;text-align:left;box-shadow:0 0 0 2px var(--du),3px 3px 0 2px rgba(83,79,76,.15)}
@@ -2117,6 +2117,14 @@ body[data-tod=night] .dustfx::before,body[data-tod=night] .dustfx::after,.h-m .d
 body[data-wx=rain] .stage:not(.house) .dustfx,body[data-wx=snow] .stage:not(.house) .dustfx{display:none}
 @keyframes dustUp{from{transform:translate(0,0)}to{transform:translate(-12px,-96px)}}
 body.still .dustfx::before,body.still .dustfx::after{animation:none}
+
+/* v18: 무대 크게 · 캐릭터도 무대에 맞춰 */
+html body.glass.pix .stage{container-type:size}
+html body.glass.pix .stage:not(.house) .ch1{height:clamp(100px,54cqh,240px)!important}
+html body.glass.pix .stage:not(.house) .ch2,html body.glass.pix .stage:not(.house) .ch2.chw{height:clamp(94px,50cqh,224px)!important}
+html body.glass.pix .dcl .hello .stage{min-height:310px}
+html body.glass.pix .dcl .hello{margin-top:0}
+.dks .stage .tb1,.dks .stage .tb2{font-size:12px}
 </style>
 </head>
 <body class="glass pix">
@@ -2474,7 +2482,7 @@ function vDash(){
  const upl=box('','COMING UP','다가오는 날',up.length?`<ul class="list">${up.slice(0,8).map(x=>`<li data-act="gotoday" data-k="${x.k}"><span class="d">${x.k===t?'오늘':md(x.k)}</span><span class="x" style="${x.h||x.p?'color:var(--red)':''}">${x.e?`${esc(x.e.title)}<small>${x.e.time?esc(x.e.time):DOW[P(x.k).getDay()]}</small>`:x.p?`마감 · ${esc(x.p.title)}`:esc(x.h)}</span></li>`).join('')}</ul>`:'<div class="empty">3주 안에 일정이 없어요</div>');
  const[y,m]=ui.month.split('-').map(Number);
  const dt=dashTop(),cut=dt.indexOf('\n <div class="hello">'),ban=dt.slice('<div class="dtop">'.length,cut),hel=dt.slice(cut,dt.length-'</div>'.length);
- return`<div class="page" id="page">${sampleBar()}<div class="dcols"><div class="dcl">${ban}${questHTML(k)}<div class="dsub">${manu}${upl}</div></div><div class="dcr">${hel}${schedHTML(k)}${routHTML(k)}${miniCal(y,m)}</div></div>
+ return`<div class="page" id="page">${sampleBar()}<div class="dcols"><div class="dcl">${ban}${hel}${questHTML(k)}<div class="dsub">${manu}${upl}</div></div><div class="dcr">${schedHTML(k)}${routHTML(k)}${miniCal(y,m)}</div></div>
   <div class="foot"><div class="say"><span class="ko">${esc(S.quotes['say-dash']||'마감은 지나가고, 그림은 남는다.')}</span><u></u></div><div class="barcode"><svg data-bar="DIARY-${t.replace(/-/g,'')}"></svg></div></div></div>`}
 
 /* ===== 먼슬리 (일정 막대) ===== */
@@ -4451,6 +4459,11 @@ houseHTML=function(k){const H=HOUSE2[k];return`<div class="stage house h-${k}"><
  <button type="button" class="hback" data-act="hout">◀ 밖으로</button><span class="hname">${H.name}</span>
  <div class="tb1" id="tb1"></div><div class="tb2" id="tb2"></div>${chibi('m','ch1','data-act="talk" data-k="m" title="말런"')}${chibi('r','ch2','data-act="talk" data-k="r" title="로망"')}<span class="heartfx" id="heartfx"></span></div>`};
 {const _s=stageHTML;stageHTML=function(){const h=_s();return ui.house?h:h.replace('<i class="wxl" aria-hidden="true"></i>','<i class="wxl" aria-hidden="true"></i><i class="dustfx" aria-hidden="true"></i>')}}
+
+
+/* (v3.8) 말런·로망 창을 더 크게 */
+if(DWK==='stage')setTimeout(()=>{try{if(innerWidth<600||innerHeight<430){const w=Math.min(720,screen.availWidth-20),h=Math.min(540,screen.availHeight-20);resizeTo(w,h);
+ const x=Math.min(screenX,screen.availLeft+screen.availWidth-w-10),y=Math.min(screenY,screen.availTop+screen.availHeight-h-10);moveTo(Math.max(screen.availLeft,x),Math.max(screen.availTop,y))}}catch(_){}},400);
 
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';

@@ -63,9 +63,9 @@ function state() { return { stage: { open: true, top: !!cfg.top, lock: !!cfg.loc
 function sendState() { if (win && !win.isDestroyed()) win.webContents.send('wdg:state', state()); if (tray) tray.setContextMenu(menu()); }
 function create() {
   const wa = screen.getPrimaryDisplay().workArea;
-  const b = onScreen(cfg.b) ? cfg.b : { width: 460, height: 330, x: wa.x + wa.width - 484, y: wa.y + wa.height - 354 };
+  const b = onScreen(cfg.b) ? cfg.b : { width: 720, height: 540, x: wa.x + wa.width - 744, y: wa.y + wa.height - 564 };
   win = new BrowserWindow({
-    ...b, minWidth: 330, minHeight: 250, frame: false, title: '말런 · 로망', icon, backgroundColor: '#fff5f8',
+    ...b, minWidth: 420, minHeight: 320, frame: false, title: '말런 · 로망', icon, backgroundColor: '#fff5f8',
     alwaysOnTop: !!cfg.top, resizable: !cfg.lock, movable: !cfg.lock, maximizable: false, fullscreenable: false, show: false,
     webPreferences: { contextIsolation: true, sandbox: true, spellcheck: false, preload: path.join(__dirname, 'preload.js') }
   });
