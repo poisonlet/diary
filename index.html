@@ -2165,6 +2165,13 @@ body[data-wx=snow]{--wb:1.02;--ws:.9}
 
 /* v3.9.2 캐릭터 밝기 = 주변 그림 밝기 */
 html body :is(.stage,.fscene,.gstage) .chw>img:not(.emo):not(.blush){filter:brightness(var(--cb,1)) saturate(var(--cs,1))!important;transition:filter .6s}
+
+/* v3.9.4 배경 전체 보이기 · 앞 땅 없애기 */
+html body.glass.pix .stage:not(.house),html body.glass.pix .fscene,html body.glass.pix .gstage{background-size:100% 100%!important;background-position:center!important}
+html body.glass.pix .stage,html body.glass.pix .fscene,html body.glass.pix .gstage{aspect-ratio:16/9;height:auto!important;min-height:0!important}
+html body.glass.pix.dk-stage .dks .stage{aspect-ratio:auto;flex:1;height:auto!important}
+html body.glass.pix .stage .ground{display:none!important}
+html body.glass.pix .stage.house .hroom{left:0!important;transform:none!important;width:100%!important;height:100%!important}
 </style>
 </head>
 <body class="glass pix">
