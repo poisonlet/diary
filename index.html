@@ -2346,6 +2346,22 @@ html body .stage.house .hwin{overflow:hidden!important}
 .stage.h-r .hroom::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;transition:opacity .6s;mix-blend-mode:screen;background:radial-gradient(30% 28% at 50% 24%,rgba(255,236,200,.55),transparent 70%),radial-gradient(60% 50% at 50% 40%,rgba(255,214,230,.25),transparent 70%)}
 .stage.h-r.lit .hroom::after{opacity:1;animation:hlF 2.4s steps(6) infinite}
 .stage.h-r .chw.who-r::after{content:"";position:absolute;left:30%;right:30%;bottom:2%;height:6%;border-radius:50%;background:var(--sc,transparent);opacity:.0;filter:blur(1px)}
+
+/* v4.5 말런 방 상호작용 */
+.stage.h-m .hnote,.stage.h-m .hbub,.stage.h-m .hfly{position:absolute;font-style:normal;font-size:clamp(11px,3cqh,20px);text-shadow:1px 1px 0 rgba(0,0,0,.35);pointer-events:none;z-index:6;opacity:0;animation:hNote 2.6s ease-out forwards}
+.stage.h-m .hfly{animation:hFly 3s ease-in-out forwards}
+@keyframes hFly{0%{opacity:0;transform:translate(0,0)}20%{opacity:1}50%{transform:translate(var(--dx),30px)}100%{opacity:0;transform:translate(calc(var(--dx) * -1),70px)}}
+.stage.h-m.mfire .hlite::before{animation:hlBrew .3s steps(3) infinite!important}
+.stage.h-m.mfire .hroom::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:screen;background:radial-gradient(22% 26% at 33% 52%,rgba(255,150,90,.5),transparent 70%);animation:flashOk 2.6s steps(10) forwards}
+.stage.h-m.mlamp .hlite::after{animation:hlF .25s steps(3) infinite!important;filter:brightness(1.8)}
+.stage.h-m.mplant .hroom::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:screen;background:radial-gradient(12% 30% at 8% 50%,rgba(170,240,190,.45),transparent 70%);animation:flashOk 2.6s steps(10) forwards}
+.stage.h-m.mdim .hroom::before{content:"";position:absolute;inset:0;pointer-events:none;z-index:1;background:radial-gradient(14% 16% at 40% 40%,transparent,rgba(10,30,26,.0) 30%,rgba(10,30,26,.42) 75%)}
+.chw.mtiny{transform:scale(.62)!important;transform-origin:50% 100%;transition:transform .4s steps(4)}
+.chw.mfloat{animation:mFloat 2.6s ease-in-out infinite!important}
+@keyframes mFloat{0%,100%{translate:0 -6%}50%{translate:0 -16%}}
+html body .stage .chw.mglow>img:not(.emo):not(.blush){filter:brightness(1.25) drop-shadow(0 0 6px rgba(152,240,180,.95)) drop-shadow(0 0 14px rgba(120,230,170,.6))!important}
+.chw.mhic{animation:mHic .7s steps(2) infinite!important}
+@keyframes mHic{0%,70%,100%{translate:0 0}80%{translate:0 -5%}}
 </style>
 </head>
 <body class="glass pix">
@@ -4960,6 +4976,31 @@ HOUSE2.r.spots=[['mirror','거울 보기',[29.4,46.7,8.4,19.4]],['wardrobe','옷
   if(a==='rdpick'){const i=+el.dataset.i,[n,c]=DR[i];document.querySelector('.stage.h-r .rdress')?.remove();spin('hspin',1300);
    const st=document.querySelector('.stage.h-r .hroom');if(st){st.style.setProperty('--sc',c);notes(56,50,10,'✦✧♡')}tone([N.G,N.c,N.e,N.g],'sine',.1,.09);
    say(pick([[`r:${n}색 드레스예요! 말로, 어때요?#love`,'m:…오늘 본 것 중에 제일 예쁩니다.#shy'],[`r:${n}색이 제 피부를 살려 줘요.`,'m:로망은 뭘 입어도 살아납니다.',`r:그건 그렇죠.#love`],[`m:${n}색, 잘 어울립니다.`,'r:말로가 골라 준 거니까 더 잘 어울리는 거예요.#shy']]));return}
+  return _a.apply(this,arguments)}}
+
+/* v4.5 말런 방 상호작용 더 */
+HOUSE2.m.spots=[['books','책 읽기',[9,12,15,50]],['cauldron','물약 끓이기',[28,54,18.4,22]],['moon','창밖 보기',[43.4,32,14,24]],['teapot','차 마시기',[72,55,18,22]],['broom','빗자루 손질',[75.5,28,6,48]],['frog','개굴이 밥 주기',[16,84,12,15.6]],
+ ['fire','불 지피기',[27.4,40,11,12]],['potion','물약 마시기',[62,37.5,13.5,18]],['lantern','랜턴 흔들기',[50.5,13,5.5,14]],['herbs','약초 냄새 맡기',[35.5,20,13,10]],['plant','화분 물 주기',[1,40,8,46]],['candle','촛불',[38.5,36.5,3.2,8]],['crate','상자 열기',[66.3,56,5.2,12]]];
+{const AC2=()=>{try{AC=AC||new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(_){return null}};
+ const tone=(seq,type='triangle',gap=.14,vol=.1)=>{const c=AC2();if(!c||S.prefs.sfx===false)return;let t=c.currentTime+.02;seq.forEach(f=>{if(f){const o=c.createOscillator(),g=c.createGain();o.type=type;o.frequency.value=f;g.gain.setValueAtTime(.0001,t);g.gain.linearRampToValueAtTime(vol,t+.01);g.gain.exponentialRampToValueAtTime(.001,t+gap*2.4);o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+gap*2.6)}t+=gap})};
+ const crackle=(n=14)=>{const c=AC2();if(!c||S.prefs.sfx===false)return;for(let i=0;i<n;i++){const t=c.currentTime+Math.random()*1.2,b=c.createBuffer(1,800,c.sampleRate),d=b.getChannelData(0);for(let j=0;j<800;j++)d[j]=(Math.random()*2-1)*Math.exp(-j/90);const s=c.createBufferSource(),g=c.createGain();s.buffer=b;g.gain.value=.12;s.connect(g);g.connect(c.destination);s.start(t)}};
+ const parts=(x,y,n,ch,cols,cls='hnote')=>{const st=document.querySelector('.stage.h-m .hroom');if(!st)return;let h='';for(let i=0;i<n;i++)h+=`<i class="${cls}" style="left:${(x+Math.random()*10-5).toFixed(1)}%;top:${(y+Math.random()*6-3).toFixed(1)}%;--dx:${(Math.random()*70-35).toFixed(0)}px;animation-delay:${(i*.1).toFixed(2)}s;color:${cols[i%cols.length]}">${ch[i%ch.length]}</i>`;st.insertAdjacentHTML('beforeend',h);setTimeout(()=>st.querySelectorAll('.'+cls).forEach(e=>e.remove()),3400)};
+ const cls=(sel,c,ms)=>document.querySelectorAll(sel).forEach(e=>{e.classList.remove(c);void e.offsetWidth;e.classList.add(c);setTimeout(()=>e.classList.remove(c),ms)});
+ const say=s=>playTalk(s.map(x=>Array.isArray(x)?x:[x[0],x.slice(2)]),{},false);
+ const A={
+  fire:()=>{cls('.stage.h-m','mfire',2600);crackle(18);parts(33,46,9,'✦•✧','#ffb08a #ffd68a #ff8f7a'.split(' '));say(pick([['m:장작 하나 더 넣겠습니다.','r:따뜻해요. 말로 옆이라서 더요.#shy'],['r:말로, 불꽃이 초록색이에요!#surprise','m:가마솥 기운이 옮았나 봅니다. 해롭지 않아요.'],['m:불 앞에서는 손 조심하세요.','r:그럼 말로 손 잡고 있을게요.#love']]))},
+  potion:()=>{const fx=pick(['tiny','float','glow','hic']);
+   if(fx==='tiny'){cls('.stage.h-m .chw.who-r','mtiny',6000);say([['r','말로! 제가… 작아졌어요!#surprise'],['m','줄어드는 물약이었습니다. 금방 돌아옵니다.#sweat'],['r','작은 저도 예쁘죠? …빨리 돌려놔요.#angry']])}
+   if(fx==='float'){cls('.stage.h-m .chw','mfloat',5500);tone([523,659,784,1047],'sine',.12,.08);say([['m','둥실… 떠오르는 물약이네요.'],['r','말로, 손 놓지 마요! 천장에 머리 박아요!#surprise']])}
+   if(fx==='glow'){cls('.stage.h-m .chw.who-m','mglow',6000);parts(42,60,10,'✦✧','#98dd9c #afecc3'.split(' '));say([['r','말로가… 반짝반짝 빛나요.#surprise'],['m','…야광 물약을 마셨나 봅니다.#shy'],['r','밤길에 말로만 따라가면 되겠네요.#love']])}
+   if(fx==='hic'){cls('.stage.h-m .chw.who-m','mhic',4000);for(let i=0;i<5;i++)setTimeout(()=>{tone([300,520],'sine',.05,.07);parts(40,58,3,'○◦','#afecc3 #98dd9c'.split(' '),'hbub')},i*700);say([['m','딸꾹. …딸꾹.#sweat'],['r','딸꾹할 때마다 비눗방울이 나와요! 귀여워.#love']])}},
+  lantern:()=>{cls('.stage.h-m','mlamp',2400);tone([880,0,988],'sine',.1,.06);parts(53,22,10,'•✦','#e9ffa0 #afecc3 #fffcda'.split(' '),'hfly');say(pick([['m:랜턴 속에 반딧불이를 키우고 있습니다.','r:말로는 왜 이렇게 다정한 걸 숨겨요?#shy'],['r:흔들면 별이 쏟아져요!#surprise','m:반딧불이들이 놀란 겁니다. 살살 부탁드려요.#sweat']]))},
+  herbs:()=>{parts(42,26,9,'❦✿❧','#7ec59d #98dd9c #d6a3c8'.split(' '));say(pick([['m:라벤더, 로즈메리, 그리고 개구리풀입니다.','r:마지막 건 처음 들어요.#question','m:제가 지었습니다.'],['r:킁킁. 말로 냄새가 나요.','m:…제가 약초 냄새가 납니까.#sweat','r:좋은 냄새라는 거예요.#love'],['m:말린 약초는 잠이 잘 오게 해 줍니다. 베개에 넣어 드릴까요?','r:말로가 직접 꿰매 주면요.']]))},
+  plant:()=>{cls('.stage.h-m','mplant',2600);parts(7,52,10,'•◦✦','#9fd0f2 #c6e8ff #98dd9c'.split(' '));tone([660,880,990],'sine',.1,.06);say(pick([['m:물을 주면 잎이 반짝입니다. 고맙다는 뜻이에요.','r:식물이랑 대화도 해요?#question','m:…가끔요.#shy'],['r:이 나무 이름 뭐예요?','m:로망입니다.','r:…저요?#shy','m:잘 자라라고 붙였습니다.']]))},
+  candle:()=>{const st=document.querySelector('.stage.h-m');if(!st)return;st.classList.toggle('mdim');tone(st.classList.contains('mdim')?[392,330]:[330,392,523],'sine',.1,.06);say(st.classList.contains('mdim')?pick([['m:촛불을 몇 개 끄겠습니다. 눈이 쉬게.','r:어두우니까 말로 눈만 반짝여요.'],['r:분위기 좋네요… 무서운 얘기 해 줘요.','m:…마감 하루 전 이야기를 해 드리죠.#sweat']]):pick([['m:다시 밝히겠습니다.','r:말로 얼굴 보이니까 좋아요.#love']]))},
+  crate:()=>{parts(69,58,6,'✦?✧','#ffd68a #afecc3'.split(' '));say(pick([['m:오래된 편지들이네요.','r:누구 편지요?#question','m:…로망이 처음 보낸 쪽지입니다. 다 모아 뒀어요.#shy','r:…그런 건 말해 줘야죠.#love'],['r:상자 안에 개구리 인형이 백 개예요!#surprise','m:아흔아홉 개입니다. 하나는 로망 방에 있잖아요.'],['m:예전에 쓰던 빗자루 솔입니다. 버리기 아까워서.','r:말로는 하나도 못 버리죠. 저도 못 버릴 거예요.#love']]))}};
+ const _a=act;act=function(el,e){const a=el&&el.dataset&&el.dataset.act;
+  if(a==='hdo'&&document.querySelector('.stage.h-m')&&A[el.dataset.k]){try{sfx('pop')}catch(_){}el.classList.remove('used');void el.offsetWidth;el.classList.add('used');try{gainXP('house',4)}catch(_){}A[el.dataset.k]();return}
   return _a.apply(this,arguments)}}
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
