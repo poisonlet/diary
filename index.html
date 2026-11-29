@@ -2054,8 +2054,8 @@ html body.glass.pix .stage.house{background-size:cover!important;background-posi
 .stage.house .hspot.used{animation:hUse .5s steps(5)}
 @keyframes hUse{30%{transform:translateY(-6px) scale(1.08)}}
 html body.glass.pix .stage.house .chw.ch1,html body.glass.pix .stage.house .chw.ch2{position:absolute;bottom:6%;z-index:4}
-html body.glass.pix .stage.house .chw.ch1{left:27%}
-html body.glass.pix .stage.house .chw.ch2{left:50%}
+html body.glass.pix .stage.house .chw.ch1{left:35%}
+html body.glass.pix .stage.house .chw.ch2{left:53%}
 html body.glass.pix .stage.house .ch1,html body.glass.pix .stage.house .ch2,html body.glass.pix .stage.house .ch2.chw{height:84px!important;margin:0!important}
 .stage.house .chw .snowman,.stage.house .chw .umbm,.stage.house .chw .umbr,.stage.house .chw .capm1,.stage.house .chw .capm2,.stage.house .chw .capr{display:none}
 .hpick{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -2096,6 +2096,27 @@ html body.glass.pix .stage.house .tb1,html body.glass.pix .stage.house .tb2{top:
 .htool .cacts{position:static;flex-wrap:wrap;gap:4px}
 .htool .cacts button{width:24px;height:24px}.htool .cacts img{width:16px;height:16px}
 .htool .dkbk{margin-left:0}
+
+/* v17: 새 배경 · 방 · 빛먼지 */
+html body.glass.pix .stage:not(.house),html body.glass.pix .fscene,html body.glass.pix .gstage{background-size:cover!important;background-position:center 78%!important}
+html body.glass.pix .stage.house{background:var(--dp)!important;container-type:size;overflow:hidden}
+.stage.house .hroom{position:absolute;left:50%;bottom:0;transform:translateX(-50%);width:max(100cqw,177.78cqh);height:max(100cqh,56.25cqw);background-size:100% 100%;image-rendering:pixelated;z-index:0}
+.hspot2{position:absolute;border:0;background:none;padding:0;cursor:pointer;z-index:2}
+.hspot2::after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 0 2px rgba(255,252,218,.0);transition:box-shadow .15s}
+.hspot2:hover::after,.hspot2:focus-visible::after{box-shadow:inset 0 0 0 2px rgba(255,252,218,.9),0 0 0 2px rgba(150,11,69,.35)}
+.h-m .hspot2:hover::after{box-shadow:inset 0 0 0 2px rgba(175,236,195,.9),0 0 0 2px rgba(19,51,45,.45)}
+.hspot2 span{position:absolute;left:50%;top:-2px;transform:translate(-50%,-100%);white-space:nowrap;font:700 9px 'Galmuri11';color:var(--cr);background:var(--wi);padding:2px 6px;opacity:0;pointer-events:none;transition:opacity .15s;z-index:3}
+.h-m .hspot2 span{background:var(--fo)}
+.hspot2:hover span,.hspot2:focus-visible span{opacity:1}
+.hspot2 .spk{position:absolute;right:-3px;top:-3px;width:9px;height:9px;background:url(img/ui/sparkle.png) -54px 0/36px 9px;image-rendering:pixelated;animation:spr 1.6s steps(4) infinite alternate;pointer-events:none}
+.hspot2.used{animation:hUse .5s steps(5)}
+.dustfx{position:absolute;inset:0;pointer-events:none;z-index:1;overflow:hidden}
+.dustfx::before,.dustfx::after{content:"";position:absolute;left:0;right:0;top:0;bottom:-64px;background:url(img/sky2/dust.png) 0 0/96px 96px;image-rendering:pixelated;opacity:.75;will-change:transform;animation:dustUp 14s linear infinite}
+.dustfx::after{background-position:40px 30px;background-size:128px 128px;opacity:.5;animation-duration:22s}
+body[data-tod=night] .dustfx::before,body[data-tod=night] .dustfx::after,.h-m .dustfx::before,.h-m .dustfx::after{background-image:url(img/sky2/dust-n.png)}
+body[data-wx=rain] .stage:not(.house) .dustfx,body[data-wx=snow] .stage:not(.house) .dustfx{display:none}
+@keyframes dustUp{from{transform:translate(0,0)}to{transform:translate(-12px,-96px)}}
+body.still .dustfx::before,body.still .dustfx::after{animation:none}
 </style>
 </head>
 <body class="glass pix">
@@ -3237,7 +3258,7 @@ function dashTop(){const t=T(),d=P(t),tds=S.todos.filter(x=>x.date===t),tdone=td
  const bar=(lab,ic,v,mx,cls)=>{const n=10,f=mx?Math.min(n,Math.round(v/mx*n)):0;return`<div class="sbar ${cls}"><img src="img/px/${ic}.png" alt=""><span class="sl">${lab}</span><span class="cells">${[...Array(n)].map((_,i)=>`<i class="${i<f?'on':''}"></i>`).join('')}</span><b>${v}/${mx}</b></div>`};
  const st=(n,i)=>`<img class="sst s${i}" src="img/px/${n}.png" alt="">`;
  return`<div class="dtop"><div class="bwrap">${st('crown',1)}${st('rose',2)}${st('frog',3)}${st('bubbles',4)}${st('sparkles',5)}<span class="spx lg" style="top:-14px;left:-12px"></span><span class="spx" style="bottom:-12px;right:-10px;animation-delay:-.4s"></span><span class="spx lg" style="top:30%;right:-16px;animation-delay:-.7s"></span><div class="pban"><img src="img/banner.gif" alt="내 그림 배너" draggable="false"></div></div>
- <div class="hello"><div class="htop"><span class="hdate">${d.getMonth()+1}.${pad(d.getDate())} ${DOWE[d.getDay()]}</span>${xpBarHTML()}</div><div class="htool">${cactsHTML(['broom','frog','wand','bubble','feed','home'])}<span class="grow"></span><button type="button" class="dkbk" data-act="storylist" title="뒷이야기"><img src="img/px/books.png" alt=""></button><button type="button" class="dkbk" data-act="letters" title="주간 편지함"><img src="img/house/scroll.png" alt=""></button>${APP&&APP.trkGet?'<button type="button" class="dkbk" data-act="trkset" title="작업 프로그램 연결"><img src="img/house/mantelpiece-clock.png" alt=""></button>':''}</div>
+ <div class="hello"><div class="htop"><span class="hdate">${d.getMonth()+1}.${pad(d.getDate())} ${DOWE[d.getDay()]}</span>${xpBarHTML()}</div><div class="htool">${cactsHTML(['broom','frog','wand','bubble','feed','home'])}<span class="grow"></span><button type="button" class="dkbk" data-act="storylist" title="뒷이야기"><img src="img/px/books.png" alt=""></button><button type="button" class="dkbk" data-act="letters" title="주간 편지함"><img src="img/house/scroll.png" alt=""></button></div>
  ${stageHTML()}
  <div class="sbars">${bar('할 일','memo',tdone,tds.length,'g')}${bar('루틴','pill',rok,rs.length,'p')}${bar(p&&p.c.goalToday?'오늘 컷':'컷 목표','pencil',cd,cg,'y')}</div>
  <div class="hnext">${nx?`<img src="img/px/alarm-clock.png" alt=""><span>${nx.k===t?'오늘':md(nx.k)} ${esc(nx.e.time||'종일')}</span><b>${esc(nx.e.title)}</b>`:`<img src="img/px/spiral-calendar.png" alt=""><span>다가오는 일정 없음</span>`}${p?`<em>${esc(p.x.title)} ${p.c.dl}</em>`:''}</div></div></div>`}
@@ -3430,7 +3451,7 @@ function wxTagHTML(){const t=todNow(),w=wxNow(),ico={morn:'sun-with-face',noon:'
  return`<button type="button" class="wxtag" data-act="wxtalk" title="날씨 이야기 듣기"><img src="img/px/${w==='rain'?'bubbles':w==='snow'?'sparkles':ico}.png" alt="">${TODN[t]} · ${WXN[w]}</button>`}
 function applySky(){const t=todNow(),w=wxNow(),b=document.body,ch=SKY.t&&(SKY.t!==t||SKY.w!==w);b.dataset.tod=t;b.dataset.wx=w;
  let st=$('#skycss');if(!st){st=document.createElement('style');st.id='skycss';document.head.appendChild(st)}
- st.textContent=`html body.glass.pix .stage:not(.house),html body.glass.pix .fscene{background-image:url(img/sky/oz-${t}-${w}.png)!important}html body.glass.pix .gstage{background-image:url(img/sky/gl-${t}-${w}.png)!important}`;
+ st.textContent=`html body.glass.pix .stage:not(.house),html body.glass.pix .fscene{background-image:url(img/sky2/oz-${t}-${w}.png)!important}html body.glass.pix .gstage{background-image:url(img/sky2/gl-${t}-${w}.png)!important}`;
  document.querySelectorAll('.wxtag').forEach(el=>{const tmp=document.createElement('div');tmp.innerHTML=wxTagHTML();el.replaceWith(tmp.firstChild)});
  const old=SKY;SKY={t,w};if(ch&&old.w!==w){const ae=document.activeElement;if(!(ae&&(ae.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName))))setTimeout(()=>render(),0)}if(ch){island.flash(old.w!==w?(w==='rain'?'비가 오기 시작했어요':w==='snow'?'눈이 내리기 시작했어요':'날이 개었어요'):`${TODN[t]}이 되었어요`);setTimeout(()=>wxTalk(old.w!==w?'w':'t'),600)}}
 const TALKX={
@@ -4304,8 +4325,8 @@ function xpInfoModal(){const x=xpInfo(),d=xpDay(),s=STORY[x.l],tr=S.trk&&S.trk.d
  modal('호감도 올리는 법',`<div class="xpm"><div class="xpm-top"><b>Lv.${x.l}</b><span class="xpbr wide"><i style="width:${x.pct}%"></i></span><small>${x.max?'최고 레벨이에요!':`다음 레벨까지 ${x.need-x.cur}`}</small></div>
   <p class="xpm-p">호감도 레벨이 오를 때마다 <b>뒷이야기</b>가 한 장씩 열려요.${s?` 다음 이야기는 「${esc(s.t)}」예요.`:''}</p>
   <ul class="xpm-l">${Object.keys(XPCAP).map(k=>`<li><span>${XPN[k]}</span><em>${d[k]||0}/${XPCAP[k]}</em></li>`).join('')}</ul>
-  <p class="xpm-p small">숫자는 오늘 받은 호감도 / 하루 최대예요. 매일 밤 12시에 다시 채워져요.${APP&&APP.trkGet?` 오늘 작업 시간: <b>${fmtMin(tr)}</b>`:''}</p></div>
-  <div class="btns"><button type="button" class="btn" data-act="storylist">뒷이야기 보기</button>${APP&&APP.trkGet?'<button type="button" class="btn" data-act="trkset">작업 프로그램 연결</button>':''}<button type="button" class="btn r" data-act="mclose">닫기</button></div>`)}
+  <p class="xpm-p small">숫자는 오늘 받은 호감도 / 하루 최대예요. 매일 밤 12시에 다시 채워져요.</p></div>
+  <div class="btns"><button type="button" class="btn" data-act="storylist">뒷이야기 보기</button><button type="button" class="btn r" data-act="mclose">닫기</button></div>`)}
 function storyListModal(){const l=lvOf(F().xp);modal('말런 · 로망의 뒷이야기',`<div class="gst"><p class="gsth">호감도가 오를 때마다 한 장씩 열려요. <b>지금 Lv.${l}</b></p><ol class="gstl">${STORY.map((s,i)=>i<l?`<li class="on"><button type="button" data-act="story" data-k="${i}"><em>${i+1}장</em><span>${esc(s.t)}</span><img src="img/px/books.png" alt=""></button></li>`:`<li><em>${i+1}장</em><span>호감도 Lv.${i+1}에 열려요</span><img src="img/px/key.png" alt=""></li>`).join('')}</ol></div><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`)}
 /* --- 작업 프로그램 추적 --- */
 const fmtMin=n=>{n=Math.round(n||0);const h=Math.floor(n/60),m=n%60;return h?`${h}시간${m?` ${m}분`:''}`:`${m}분`};
@@ -4314,8 +4335,8 @@ function trkRec(st){if(!st||!st.active)return;const t=T(),k=S.trk||(S.trk={days:
  if(k.sess.length>500)k.sess.splice(0,k.sess.length-500);const ds=Object.keys(k.days).sort();if(ds.length>90)ds.slice(0,ds.length-90).forEach(x=>delete k.days[x]);
  if(k.days[t]%2===0)gainXP('work',1);else save();
  if(k.days[t]%30===0&&$('#tb1')&&!talkBusy)playTalk(pick([[['m',`오늘 ${fmtMin(k.days[t])}째 작업 중이시네요. 잠깐 눈 쉬세요.#shy`]],[['r',`벌써 ${fmtMin(k.days[t])}이에요! 저 다음으로 성실하네요.#joy`]],[['m','물 한 잔 드시고 하시죠.'],['r','어깨도 한 번 돌려요. 이렇게요. 우아하게.#music']]]),{},false)}
-if(APP&&APP.onTrk)APP.onTrk(st=>{window.__trkLast=st;trkRec(st)});
-function trkWeek(mon){const k=S.trk||{days:{},sess:[]},days=[...Array(7)].map((_,i)=>add(mon,i)),mins=days.map(d=>k.days&&k.days[d]||0),tot=mins.reduce((a,b)=>a+b,0),worked=mins.filter(x=>x>0).length;
+/* (v3.7) 작업 프로그램 추적은 없앴어요 */
+let trkWeek=function(mon){const k=S.trk||{days:{},sess:[]},days=[...Array(7)].map((_,i)=>add(mon,i)),mins=days.map(d=>k.days&&k.days[d]||0),tot=mins.reduce((a,b)=>a+b,0),worked=mins.filter(x=>x>0).length;
  const ss=(k.sess||[]).filter(s=>s.d>=mon&&s.d<=days[6]).map(s=>s.len);if(k.cur&&k.cur.d>=mon&&k.cur.d<=days[6]&&k.cur.len>=3)ss.push(k.cur.len);
  const bi=mins.indexOf(Math.max(...mins));return{tot,worked,avg:worked?tot/worked:0,sess:ss.length?ss.reduce((a,b)=>a+b,0)/ss.length:0,maxs:ss.length?Math.max(...ss):0,nsess:ss.length,best:tot?days[bi]:null,bestMin:tot?mins[bi]:0}}
 const TRK_PRE=[['CLIP STUDIO PAINT','CLIPStudioPaint.exe'],['Photoshop','Photoshop.exe'],['PaintTool SAI 2','sai2.exe'],['PaintTool SAI','sai.exe'],['Krita','krita.exe'],['Procreate Dreams(PC 없음)','']].filter(x=>x[1]);
@@ -4351,7 +4372,7 @@ function houseHTML(k){const H=HOUSE[k];return`<div class="stage house h-${k}" st
 function houseModal(){modal('누구 집에 놀러 갈까요?',`<div class="hpick"><button type="button" data-act="hgo" data-k="m"><img src="img/house/room-m.png" alt=""><b>말런의 집</b><small>초록 마녀의 오두막 · 물약, 책, 개굴이</small></button><button type="button" data-act="hgo" data-k="r"><img src="img/house/room-r.png" alt=""><b>로망의 집</b><small>분홍 공주 궁전 · 거울, 피아노, 티파티</small></button></div><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`)}
 function goHouse(k){try{closeModal()}catch(_){}ui.house=k;sfx('page');render();gainXP('house',3);setTimeout(()=>{const p=HTP(k);playTalk(k==='m'?p[1]:p[0],{},false)},500)}
 /* --- 편지: 일요일 밤 10시, 작업 시간 포함 --- */
-function trkLines(t,who){if(!(APP&&APP.trkGet)&&!t.tot)return[];const days=t.worked;
+let trkLines=function(t,who){if(!(APP&&APP.trkGet)&&!t.tot)return[];const days=t.worked;
  if(!t.tot)return who==='m'?['이번 주엔 작업 프로그램 기록이 없었습니다. 푹 쉬셨다면 그걸로 됐습니다.']:['이번 주엔 작업 기록이 없네요. 쉬는 것도 제가 허락할게요. 이번 주만요.'];
  return who==='m'?[`이번 주에는 작업 프로그램으로 ${fmtMin(t.tot)} 작업하셨습니다. 일한 ${days}일 동안 하루 평균 ${fmtMin(t.avg)}입니다.`,t.nsess?`한 번 앉으시면 평균 ${fmtMin(t.sess)} 집중하셨고, 가장 길게는 ${fmtMin(t.maxs)} 쉬지 않고 하셨습니다. ${t.maxs>=120?'그날은 허리를 꼭 펴 주셨으면 했습니다.':'좋은 흐름입니다.'}`:'',t.best?`제일 오래 작업하신 날은 ${DOW[P(t.best).getDay()]}요일(${fmtMin(t.bestMin)})이었습니다.`:'']
  :[`작업 시간 ${fmtMin(t.tot)}! 하루 평균 ${fmtMin(t.avg)}이에요. 흥, 제법이네요.`,t.nsess?`평균 집중 ${fmtMin(t.sess)}… 제 거울 보는 시간보다 길어요. 그건 좀 분하네요.`:'',t.maxs>=90?`${fmtMin(t.maxs)} 내리 앉아 있던 날도 있었죠? 다음엔 중간에 저 한 번 보고 쉬어요.`:''];}
@@ -4369,7 +4390,7 @@ checkLetter=DESKW&&!GIFT?function(){}:function(){const f=F(),now=new Date(),t=T(
 function lettersModal(){const L=F().letters||[];modal('주간 편지함',L.length?`<ul class="gstl">${L.map((l,i)=>`<li class="on"><button type="button" data-act="letter" data-k="${i}"><em>${md(l.week)}~${md(add(l.week,6))}</em><span>${l.trk&&l.trk.tot?`작업 ${fmtMin(l.trk.tot)}`:'말런 · 로망의 편지'}</span><img src="img/px/love-letter.png" onerror="this.src='img/px/books.png'" alt=""></button></li>`).join('')}</ul><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`:`<p class="xpm-p">일요일 밤 10시가 되면 둘이 이번 주 이야기를 담아 편지를 보내요.</p><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`)}
 /* --- 위젯 화면 다시 짜기 --- */
 vDeskStage=function(){const d=P(T());return`<div class="page" id="page"><div class="dks"><div class="dkshd"><span class="hdate">${d.getMonth()+1}.${pad(d.getDate())} ${DOWE[d.getDay()]}</span>${wxTagHTML()}${xpBarHTML()}</div>
- <div class="dktool">${cactsHTML(['broom','frog','wand','bubble','feed','home'])}<span class="grow"></span><button type="button" class="dkbk" data-act="storylist" title="뒷이야기"><img src="img/px/books.png" alt=""></button><button type="button" class="dkbk" data-act="letters" title="주간 편지함"><img src="img/house/scroll.png" alt=""></button>${APP&&APP.trkGet?'<button type="button" class="dkbk" data-act="trkset" title="작업 프로그램 연결"><img src="img/house/mantelpiece-clock.png" alt=""></button>':''}</div>${stageHTML()}</div></div>`};
+ <div class="dktool">${cactsHTML(['broom','frog','wand','bubble','feed','home'])}<span class="grow"></span><button type="button" class="dkbk" data-act="storylist" title="뒷이야기"><img src="img/px/books.png" alt=""></button><button type="button" class="dkbk" data-act="letters" title="주간 편지함"><img src="img/house/scroll.png" alt=""></button></div>${stageHTML()}</div></div>`};
 if(DWK==='stage')vWidget=vDeskStage;
 {const _c=cactsHTML;cactsHTML=function(kinds){let h=_c(kinds.filter(k=>k!=='feed'&&k!=='home'));const ex=[];if(kinds.includes('feed'))ex.push(['feed','img/house/shortcake.png','밥 주기']);if(kinds.includes('home'))ex.push(['home','img/house/door.png','집에 놀러 가기']);
  return ex.length?h.replace(/<\/div>$/,ex.map(([k,i,n])=>`<button type="button" data-act="cact" data-k="${k}" title="${n}" aria-label="${n}" class="ch"><img src="${i}" alt=""></button>`).join('')+'</div>'):h}}
@@ -4391,6 +4412,45 @@ if(DWK==='stage')vWidget=vDeskStage;
  if(a==='trktog'){APP.trkGet().then(c=>{const l=(c.apps||[]).slice(),i=l.findIndex(x=>x.toLowerCase()===el.dataset.e.toLowerCase());if(i>=0)l.splice(i,1);else l.push(el.dataset.e);APP.trkSet({apps:l});setTimeout(trkSetModal,250)});return}
  if(a==='trkaddx'){const v=($('#trkNew')||{}).value||'';const x=v.trim().replace(/^.*[\\/]/,'');if(!/\.exe$/i.test(x)){island.flash('실행 파일 이름(.exe)을 적어 주세요');return}APP.trkGet().then(c=>{const l=(c.apps||[]).slice();if(!l.some(y=>y.toLowerCase()===x.toLowerCase()))l.push(x);APP.trkSet({apps:l});setTimeout(trkSetModal,250)});return}
  return _a(el,e)}}
+
+/* ===== (v3.7) 클립스튜디오 연결·작업 성장 없애기 → 앱과 함께한 시간으로 편지 ===== */
+delete XPCAP.work;delete XPN.work;
+if(APP&&APP.trkSet)try{APP.trkSet({on:false})}catch(_){}
+/* 앱과 함께한 시간: 화면을 보고 있는 1분마다 기록 (메인 창 · 선물 프로그램만) */
+const USE_ON=!DESKW||GIFT;
+function useTick(){if(!USE_ON||document.hidden||!document.hasFocus())return;const t=T(),u=S.use||(S.use={days:{},sess:[],cur:null}),now=Date.now();u.days[t]=(u.days[t]||0)+1;
+ const c=u.cur;if(c&&now-c.last<=3*60e3){c.last=now;c.len++}else{if(c&&c.len>=3)u.sess.push({d:c.d,len:c.len});u.cur={d:t,last:now,len:1}}
+ if(u.sess.length>400)u.sess.splice(0,u.sess.length-400);const ds=Object.keys(u.days).sort();if(ds.length>90)ds.slice(0,ds.length-90).forEach(x=>delete u.days[x]);save()}
+setInterval(useTick,60e3);
+/* 컷 타이머 집중 기록 (완료한 컷의 실제 시간) */
+{const _a=act;act=function(el,e){const a=el&&el.dataset?el.dataset.act:null;
+ if(a==='ctdone'&&S.ctimer){const c=S.ctimer,min=Math.max(1,Math.round(((c.pausedAt||Date.now())-c.start-(c.held||0))/60000));const fo=S.focus||(S.focus=[]);fo.push({d:T(),min});if(fo.length>600)fo.splice(0,fo.length-600)}
+ if(a==='trkset'||a==='trktog'||a==='trkaddx')return;
+ return _a(el,e)}}
+trkWeek=function(mon){const days=[...Array(7)].map((_,i)=>add(mon,i)),u=S.use||{days:{},sess:[]},mins=days.map(d=>u.days&&u.days[d]||0),tot=mins.reduce((a,b)=>a+b,0),worked=mins.filter(x=>x>0).length;
+ const ss=(u.sess||[]).filter(s=>s.d>=mon&&s.d<=days[6]).map(s=>s.len);if(u.cur&&u.cur.d>=mon&&u.cur.d<=days[6]&&u.cur.len>=3)ss.push(u.cur.len);
+ const fc=(S.focus||[]).filter(x=>x.d>=mon&&x.d<=days[6]).map(x=>x.min),bi=mins.indexOf(Math.max(...mins));
+ return{tot,worked,avg:worked?tot/worked:0,sess:ss.length?ss.reduce((a,b)=>a+b,0)/ss.length:0,maxs:ss.length?Math.max(...ss):0,nsess:ss.length,best:tot?days[bi]:null,bestMin:tot?mins[bi]:0,fc:fc.length,fcAvg:fc.length?fc.reduce((a,b)=>a+b,0)/fc.length:0}};
+trkLines=function(t,who){const nm=GIFT?'저희와':'Diary와';const L=[];
+ if(!t.tot&&!t.fc)return who==='m'?['이번 주엔 자주 못 봤습니다. 바쁘셨다면 괜찮습니다.']:['이번 주엔 저를 거의 안 봤죠? 기록에 다 남아요. 흥.'];
+ if(who==='m'){if(t.tot)L.push(`이번 주에는 ${nm} ${fmtMin(t.tot)} 함께하셨습니다. 찾아오신 ${t.worked}일 동안 하루 평균 ${fmtMin(t.avg)}입니다.`);
+  if(t.nsess)L.push(`한 번 켜 두시면 평균 ${fmtMin(t.sess)} 머무르셨고, 가장 길게는 ${fmtMin(t.maxs)}이었습니다.`);
+  if(t.fc)L.push(`컷 타이머로 ${t.fc}컷을 끝내셨고, 한 컷에 평균 ${fmtMin(t.fcAvg)} 집중하셨습니다.`);
+  if(t.best)L.push(`가장 오래 함께한 날은 ${DOW[P(t.best).getDay()]}요일(${fmtMin(t.bestMin)})이었습니다.`)}
+ else{if(t.tot)L.push(`이번 주 저랑 ${fmtMin(t.tot)} 같이 있었어요. 하루 평균 ${fmtMin(t.avg)}. 흥, 더 있어도 되는데요.`);
+  if(t.fc)L.push(`한 컷 평균 집중 ${fmtMin(t.fcAvg)}… 제 거울 보는 시간이랑 비슷하네요. 인정해 줄게요.`);
+  if(t.maxs>=120)L.push(`${fmtMin(t.maxs)} 내리 붙어 있던 날도 있었죠? 중간에 저 한 번 보고 쉬어요.`)}
+ return L};
+
+/* ===== (v3.7) 새 픽셀 배경 · 방 · 빛먼지 ===== */
+const HOUSE2={m:{name:'말런의 집',spots:[['books','책 읽기',[2.5,7,14,65]],['cauldron','물약 끓이기',[23,36,17,47]],['moon','달 보기',[42,13,16,37]],['teapot','차 마시기',[74.5,71,15,28]],['broom','빗자루 손질',[86.5,40,11,59]],['frog','개굴이 밥 주기',[14,83,9,13]]]},
+ r:{name:'로망의 집',spots:[['mirror','거울 보기',[5,21,8,26]],['wardrobe','옷 고르기',[85,9,12,26]],['piano','피아노 치기',[23,40,18,34]],['tea','티파티',[7,78,17,21]],['flower','꽃 꽂기',[60.5,37,6,17]],['bed','낮잠',[77,52,23,46]]]}};
+houseHTML=function(k){const H=HOUSE2[k];return`<div class="stage house h-${k}"><div class="hroom" style="background-image:url(img/house/room-${k}.png)">
+ ${H.spots.map(([a,n,[l,t,w,h]])=>`<button type="button" class="hspot2" data-act="hdo" data-k="${a}" title="${n}" style="left:${l}%;top:${t}%;width:${w}%;height:${h}%"><i class="spk"></i><span>${n}</span></button>`).join('')}</div>
+ <i class="dustfx" aria-hidden="true"></i>
+ <button type="button" class="hback" data-act="hout">◀ 밖으로</button><span class="hname">${H.name}</span>
+ <div class="tb1" id="tb1"></div><div class="tb2" id="tb2"></div>${chibi('m','ch1','data-act="talk" data-k="m" title="말런"')}${chibi('r','ch2','data-act="talk" data-k="r" title="로망"')}<span class="heartfx" id="heartfx"></span></div>`};
+{const _s=stageHTML;stageHTML=function(){const h=_s();return ui.house?h:h.replace('<i class="wxl" aria-hidden="true"></i>','<i class="wxl" aria-hidden="true"></i><i class="dustfx" aria-hidden="true"></i>')}}
 
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
