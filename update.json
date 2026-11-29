@@ -1,8 +1,8 @@
 {
- "version": "4.2.2",
+ "version": "4.2.3",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "로망 방: 홀로그램 다이아몬드 벽지, 왕관 무늬 병풍",
+ "notes": "프로그램 위쪽 막대(포스트잇·새 메모·위젯) 스크롤해도 항상 고정",
  "date": "2026-11-29",
  "files": [
   {
@@ -2167,8 +2167,8 @@
   },
   {
    "path": "index.html",
-   "size": 618574,
-   "sha256": "733340c5e947a02a6ffd76050cd89aff27c6ef485db31786fba4ce6eef34063b"
+   "size": 619401,
+   "sha256": "4b766c27310873800b156d753a75ab8afe0d029c18651640b8537cf1bc3a8c0b"
   },
   {
    "path": "js/confetti.js",
