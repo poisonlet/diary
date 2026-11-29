@@ -5,6 +5,7 @@ import numpy as np
 from engine import *
 from mats import *
 from env import env
+from teal import teal_arr
 from rooms4 import B, shell, outside, finish, dust, lights_common, RX, RY, RZ0, RZ1
 
 SB, SB2, LAV = np.array([186, 222, 250]) / 255, np.array([146, 196, 240]) / 255, np.array([214, 196, 244]) / 255
@@ -64,8 +65,9 @@ def roman(t, w):
     e = env(t, w)
     e['amb'] = max(e['amb'], .95)
     s = Scene(320, 180)
-    s.palette = make_palette([(186, 222, 250), (146, 196, 240), (166, 210, 246), (206, 232, 252), (214, 196, 244), (150, 80, 110), (196, 120, 150), (240, 170, 190)],
-                             keys='pk lp pp ro du wi cr cr2 sa mi gr lg mo'.split(), md=110, shades=True)
+    pinkramp = [(255, 246, 249), (255, 232, 240), (255, 218, 230), (252, 200, 216), (248, 182, 202), (242, 160, 186), (232, 136, 168), (218, 112, 150), (196, 88, 130), (170, 70, 112)]
+    s.palette = make_palette(pinkramp + [(186, 222, 250), (146, 196, 240), (166, 210, 246), (206, 232, 252), (214, 196, 244), (236, 222, 250), (255, 236, 200), (240, 206, 150)],
+                             keys='pk lp pp ro wi cr mi gr lg mo'.split(), md=60, shades=False)
     s.camera((0, 3.1, 8.8), (0, 2.95, -8), fov=49)
     s.lstep, s.bandd = .1, .6
     s.olA, s.olB, s.olS = .6, .2, 1.35
@@ -74,7 +76,7 @@ def roman(t, w):
     s.mats.update({
         'back': stripes(mixc('lp', 'pk', .25), mixc('lp', 'pp', .25), .45, 0), 'side': stripes(mixc('lp', 'pk', .25), mixc('lp', 'pp', .25), .45, 2),
         'floor': floor_mat(sd, e['sk']), 'ceil': sky_ceiling(),
-        'wains': panels(mixc('pp', 'lp', .3), mixc('sa', 'cr', .4)), 'gold': solid(mixc('sa', 'cr', .35), .1, 6), 'goldL': solid(mixc('cr', 'sa', .3), .05, 6),
+        'wains': panels(mixc('pp', 'lp', .3), mixc('sa', 'cr', .4)), 'gold': solid(mixc('sa', 'cr', .5), .1, 6), 'goldL': solid(mixc('cr', 'pp', .3), .05, 6),
         'stain': stain_mat(.42 if t != 'night' else .2), 'sheer': solid(mixc('pp', 'lp', .3), .02), 'curt': stripes('pk', mixc('pk', 'lp', .4), .2, 0),
         'pp': solid('pp', .02), 'lpink': solid('lp', .02), 'pink': solid('pk', .03, 4), 'rose': solid('ro', .04, 4),
         'blue': emit(SB, .22, alb=SB), 'blue2': emit(SB2, .22, alb=SB2), 'lav': solid(LAV, .03),
@@ -240,6 +242,7 @@ def roman(t, w):
     s.lights.append(dict(type='dir', dir=(.1, .5, 1), col=mixc('pp', 'lp', .3), k=.14, shadow=False))
     s.render(ao_n=6, ao_r=.7, bloom=(.84, 1.6, 6.0, .38), dither=.04, vol=vol)
     dust(s, C('cr'), 18)
+    s.out = teal_arr(s.out, 26)
     return s
 
 

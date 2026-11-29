@@ -1,8 +1,8 @@
 {
- "version": "4.0.0",
+ "version": "4.1.0",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "마비노기 서체, 캐릭터별 말소리, 끊김 없는 빛먼지·눈·꽃비 이펙트, 꽃비 날씨, 로망 방 새로(밝은 분홍·큰 스테인드글라스 창·대리석 반사·꽃·하늘 천장), 말런 방 초록 조명·거품, 새 아이콘과 대사 기록, 창 상단 고정",
+ "notes": "다양한 나무·타일 길·청록빛 초록, 하렐퀸 배경, 새 개구리(말런과 따로)·말런 방 개구리 등장과 조명, 빗자루 위치, 입자 하나하나 다른 움직임·입체 꽃비·투명한 비, 로망 방 밝은 분홍, 대사 기록 얼굴·색, 시간대 고르기",
  "date": "2026-11-29",
  "files": [
   {
@@ -686,9 +686,19 @@
    "sha256": "bd0aa7a488a51b8a369361e62c8e856ca38cc3bcc309522daf641c678cabd203"
   },
   {
+   "path": "img/fx/bg1.png",
+   "size": 119,
+   "sha256": "7626792fffc002c8ddfeda5cb837462136f6a3161e59d6fe492798adae8d2260"
+  },
+  {
+   "path": "img/fx/bg2.png",
+   "size": 125,
+   "sha256": "b3342ff7a906c0dcd750fb978d5db0fb488d64a00f2a05d4c134deb5399c4799"
+  },
+  {
    "path": "img/fx/bubG.png",
-   "size": 816,
-   "sha256": "18c5be67c38f788a02b0083a17829bffe6ecd297677b17de670b1e4be218102a"
+   "size": 760,
+   "sha256": "667940536e88adfc904774834587798fba8d66ed563b036674e6b9b88fe464e8"
   },
   {
    "path": "img/fx/bubble.png",
@@ -726,6 +736,21 @@
    "sha256": "3414f0a471b4a9ba640b13e6b6a108ad3bbf1b19fd618a25b1123ef952ac0980"
   },
   {
+   "path": "img/fx/fl1.png",
+   "size": 199,
+   "sha256": "2b900616ef16860f7426509b154a38ece04f1991387456df3e4e137a4b045eb8"
+  },
+  {
+   "path": "img/fx/fl2.png",
+   "size": 177,
+   "sha256": "d6fbc374a4b9288e27a200643ad3b2e03c754feb5611d0043e146a1148407847"
+  },
+  {
+   "path": "img/fx/fl3.png",
+   "size": 204,
+   "sha256": "31acd0995cc69295a7a552c315327527172f31944546af12cdfbea356eed8b2e"
+  },
+  {
    "path": "img/fx/glintG.png",
    "size": 497,
    "sha256": "d5ae14ad5ac044e8dcb561278d2a671d66c1a50b9f634a5d767f81fa2db2f453"
@@ -756,19 +781,49 @@
    "sha256": "c30eede81b859683961a876d00f0aa7b8a1bbb55cf628db4071ca6552185e872"
   },
   {
+   "path": "img/fx/pt1.png",
+   "size": 121,
+   "sha256": "8ebc35d6e549e737ebabbfd4d4f6d798df7f5f939fbb03fa057ab5ffe7e7ef86"
+  },
+  {
+   "path": "img/fx/pt2.png",
+   "size": 126,
+   "sha256": "2dea2672f52f8db6fb821bf1e8173d8e0f946943d41c2b3310b853d8049c90f4"
+  },
+  {
+   "path": "img/fx/pt3.png",
+   "size": 114,
+   "sha256": "05996ca0e94e156f6847e36d2e243a364d1cd0dcd5c56f03cf44017327e65da9"
+  },
+  {
+   "path": "img/fx/pt4.png",
+   "size": 136,
+   "sha256": "ac46777d5978f50ea280060c57a460fea7829b75e92bb901ee31dd6d2db443ab"
+  },
+  {
    "path": "img/fx/rainA.png",
-   "size": 894,
-   "sha256": "5acdf865225821eca142b2e782b9699d75ef25611b9091a8d97b7d4135101d50"
+   "size": 1795,
+   "sha256": "d0cd5e9cb44b91fe655ddd2918aeb6eb7a8ef73706a06d58da45e079d810fda0"
   },
   {
    "path": "img/fx/rainB.png",
-   "size": 1095,
-   "sha256": "909b007e26b64196765951f63da87b10502cc79f251b778b1fdff773e7597a3b"
+   "size": 2020,
+   "sha256": "10c8a516d2bdf325224503846be9330ddfdf2ae6d32f7bdd289549b17f423dbd"
   },
   {
    "path": "img/fx/rainC.png",
-   "size": 787,
-   "sha256": "167ab6c15fb80745ccd7a8c3ef457880a962abc601204180505e8b14d9a918c7"
+   "size": 1887,
+   "sha256": "3efabeab4231fc54942ec0c3008da2596f94e4c20ea60254a379c412e408aeed"
+  },
+  {
+   "path": "img/fx/sf1.png",
+   "size": 122,
+   "sha256": "b0773c37401056fccdd1c487dc27ccfe66121388c7ad48f8b169213674baf1ea"
+  },
+  {
+   "path": "img/fx/sf2.png",
+   "size": 104,
+   "sha256": "dd08c01f8d7cdbd628a083c948b990937b4da1f3899985c06c35ac5411d5a6a4"
   },
   {
    "path": "img/fx/smoke.png",
@@ -794,6 +849,11 @@
    "path": "img/fx/snowG.png",
    "size": 518,
    "sha256": "c7e9e79d68af53c6ccd6d55526650d2386c35d68109223ecb8c1bc12229ff55b"
+  },
+  {
+   "path": "img/fx/sp1.png",
+   "size": 104,
+   "sha256": "5da780b7904e3692f8ca87a2d0881074f36827cf676930cd85f56f4767d8d738"
   },
   {
    "path": "img/fx/splash.png",
@@ -982,173 +1042,173 @@
   },
   {
    "path": "img/house/room-m-eve-clear.png",
-   "size": 78080,
-   "sha256": "6c200a9a7ddd8c335294c02afbf0c4891e57e2fe2c98fdace006c66417c4a336"
+   "size": 78416,
+   "sha256": "12b17ca2b9486287b2738a48cd9c58d5adfc5cb50644e497afeb1cd7b2f616d8"
   },
   {
    "path": "img/house/room-m-eve-flower.png",
-   "size": 78080,
-   "sha256": "6c200a9a7ddd8c335294c02afbf0c4891e57e2fe2c98fdace006c66417c4a336"
+   "size": 78416,
+   "sha256": "12b17ca2b9486287b2738a48cd9c58d5adfc5cb50644e497afeb1cd7b2f616d8"
   },
   {
    "path": "img/house/room-m-eve-rain.png",
-   "size": 74537,
-   "sha256": "55c6f31103b6bfa6c863bd8efb2f66397c90e3bcc9f4ed1ccca03856e651d4c2"
+   "size": 74743,
+   "sha256": "1a59e2b373b4fb0aaf78587dd0f7623b2577eb176af1801de667cbebe69c0198"
   },
   {
    "path": "img/house/room-m-eve-snow.png",
-   "size": 76913,
-   "sha256": "25e25a37412b7010ebb2c54d938bffdfc7d2f0e61e75aebfb32b56852dfcec78"
+   "size": 77147,
+   "sha256": "b404578a24b9ab9a1d42f9089e31e06d64378456340cb682dc652b3638cac557"
   },
   {
    "path": "img/house/room-m-morn-clear.png",
-   "size": 79304,
-   "sha256": "e7f41e2e6e0be793c2896428db7be2f0ed4af191bc402f7492003a906aa0e1d8"
+   "size": 79519,
+   "sha256": "5cd1841d8b6abafdcd91ae2ff08e19c30326cdf9c4fe16a4f707830e681e3882"
   },
   {
    "path": "img/house/room-m-morn-flower.png",
-   "size": 79304,
-   "sha256": "e7f41e2e6e0be793c2896428db7be2f0ed4af191bc402f7492003a906aa0e1d8"
+   "size": 79519,
+   "sha256": "5cd1841d8b6abafdcd91ae2ff08e19c30326cdf9c4fe16a4f707830e681e3882"
   },
   {
    "path": "img/house/room-m-morn-rain.png",
-   "size": 76376,
-   "sha256": "2bde0b71111140dfe4a6138eb037b7dd531ef3fcc662a198211731fa211b25dc"
+   "size": 76601,
+   "sha256": "5578add3f62639b87022caa4c1ca178a2295fba68e82120b87efc5bb6318c34d"
   },
   {
    "path": "img/house/room-m-morn-snow.png",
-   "size": 78692,
-   "sha256": "6fb17a66a8c45efa11264daf21652791b43a2528294b5f4defb838b140a51255"
+   "size": 78544,
+   "sha256": "9834365717572067e643e15cc2b39a6b03f666b3c1da006c9b05aef0d9404e6d"
   },
   {
    "path": "img/house/room-m-night-clear.png",
-   "size": 72892,
-   "sha256": "a505cbf589d623f17744c3a9f45324e53ed58c15c4123250f819d472eb4eef92"
+   "size": 72937,
+   "sha256": "12ad9e36c6e56f9ad9df6acd6d92173475a6db49040d2c5a528a0ab93239a951"
   },
   {
    "path": "img/house/room-m-night-flower.png",
-   "size": 72892,
-   "sha256": "a505cbf589d623f17744c3a9f45324e53ed58c15c4123250f819d472eb4eef92"
+   "size": 72937,
+   "sha256": "12ad9e36c6e56f9ad9df6acd6d92173475a6db49040d2c5a528a0ab93239a951"
   },
   {
    "path": "img/house/room-m-night-rain.png",
-   "size": 67912,
-   "sha256": "22abcda691e1daa23a393feed2437535f07965cad26ffba012152fbf1e5efb21"
+   "size": 68376,
+   "sha256": "2784dec37cd9e7d330817d207ee7931de191311b4e4ecaa9c03d12841c4967e3"
   },
   {
    "path": "img/house/room-m-night-snow.png",
-   "size": 73070,
-   "sha256": "f430c78fa4d176b1caaedeb0cea7fde4d464a9a6fba972ef6f5885a473a4803a"
+   "size": 72879,
+   "sha256": "170997fae339f1eb243cfc89b66ddd1d9331cecd0087d5503d6afa07a5dbab75"
   },
   {
    "path": "img/house/room-m-noon-clear.png",
-   "size": 79523,
-   "sha256": "43ad94dd08a13eb1843078ccc61e53a4aed840761beb3941dfcf5f75e45bc2df"
+   "size": 79698,
+   "sha256": "bd98655b7221b95b1c998b8a5fab0270754a4cb7c1522f4541029e621cd298e3"
   },
   {
    "path": "img/house/room-m-noon-flower.png",
-   "size": 79523,
-   "sha256": "43ad94dd08a13eb1843078ccc61e53a4aed840761beb3941dfcf5f75e45bc2df"
+   "size": 79698,
+   "sha256": "bd98655b7221b95b1c998b8a5fab0270754a4cb7c1522f4541029e621cd298e3"
   },
   {
    "path": "img/house/room-m-noon-rain.png",
-   "size": 75647,
-   "sha256": "34491913c4d799e6502791b746409abd9167eba30242900fc32fcbc8f4c30b3b"
+   "size": 75676,
+   "sha256": "b4329de5e60695325638757e29d728a42378724d4e3f21d92d9c79d389e2aa1f"
   },
   {
    "path": "img/house/room-m-noon-snow.png",
-   "size": 79010,
-   "sha256": "484f260cf7fbf8877c4f0ece2498e9b25f2b44e6e78c9d5114a8a767e7dff7bc"
+   "size": 79317,
+   "sha256": "234ad30b8cf9c8a8465010bf56a20315fff1bc658256b6c8190ea0a2658e9f45"
   },
   {
    "path": "img/house/room-m.png",
-   "size": 79523,
-   "sha256": "43ad94dd08a13eb1843078ccc61e53a4aed840761beb3941dfcf5f75e45bc2df"
+   "size": 79698,
+   "sha256": "bd98655b7221b95b1c998b8a5fab0270754a4cb7c1522f4541029e621cd298e3"
   },
   {
    "path": "img/house/room-r-eve-clear.png",
-   "size": 65057,
-   "sha256": "ac722db7dc9a5e8512c34fe11b32c07791bff4fb319585f804c8727522bcc7a6"
+   "size": 45460,
+   "sha256": "20bf1ade5077613de3150279e1eacf276cdcb0d294ca4bae6f537df6222d80f2"
   },
   {
    "path": "img/house/room-r-eve-flower.png",
-   "size": 65057,
-   "sha256": "ac722db7dc9a5e8512c34fe11b32c07791bff4fb319585f804c8727522bcc7a6"
+   "size": 45460,
+   "sha256": "20bf1ade5077613de3150279e1eacf276cdcb0d294ca4bae6f537df6222d80f2"
   },
   {
    "path": "img/house/room-r-eve-rain.png",
-   "size": 60449,
-   "sha256": "7596e9013e29f71734151f5958104033fd21997a16c82598fe8b55917187be20"
+   "size": 41154,
+   "sha256": "61588c183958cdf5acbacdef15b26498d427a5910eccc026f385be4e8c59820b"
   },
   {
    "path": "img/house/room-r-eve-snow.png",
-   "size": 61704,
-   "sha256": "b434ed6a1a0967737a30971d73dd04279f712cf587373068891379a6e5dc62f3"
+   "size": 43236,
+   "sha256": "bdcc3b8341091f49c53ee13930d7b90f10976002bd1e728ae30eb408ba7dc3f3"
   },
   {
    "path": "img/house/room-r-morn-clear.png",
-   "size": 61186,
-   "sha256": "334d449be415a8d4242ce74dead7fb56ace9cebad93057aa68a17de045ff61d5"
+   "size": 44876,
+   "sha256": "bd1f53a3a655b0b93084d3b5641d44616ee76eb2452749c357df376f840cb6c8"
   },
   {
    "path": "img/house/room-r-morn-flower.png",
-   "size": 61186,
-   "sha256": "334d449be415a8d4242ce74dead7fb56ace9cebad93057aa68a17de045ff61d5"
+   "size": 44876,
+   "sha256": "bd1f53a3a655b0b93084d3b5641d44616ee76eb2452749c357df376f840cb6c8"
   },
   {
    "path": "img/house/room-r-morn-rain.png",
-   "size": 59748,
-   "sha256": "a3149827d32050b14b6fb7ad8600c67bb5d42c837f9be689a5270db47fc43f2a"
+   "size": 40859,
+   "sha256": "b68eb216cc1f6c2227f24e17e0dc402bc58e40d12c7f87251ce04b6157dc678a"
   },
   {
    "path": "img/house/room-r-morn-snow.png",
-   "size": 60425,
-   "sha256": "17f9021bd43a75395323c3c8951bcb9151edf40888dc736997b265dc1295b376"
+   "size": 42164,
+   "sha256": "a3b1aa4acaa92e98707e73743745886384a09d598b67c35c490bda21df2a5ae2"
   },
   {
    "path": "img/house/room-r-night-clear.png",
-   "size": 63224,
-   "sha256": "3acc1135179d7e6b6ec6da7e692770c353e2c495c7284344f5eb92db055ff6d6"
+   "size": 42676,
+   "sha256": "1acaa97a1ec51a00e396eb1eb14b9d8fac55c17f45dd920f7a5fff7f3c7458f7"
   },
   {
    "path": "img/house/room-r-night-flower.png",
-   "size": 63224,
-   "sha256": "3acc1135179d7e6b6ec6da7e692770c353e2c495c7284344f5eb92db055ff6d6"
+   "size": 42676,
+   "sha256": "1acaa97a1ec51a00e396eb1eb14b9d8fac55c17f45dd920f7a5fff7f3c7458f7"
   },
   {
    "path": "img/house/room-r-night-rain.png",
-   "size": 61162,
-   "sha256": "ef2078841bbc6bb0970ab1027d75001b97068cc38603892e99f0c68b4d4fe754"
+   "size": 41157,
+   "sha256": "60ad4dc1efc19aa39e0548f5a6a837c0be67b6dd88bf1f9216d3b57b0dc1363d"
   },
   {
    "path": "img/house/room-r-night-snow.png",
-   "size": 63350,
-   "sha256": "2e28ea1179ed0520c6de5a4200e96e65cc0523243d590ef935126995c7a6a0e6"
+   "size": 43104,
+   "sha256": "dc908a93253ecb5270a87ad0ab7174438bee0ca124960f0a95d31b4b324850e1"
   },
   {
    "path": "img/house/room-r-noon-clear.png",
-   "size": 58556,
-   "sha256": "693b473abb56b603860afc22e04657d2f6c838224bfc8cd6b57971309a873e47"
+   "size": 42244,
+   "sha256": "00134b1153ede57366c73ef2f925159e2d383969b631524bd5eea47e523ecdb3"
   },
   {
    "path": "img/house/room-r-noon-flower.png",
-   "size": 58556,
-   "sha256": "693b473abb56b603860afc22e04657d2f6c838224bfc8cd6b57971309a873e47"
+   "size": 42244,
+   "sha256": "00134b1153ede57366c73ef2f925159e2d383969b631524bd5eea47e523ecdb3"
   },
   {
    "path": "img/house/room-r-noon-rain.png",
-   "size": 59054,
-   "sha256": "be35fb0f420d328c978fd5da7b37d3a565ce4598e25356af9f0888f51514d64b"
+   "size": 40571,
+   "sha256": "9d58312026adf5efe7bf6ddeab248a34e8b10f37fb8bc81d50ad54b4bc9a7865"
   },
   {
    "path": "img/house/room-r-noon-snow.png",
-   "size": 58028,
-   "sha256": "718caf6856ee0fe8a198309ac80176eb67fa522b9bdb7be6d7e951326ee406f1"
+   "size": 40963,
+   "sha256": "3cf5e0dc5fb32ba11fcc0ffc6fa373fc0dee882805cf350f6700a78712dea09c"
   },
   {
    "path": "img/house/room-r.png",
-   "size": 49058,
-   "sha256": "8ea5d984a86a3c325391ff005a921541db43f0709e4859a9c4b303b1bb01ce8d"
+   "size": 42244,
+   "sha256": "00134b1153ede57366c73ef2f925159e2d383969b631524bd5eea47e523ecdb3"
   },
   {
    "path": "img/house/rose.png",
@@ -1267,8 +1327,8 @@
   },
   {
    "path": "img/prop/broom.png",
-   "size": 273,
-   "sha256": "8d2d2ab910e91edfa3face22a9bb08f1df993e5bb219b1c330f740e5ee82e3f0"
+   "size": 319,
+   "sha256": "d8b99a471d9be646cca051824d29a616f2388e2f1948e10a6f7452edd9c0f5be"
   },
   {
    "path": "img/prop/bubble.png",
@@ -1277,8 +1337,8 @@
   },
   {
    "path": "img/prop/frog.png",
-   "size": 276,
-   "sha256": "014ad298eb4dc91f808378bb05086fc1deb35a3f8c6dae199a22578dc3e66c9e"
+   "size": 344,
+   "sha256": "7bcc9daa2d02911835d6ce29e5273ce779b77a75b85f4eb9cb61d4f69c4d2648"
   },
   {
    "path": "img/prop/sm1.png",
@@ -1727,163 +1787,163 @@
   },
   {
    "path": "img/sky2/gl-eve-clear.png",
-   "size": 72625,
-   "sha256": "c2336c6ef3f5260388f435bbbdf74065154dc19b08529243586201866c424827"
+   "size": 74286,
+   "sha256": "aa752b250f58b54d136dab590f3e5ce5c640bff7510675b40dd015067fbefe41"
   },
   {
    "path": "img/sky2/gl-eve-flower.png",
-   "size": 72625,
-   "sha256": "c2336c6ef3f5260388f435bbbdf74065154dc19b08529243586201866c424827"
+   "size": 74286,
+   "sha256": "aa752b250f58b54d136dab590f3e5ce5c640bff7510675b40dd015067fbefe41"
   },
   {
    "path": "img/sky2/gl-eve-rain.png",
-   "size": 79233,
-   "sha256": "a2281bd4c4c6cb4410148f5e36e95344bea8bd3316ac0eaa80ad1e42197a60b1"
+   "size": 81873,
+   "sha256": "5d4427880890d5b2f308fd84d9ba03c39b0510ed6b7c6b98a7ba4c36065f5726"
   },
   {
    "path": "img/sky2/gl-eve-snow.png",
-   "size": 74655,
-   "sha256": "054f9068531aa3292f8317db8975a819a0367fed08d660fec1a10edf3286a0b1"
+   "size": 76837,
+   "sha256": "def6421749253579258105aafdd8ca2da878dadaff4085c571607cb9443890fa"
   },
   {
    "path": "img/sky2/gl-morn-clear.png",
-   "size": 75045,
-   "sha256": "5a46f1d911920b60d76811e40e156a64ee229c87a29b5d8bc05bb258ef8eb05d"
+   "size": 75833,
+   "sha256": "185c5a55a6f1100802c9c3f748444892c765d2d31798161996791e35e5ff7c8c"
   },
   {
    "path": "img/sky2/gl-morn-flower.png",
-   "size": 75045,
-   "sha256": "5a46f1d911920b60d76811e40e156a64ee229c87a29b5d8bc05bb258ef8eb05d"
+   "size": 75833,
+   "sha256": "185c5a55a6f1100802c9c3f748444892c765d2d31798161996791e35e5ff7c8c"
   },
   {
    "path": "img/sky2/gl-morn-rain.png",
-   "size": 79765,
-   "sha256": "4cd6a5b70a036f436a4e6c0cf3ea5d3526a7a363cce7acba4f1597160886c0c9"
+   "size": 82081,
+   "sha256": "27810f87f9246e192f7200b7d6aee78ceb5e91436add7b0f9d5a332f86e7da3d"
   },
   {
    "path": "img/sky2/gl-morn-snow.png",
-   "size": 73740,
-   "sha256": "089af02ff0e4263f7c3843f48e09b5c536bbeedca8861f9d22053aa6f6bed1ad"
+   "size": 75148,
+   "sha256": "00103f60ca21ac629465d6ff259fee73ffd53101ba14ce5e2b4d57a42add4931"
   },
   {
    "path": "img/sky2/gl-night-clear.png",
-   "size": 63909,
-   "sha256": "e62c7bc0497b3da26e025f1e24c836e35b174a277e79c8ce01f7a0729211d6ea"
+   "size": 70227,
+   "sha256": "0f91be3fb8f3686d266affa53040bd167e0194bd543bfbd793324370920bcada"
   },
   {
    "path": "img/sky2/gl-night-flower.png",
-   "size": 63909,
-   "sha256": "e62c7bc0497b3da26e025f1e24c836e35b174a277e79c8ce01f7a0729211d6ea"
+   "size": 70227,
+   "sha256": "0f91be3fb8f3686d266affa53040bd167e0194bd543bfbd793324370920bcada"
   },
   {
    "path": "img/sky2/gl-night-rain.png",
-   "size": 65544,
-   "sha256": "0963bac2d39b8d3e161601ac5193845f42bb461a8889ecb71801a6d2fe52a12f"
+   "size": 72104,
+   "sha256": "5e9d16d7fc765e2f9886ec28653eb53cdb95da13fc5a553df7f3a0405eef2cfe"
   },
   {
    "path": "img/sky2/gl-night-snow.png",
-   "size": 65204,
-   "sha256": "e97a946afd507b438c3597e6b482d091070c840c92b19c08206aa222a4270b77"
+   "size": 71904,
+   "sha256": "46ffd76370f5c72f7de706cdf93a1fa28e25d6896229413e19617687f3417d76"
   },
   {
    "path": "img/sky2/gl-noon-clear.png",
-   "size": 72494,
-   "sha256": "371aa1671aca55d81c916e2448e484f27e50611369995e27fc42e4793ae3c9fd"
+   "size": 71478,
+   "sha256": "5dcd1af0c6b2e70727d3c90b5991102138a011d91fdb2c23e6d0aba8b637a95a"
   },
   {
    "path": "img/sky2/gl-noon-flower.png",
-   "size": 72494,
-   "sha256": "371aa1671aca55d81c916e2448e484f27e50611369995e27fc42e4793ae3c9fd"
+   "size": 71478,
+   "sha256": "5dcd1af0c6b2e70727d3c90b5991102138a011d91fdb2c23e6d0aba8b637a95a"
   },
   {
    "path": "img/sky2/gl-noon-rain.png",
-   "size": 81709,
-   "sha256": "a4b95f67985e046248f5c1eae479ad44bbbc609b2548ebbe91c88b7753d12493"
+   "size": 82378,
+   "sha256": "fa34f562362bc68f13d79bfdf63b0e8c04f5f96725a963a011e40a70aa499616"
   },
   {
    "path": "img/sky2/gl-noon-snow.png",
-   "size": 71312,
-   "sha256": "508bfaf09bcd185f2aa7cd881954215de9ec7587c819232427627c55cf69b7a0"
+   "size": 73274,
+   "sha256": "a0be65e9a1fc1959db39243b3a2d8774a5118432fd83f0d177211e557f051c1c"
   },
   {
    "path": "img/sky2/oz-eve-clear.png",
-   "size": 71788,
-   "sha256": "8fcce92567cda753110a773b60cd3c8a59287abc32b5ab14f3885c7bc2b99c61"
+   "size": 75057,
+   "sha256": "417e7104e58b22201496199bcf2ee33a30c403eb2233852e9aba7537a883a914"
   },
   {
    "path": "img/sky2/oz-eve-flower.png",
-   "size": 71788,
-   "sha256": "8fcce92567cda753110a773b60cd3c8a59287abc32b5ab14f3885c7bc2b99c61"
+   "size": 75057,
+   "sha256": "417e7104e58b22201496199bcf2ee33a30c403eb2233852e9aba7537a883a914"
   },
   {
    "path": "img/sky2/oz-eve-rain.png",
-   "size": 77373,
-   "sha256": "e50ccca34effe452d48b6f29a0832e337ed0cbaf1558138c4a0c26e3d14f663b"
+   "size": 80176,
+   "sha256": "17fcd9055382c9e84834fffe806333e0722450f3832b7c474b6b4a4f96402b12"
   },
   {
    "path": "img/sky2/oz-eve-snow.png",
-   "size": 73369,
-   "sha256": "1c7e0a3a67db19ad5a286a87d95724d95e1cc5c0a8e36faf6f592a9722032896"
+   "size": 78027,
+   "sha256": "7eb1632a0b0e00267bf4f66bd10c62c942b914a7cb1e5fd2a81f943efc3bd39c"
   },
   {
    "path": "img/sky2/oz-morn-clear.png",
-   "size": 73652,
-   "sha256": "9b55d6a0ae42ee09ec4c7b331091032efaf40ebfdb60db2ea892423adc853d44"
+   "size": 76084,
+   "sha256": "a1edbcf921524571b8c8483ee03db4b9792e2d4aefc018c39b2469e1722898c0"
   },
   {
    "path": "img/sky2/oz-morn-flower.png",
-   "size": 73652,
-   "sha256": "9b55d6a0ae42ee09ec4c7b331091032efaf40ebfdb60db2ea892423adc853d44"
+   "size": 76084,
+   "sha256": "a1edbcf921524571b8c8483ee03db4b9792e2d4aefc018c39b2469e1722898c0"
   },
   {
    "path": "img/sky2/oz-morn-rain.png",
-   "size": 78310,
-   "sha256": "c4cd99bce57737893c0e7ed3d5e8d6d66b4a8c3d25fd22c105509c74888644d5"
+   "size": 80813,
+   "sha256": "503c3d0e83f87ffd92a787cb57311c95d3c820f97dd25ae7b1f59ef5f5306634"
   },
   {
    "path": "img/sky2/oz-morn-snow.png",
-   "size": 71897,
-   "sha256": "3db41d5e5b50f7eb9a40f5cf96f8078f67e607a2df3a622f2e7e59d7b5e71d98"
+   "size": 73683,
+   "sha256": "52dce72b237411f44ddbf4b82372997f7839bc65589efa069c9329e224ed9bf8"
   },
   {
    "path": "img/sky2/oz-night-clear.png",
-   "size": 62388,
-   "sha256": "f90cfbc3a6c79315e34b8b7c407d686cd3f2d7a90ef62ed82a763de45d818144"
+   "size": 68424,
+   "sha256": "08e610b7734acb1e359c9d7a23b237bbf0094ea4dcb6e6eab6c62965acac7e42"
   },
   {
    "path": "img/sky2/oz-night-flower.png",
-   "size": 62388,
-   "sha256": "f90cfbc3a6c79315e34b8b7c407d686cd3f2d7a90ef62ed82a763de45d818144"
+   "size": 68424,
+   "sha256": "08e610b7734acb1e359c9d7a23b237bbf0094ea4dcb6e6eab6c62965acac7e42"
   },
   {
    "path": "img/sky2/oz-night-rain.png",
-   "size": 63332,
-   "sha256": "f5474d96cb546522a5e4f09e01dbbfae15e6c66ddc23a4e48f3ce0d50c62d45a"
+   "size": 69963,
+   "sha256": "d7dffdb895b6f8d561c01f3d94fa6321647f870c7f10812efdcd9a5cf0c34f05"
   },
   {
    "path": "img/sky2/oz-night-snow.png",
-   "size": 63667,
-   "sha256": "71833f78787d62a011fb35e21d4a650bce45bb3671b301dab9ac64b1c631a895"
+   "size": 70445,
+   "sha256": "60991c717675f0252b9d1ff360ee373f9e426e1d8a658f5756a93213e314d11d"
   },
   {
    "path": "img/sky2/oz-noon-clear.png",
-   "size": 69306,
-   "sha256": "b7494e7532a4d13f5ee689be52c85f9da09b7bdb5f43b768dbf03ce124742281"
+   "size": 70901,
+   "sha256": "ffb403f44952e0f792a0426195a84fa811995e1e380b191f9bee1a45b8709dd4"
   },
   {
    "path": "img/sky2/oz-noon-flower.png",
-   "size": 69306,
-   "sha256": "b7494e7532a4d13f5ee689be52c85f9da09b7bdb5f43b768dbf03ce124742281"
+   "size": 70901,
+   "sha256": "ffb403f44952e0f792a0426195a84fa811995e1e380b191f9bee1a45b8709dd4"
   },
   {
    "path": "img/sky2/oz-noon-rain.png",
-   "size": 79548,
-   "sha256": "285f06047b7c6d9d8d43f45ee3f307874d2faf5204745fa063422f59dc023d69"
+   "size": 80982,
+   "sha256": "adaaf0898766bc94b85772372c5fb445a275a04252d3240693cab546111ae3c2"
   },
   {
    "path": "img/sky2/oz-noon-snow.png",
-   "size": 68978,
-   "sha256": "39397b6961d03878718c2bccc84ed34c32bc8ba03bdbf2877aac7ca2e556c09e"
+   "size": 71258,
+   "sha256": "6616fb785a414e638d0067181db84fddb031a2bcaa2b33a0afa7d8fac4f840cb"
   },
   {
    "path": "img/stage-icon.png",
@@ -1979,6 +2039,11 @@
    "path": "img/ui/glinda.png",
    "size": 2191,
    "sha256": "b2827d610e2917d09bd0c6a2ad02c5015dd90ac0cd6fa888162e792099bb490b"
+  },
+  {
+   "path": "img/ui/harle.png",
+   "size": 797,
+   "sha256": "5267b9d31cc19d3506d0703c4025ae079e15b04b68d6b9deec544f763a2bd7a7"
   },
   {
    "path": "img/ui/oz.png",
@@ -2102,8 +2167,8 @@
   },
   {
    "path": "index.html",
-   "size": 585430,
-   "sha256": "9aaacc877a5585a26f5c581711b88d80f90aadde8344adbd9993358b385348bd"
+   "size": 597900,
+   "sha256": "65f9b959fba73eee5c39eaaff4ecfe62e8c51f5d631d20a0c5859f0bb978422a"
   },
   {
    "path": "js/confetti.js",

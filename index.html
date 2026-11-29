@@ -2219,6 +2219,65 @@ html body .chip:hover{filter:brightness(1.07)}html body .chip:active{transform:t
 .tlog .tl.m{--bc:#6fbf8c}.tlog .tl.r{--bc:#f7a0b4}
 .tlog .tl b{font-size:12px;color:var(--bc)}.tlog .tl span{font-size:13px;line-height:1.5}.tlog .tl i{font-style:normal;font-size:10px;opacity:.55}
 .tlog .none{padding:20px;text-align:center;opacity:.6}
+
+/* v4.1 배경 · 이야기 · 빗자루 · 개구리 · 이펙트 · 말런 방 조명 · 대사 기록 */
+html body.glass.pix #bgPaper::before{background:url(img/ui/harle.png) 0 0/128px 128px!important;left:0!important;right:0!important;width:auto!important;inset:0!important}
+html body.glass.pix #bgPaper::after{display:none!important}
+.one,.one::before{background:url(img/ui/harle.png) 0 0/128px 128px!important}
+.vnbox{overflow-x:hidden!important;overflow-y:auto}
+.vnbox .vl{max-width:100%;overflow:visible}
+.chw .broom{width:118%!important;left:-9%!important;bottom:-16%!important}
+/* 개구리: 말런과 따로 */
+.stage>.sfrog{position:absolute;z-index:3;height:auto;image-rendering:pixelated;pointer-events:auto;cursor:pointer;animation:fhop 3.6s steps(36) infinite;transform-origin:50% 100%}
+.stage.h-m>.sfrog,.hfrogs .hf{filter:drop-shadow(0 0 3px rgba(152,240,160,.9)) drop-shadow(0 0 8px rgba(120,230,160,.45))}
+.hfrogs{position:absolute;inset:0;pointer-events:none;z-index:2}
+.hfrogs .hf{position:absolute;image-rendering:pixelated;opacity:0;animation:hfIn .9s steps(9) forwards,hfIdle 3.4s steps(34) infinite;pointer-events:auto;cursor:pointer}
+.hfrogs .hf:active{translate:0 -12px}
+@keyframes hfIn{0%{opacity:0;transform:translateY(40%) scale(.2)}60%{opacity:1;transform:translateY(-35%) scale(1.1)}100%{opacity:1;transform:none}}
+@keyframes hfIdle{0%,70%,100%{translate:0 0}78%{translate:0 -18%}86%{translate:0 0}92%{translate:0 -8%}}
+.hfrogs .spk{position:absolute;width:3%;aspect-ratio:1;background:url(img/fx/sp1.png) center/100% no-repeat;image-rendering:pixelated;animation:fxTw 1.2s ease-in-out infinite}
+/* 말런 방: 은은한 초록빛 + 다채로운 조명 */
+html body .stage.h-m .chw>img:not(.emo):not(.blush){filter:brightness(1.05) drop-shadow(0 0 2px rgba(150,235,200,.55)) drop-shadow(0 0 9px rgba(90,200,170,.28))!important}
+.hlite{position:absolute;inset:0;pointer-events:none;z-index:1;mix-blend-mode:screen}
+.hlite::before,.hlite::after,.hlite i{content:"";position:absolute;inset:0}
+.hlite::before{background:radial-gradient(16% 20% at 37.6% 58%,rgba(90,220,170,.34),transparent 70%),radial-gradient(9% 12% at 20% 52%,rgba(255,150,120,.26),transparent 70%);animation:hlP 3s ease-in-out infinite alternate}
+.hlite::after{background:radial-gradient(7% 9% at 33% 40%,rgba(255,214,140,.28),transparent 70%),radial-gradient(7% 9% at 66% 40%,rgba(255,214,140,.28),transparent 70%),radial-gradient(8% 9% at 51% 26%,rgba(200,250,220,.25),transparent 70%);animation:hlF 1.7s steps(6) infinite}
+.hlite i{background:radial-gradient(10% 12% at 77% 46%,rgba(200,140,255,.24),transparent 70%),radial-gradient(9% 11% at 86% 62%,rgba(120,190,255,.2),transparent 70%);animation:hlP 4.6s ease-in-out infinite alternate-reverse}
+@keyframes hlP{from{opacity:.55}to{opacity:1}}
+@keyframes hlF{0%,100%{opacity:.85}20%{opacity:.6}40%{opacity:1}60%{opacity:.7}80%{opacity:.95}}
+/* 자유 입자: 하나하나 다른 길로 */
+.fp{position:absolute;pointer-events:none;image-rendering:pixelated;background:center/100% 100% no-repeat;aspect-ratio:1;opacity:0;animation-name:fpMove;animation-timing-function:linear;animation-iteration-count:infinite;will-change:translate,opacity,transform}
+.fp.spin{animation-name:fpMove,fpSpin;animation-timing-function:linear,linear}
+.fp.rd{aspect-ratio:auto;width:2px;background:linear-gradient(rgba(220,236,248,0),rgba(220,236,248,.55));image-rendering:auto}
+@keyframes fpMove{0%{translate:0 0;opacity:0}10%{opacity:var(--op,1)}50%{translate:var(--x1) var(--y1)}90%{opacity:var(--op,1)}100%{translate:var(--x2) var(--y2);opacity:0}}
+@keyframes fpSpin{from{transform:rotate3d(var(--ax),var(--ay),.4,0deg)}to{transform:rotate3d(var(--ax),var(--ay),.4,360deg)}}
+body.still .fp,body.still .hlite::before,body.still .hlite::after,body.still .hlite i{animation:none!important;opacity:0}
+/* 층마다 다른 방향 */
+@keyframes fxUL384{from{translate:0 0}to{translate:-384px -384px}}
+@keyframes fxDR320{from{translate:0 0}to{translate:320px 640px}}
+html body .dustfx::after{right:-408px!important;animation:fxUL384 34s linear infinite,fxTw 4.4s ease-in-out infinite!important}
+html body[data-wx=snow] .wxl::after{left:-344px!important;top:-640px!important;animation:fxDR320 13s linear infinite,fxSw2 5s ease-in-out infinite alternate-reverse!important}
+/* 비: 길고 투명하게 */
+html body[data-wx=rain] .wxl::before{background:url(img/fx/rainA.png) 0 0/256px 256px!important;opacity:.55!important;animation:fxD256 .95s linear infinite!important;top:-256px!important}
+html body[data-wx=rain] .wxl::after{background:url(img/fx/rainB.png) 0 0/320px 320px!important;opacity:.7!important;animation:fxD320 .72s linear infinite!important;top:-320px!important}
+/* 대사 기록: 얼굴 · 색 · 스크롤바 */
+.tlog .tl{grid-template-columns:36px 1fr auto!important;align-items:center!important;background:#fffaf4!important}
+.tlog .tl .tav{width:34px;height:34px;background:var(--av) no-repeat;background-size:270%;image-rendering:pixelated;box-shadow:0 0 0 2px var(--bc),2px 2px 0 2px rgba(0,0,0,.08)}
+.tlog .tl.m .tav{--av:url(img/witch-c.png);background-position:44% 80%;background-color:#e4f6ec}
+.tlog .tl.r .tav{--av:url(img/pink-c.png);background-position:47% 68%;background-color:#fff0f4}
+.tlog .tl .tx{display:flex;flex-direction:column;gap:2px}
+.tlog .tl.m{--bc:#3f9a7c}.tlog .tl.r{--bc:#d0577a}
+.tlog .tl b{font-size:12px;color:var(--bc)!important}
+.tlog .tl span{color:var(--tc)!important;font-size:13px}
+.tlog .tl.m span{--tc:#24604f}.tlog .tl.r span{--tc:#9c3358}
+.tlog .tl i{color:var(--bc);opacity:.7!important}
+html body ::-webkit-scrollbar{width:10px;height:10px}
+html body ::-webkit-scrollbar-track{background:#fff2f5;box-shadow:inset 0 0 0 2px #f7c6d3}
+html body ::-webkit-scrollbar-thumb{background:#7bc5ac;box-shadow:inset 0 0 0 2px #3f9a7c}
+html body ::-webkit-scrollbar-thumb:hover{background:#f7a0b4;box-shadow:inset 0 0 0 2px #c0506f}
+html body ::-webkit-scrollbar-corner{background:transparent}
+html body ::-webkit-scrollbar-button{display:none}
+.wxpick h4{grid-column:1/-1;margin:6px 0 0;font-size:12px;color:#3f9a7c}
 </style>
 </head>
 <body class="glass pix">
@@ -4641,6 +4700,47 @@ HOUSE2.r.spots=[['mirror','거울 보기',[29.4,46.7,8.4,19.4]],['wardrobe','옷
   return r}}
 /* v4.0 빛먼지 3번째 겹 */
 {const f=()=>document.querySelectorAll('.dustfx:not(.df)').forEach(e=>{e.classList.add('df');e.innerHTML='<b class="d3"></b>'});const _r=render;render=function(){const r=_r.apply(this,arguments);try{f()}catch(_){}return r};setTimeout(f,0);setInterval(f,2500)}
+
+/* v4.1 시간대도 고르기 */
+{const _t=todNow;todNow=function(d){const o=S.prefs&&S.prefs.tod;if(o&&o!=='auto'&&!d)return o;return _t(d)}}
+/* v4.1 대사 기록: 얼굴 · 색 */
+{const _a=act;act=function(el,e){const a=el&&el.dataset&&el.dataset.act;
+  if(a==='talklog'){let L=[];try{L=JSON.parse(localStorage.getItem('madiary.tlog')||'[]')}catch(_){}
+   const rows=L.slice().reverse().map(x=>{const d=new Date(x.ts);return`<div class="tl ${x.w}"><i class="tav"></i><div class="tx"><b>${x.w==='m'?'말런':'로망'}</b><span>${esc(x.t)}</span></div><i>${d.getMonth()+1}.${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}</i></div>`}).join('');
+   modal('지난 대사',`<div class="tlog">${rows||'<div class="none">아직 나눈 대사가 없어요.</div>'}</div>`);return}
+  if(a==='todpick'){S.prefs.tod=el.dataset.v;save();try{closeModal()}catch(_){}applySky();render();island.flash(el.dataset.v==='auto'?'시간을 실제 시각에 맞춰요':`지금부터 ${TODN[el.dataset.v]}`);return}
+  const r=_a.apply(this,arguments);
+  if(a==='wxtalk'&&DWK==='stage'){setTimeout(()=>{const g=document.querySelector('.wxpick');if(g&&!g.querySelector('[data-act=todpick]')){const cur=(S.prefs.tod||'auto');
+    g.insertAdjacentHTML('afterbegin','<h4>날씨</h4>');
+    g.insertAdjacentHTML('beforeend','<h4>시간</h4>'+[['auto','실제 시각','alarm-clock'],['morn','아침','sun-with-face'],['noon','점심','sun-with-face'],['eve','저녁','tulip'],['night','새벽','crescent-moon']].map(([v,l,i])=>`<button type="button" class="btn ${cur===v?'r':''}" data-act="todpick" data-v="${v}"><img src="img/px/${i}.png" alt=""> ${l}</button>`).join(''))}
+    const h=document.querySelector('.modal h2,.modal .mh b,.modal header b');if(h&&h.textContent.includes('날씨'))h.textContent='날씨 · 시간 고르기'},0)}
+  return r}}
+/* v4.1 개구리: 말런과 따로 움직이기 */
+{const out=()=>document.querySelectorAll('.stage').forEach(st=>{const ch=st.querySelector('.chw.who-m');if(!ch||ch.classList.contains('fhat'))return;const f=ch.querySelector(':scope>.frog');if(!f)return;
+  const sr=st.getBoundingClientRect(),cr=ch.getBoundingClientRect();if(!sr.width||!cr.width)return;
+  f.classList.add('sfrog');f.style.width=(cr.width*.24/sr.width*100).toFixed(2)+'%';f.style.left=((cr.left-sr.left)/sr.width*100-cr.width*.2/sr.width*100).toFixed(2)+'%';f.style.bottom='1.5%';f.style.top='auto';st.appendChild(f)});
+ const back=ch=>{const st=ch.closest('.stage');const f=st&&st.querySelector(':scope>.sfrog');if(!f)return;f.classList.remove('sfrog');f.removeAttribute('style');ch.appendChild(f)};
+ new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(!t.classList||!t.classList.contains('who-m'))continue;const had=/(^|\s)fhat(\s|$)/.test(m.oldValue||''),has=t.classList.contains('fhat');if(has&&!had)back(t);if(!has&&had)setTimeout(out,60)}}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
+ const _r=render;render=function(){const r=_r.apply(this,arguments);setTimeout(out,50);return r};setTimeout(out,400);addEventListener('resize',()=>{document.querySelectorAll('.stage>.sfrog').forEach(f=>f.remove());render()})}
+/* v4.1 말런 방: 조명 + 반짝이 개구리들 */
+{const _h=houseHTML;houseHTML=function(k){let h=_h(k);if(k!=='m')return h;
+  const F=[[12,78,6.5],[24,88,4.2],[70,86,5.4],[82,76,3.6],[90,90,7],[60,92,3.2],[30,70,3]];
+  let fx='<i class="hlite"><i></i></i><i class="hfrogs">'+F.map(([x,y,w],i)=>`<img class="hf" src="img/prop/frog.png" alt="" style="left:${x}%;top:${y-w*.7}%;width:${w}%;animation-delay:${(.15+i*.22).toFixed(2)}s,${(1+i*.4).toFixed(2)}s"><i class="spk" style="left:${x+w*.6}%;top:${y-w*1.1}%;animation-delay:-${(i*.3).toFixed(1)}s"></i>`).join('')+'</i>';
+  return h.replace(/(<div class="hroom[^"]*"[^>]*>)/,'$1'+fx)}}
+/* v4.1 자유 입자: 하나하나 다른 길·속도 */
+{const R=(a,b)=>a+Math.random()*(b-a);
+ const K={dust:{n:11,im:['sp1'],d:[9,17],s:[7,12],dir:-1,op:.9},dustn:{n:11,im:['sp1','bg1'],d:[9,17],s:[7,12],dir:-1,op:.8},bubm:{n:12,im:['bg1','bg2','sp1'],d:[6,12],s:[8,16],dir:-1,op:.75},spark:{n:12,im:['sp1'],d:[7,14],s:[8,14],dir:-1,op:1},
+  snow:{n:14,im:['sf1','sf2','sf2'],d:[7,14],s:[9,16],dir:1,op:.95},flower:{n:18,im:['fl1','fl2','fl3','pt1','pt2','pt3','pt4','fl1'],d:[7,13],s:[13,26],dir:1,op:1,spin:1},rain:{n:18,rd:1,d:[.55,1.1],dir:1,op:1}};
+ const fill=(box,kind)=>{if(box.dataset.fpk===kind)return;box.querySelectorAll(':scope>.fp').forEach(e=>e.remove());box.dataset.fpk=kind;if(!kind)return;const k=K[kind],H=Math.max(200,box.clientHeight||300);let h='';
+  for(let i=0;i<k.n;i++){const dur=R(...k.d),x=R(-5,100),dx1=R(-90,90),dx2=dx1+R(-90,90);
+   if(k.rd){const len=R(26,64);h+=`<i class="fp rd" style="left:${x.toFixed(1)}%;top:-${len.toFixed(0)}px;height:${len.toFixed(0)}px;--x1:${(dx1*.04).toFixed(0)}px;--y1:${(H*.55).toFixed(0)}px;--x2:${(dx1*.08).toFixed(0)}px;--y2:${(H+80).toFixed(0)}px;--op:${R(.4,.9).toFixed(2)};animation-duration:${dur.toFixed(2)}s;animation-delay:-${R(0,dur).toFixed(2)}s"></i>`;continue}
+   const im=k.im[i%k.im.length],sz=R(...k.s),y0=k.dir>0?R(-15,-4):R(80,105),dy=k.dir*R(.6,1.15)*H;
+   h+=`<i class="fp${k.spin?' spin':''}" style="left:${x.toFixed(1)}%;top:${y0.toFixed(1)}%;width:${sz.toFixed(0)}px;background-image:url(img/fx/${im}.png);--x1:${dx1.toFixed(0)}px;--y1:${(dy*R(.4,.6)).toFixed(0)}px;--x2:${dx2.toFixed(0)}px;--y2:${dy.toFixed(0)}px;--op:${R(k.op*.6,k.op).toFixed(2)};--ax:${R(-1,1).toFixed(2)};--ay:${R(-1,1).toFixed(2)};animation-duration:${dur.toFixed(2)}s${k.spin?','+R(1.6,4.2).toFixed(2)+'s':''};animation-delay:-${R(0,dur).toFixed(2)}s${k.spin?',-'+R(0,3).toFixed(2)+'s':''}"></i>`}
+  box.insertAdjacentHTML('beforeend',h)};
+ const upd=()=>{const w=wxNow(),n=todNow()==='night';
+  document.querySelectorAll('.wxl').forEach(b=>fill(b,['rain','snow','flower'].includes(w)?w:''));
+  document.querySelectorAll('.dustfx').forEach(b=>{const st=b.closest('.stage');const kind=st&&st.classList.contains('h-m')?'bubm':st&&st.classList.contains('h-r')?'spark':(w==='rain'||w==='snow')?'':n?'dustn':'dust';fill(b,kind)})};
+ const _r=render;render=function(){const r=_r.apply(this,arguments);setTimeout(upd,30);return r};const _s=applySky;applySky=function(){const r=_s.apply(this,arguments);setTimeout(upd,30);return r};setTimeout(upd,600);setInterval(upd,3000)}
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
  const it={id:uid(),title:v,date:t.dataset.k,done:false};S.todos.push(it);ui.fresh=it.id;save();island.flash('할 일을 저장했어요');

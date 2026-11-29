@@ -5,7 +5,28 @@ import numpy as np
 from engine import *
 from mats import *
 from env import env
+import trees
+from teal import teal_arr
 from PIL import Image
+
+
+def roadtile():
+    A, B2, G, HI = mixc('cr', 'pp', .3), mixc('cr2', 'sa', .25), mixc('sa', 'br', .35), C('pp')
+    def f(P, lp, n, p):
+        u = (P[:, 0] - np.sin(P[:, 2] * .05) * 1.2) / 1.05; v = P[:, 2] / 1.05
+        iu, iv = np.floor(u), np.floor(v); fu, fv = u - iu, v - iv
+        k = ((iu + iv) % 2)[:, None]
+        h = hash1(iu, iv, 3)[:, None]
+        alb = A[None] * (1 - k) + B2[None] * k
+        alb = alb * (.95 + h * .08)
+        inner = (np.abs(fu - .5) < .3) & (np.abs(fv - .5) < .3)
+        alb = np.where(inner[:, None] & (k > .5), alb * 1.04, alb)
+        hi = (fu < .08) | (fv > .92)
+        alb = np.where(hi[:, None], np.minimum(alb * 1.08, 1), alb)
+        gr = (fu > .95) | (fv < .05)
+        alb = np.where(gr[:, None], G[None], alb)
+        return (alb, None, np.full(len(P), .12))
+    return f
 
 
 def roadx(z): return math.sin(z * .05) * 1.2
@@ -33,7 +54,7 @@ def scene(kind, t, w):
     s.mats.update({
         'grass': M(solid('bg2', .3, .6, c2='lg')), 'grass2': MS(solid('gr', .3, 1.5, c2='mo')),
         'hill': MS(solid(mixc('lg', 'gr', .3), .2, .15, c2='mi')), 'hillf': MS(solid(mixc('mi', 'gr', .3), .15, .1)),
-        'road': M(bricks(mixc('cr', 'cr2', .5), mixc('sa', 'br', .3), .7, .35, c2=mixc('cr2', 'sa', .4), bevel=.25)),
+        'road': M(roadtile()),
         'wall': MS(solid(wall, .05, 1, c2=wall2)), 'roof': MS(solid(roof, .05, 1, c2=roof2)), 'gold': solid(mixc('sa', 'cr', .4), .05),
         'win': emit('cr', .9 if lampon or e['night'] else .0, alb=mixc(roof2, 'dp', .3)),
         'trunk': solid(mixc('br', 'sa', .2), .2, 4, c2='br'), 'leaf': MS(solid('mo', .35, 1.6, c2='gr')), 'leaf2': MS(solid('gr', .35, 1.6, c2='lg')),
@@ -178,17 +199,19 @@ def scene(kind, t, w):
             for j in range(3):
                 off = r2.normal(0, .28 * sc, 3); rr = r2.uniform(.32, .52) * sc
                 s.add('ell', lm[(j + seed) % 3], tuple(tp + off + np.array([0, .1 * sc, 0])), rad=(rr * 1.15, rr * .8, rr * 1.15), oid=g)
-    # 길 양쪽 가로수 (원근으로 줄지어)
-    k = 0
+    trees.setup(s, MS)
+    # 길 양쪽 가로수 (원근으로 줄지어, 종류 섞어서)
+    k = 0; row = ['fluffy', 'blossom', 'lime', 'apple', 'fluffy', 'cypress', 'blossom']
     for z in np.arange(-6, -36, -4.2):
         for sg in (-1, 1):
             x = roadx(z) + sg * (4.2 + rng.uniform(-.3, .3))
-            tree(x, z, 1.0 - (abs(z) / 80), 100 + k); k += 1
-    # 바깥쪽 숲 (겹겹이)
-    for i in range(26):
+            trees.add_tree(s, x, z, .95 - (abs(z) / 120), 100 + k, row[(k + (sg > 0)) % len(row)]); k += 1
+    # 바깥쪽 숲 (겹겹이, 실루엣 다양하게)
+    forest = ['pine', 'fluffy', 'deep', 'pine', 'willow', 'lime', 'cypress', 'blossom', 'pine', 'apple']
+    for i in range(30):
         sg = -1 if i % 2 else 1
-        z = rng.uniform(-44, -8); x = sg * rng.uniform(9, 26)
-        tree(x, z, rng.uniform(.9, 1.4), 200 + i, 'pine' if i % 3 == 0 else 'round')
+        z = rng.uniform(-44, -6); x = sg * (rng.uniform(6.2, 8.6) if i % 3 else rng.uniform(18, 28))
+        trees.add_tree(s, x, z, rng.uniform(.9, 1.4), 200 + i, forest[i % len(forest)])
     # 마을: 고깔 지붕 집들 · 작은 탑 · 성벽 (양옆 중경)
     s.mats.update({'hwall': MS(winpat(wl2, mixc(gl2, 'dp', .3), .5, .8, 1.1, 1.6)), 'hroof': MS(solid(roof2 if em else 'ro', .05, 1, c2=roof)),
                    'swall': MS(bricks(mixc(wl2, 'sa', .25), mixc(wl, 'dp', .35), .8, .4, c2=wl2))})
@@ -223,10 +246,10 @@ def scene(kind, t, w):
         R2 = rot('y', ay + .8) @ rot('z', tilt * .7); mid = base + R @ np.array([0, L * .55, 0])
         s.add('cyl', 'bark', tuple(mid), R=R2, r=.09, hgt=L * .7, oid=g); big_tips.append(mid + R2 @ np.array([0, L * .7, 0]))
     big_tips.append(np.array([6.35, 6.0, 4.0]))
-    for tp in big_tips:
-        for j in range(8):
-            off = r3.normal(0, .6, 3); rr = r3.uniform(.32, .58)
-            s.add('ell', ['leafa', 'leafb', 'leafc'][j % 3], tuple(tp + off + np.array([0, .3, 0])), rad=(rr * 1.2, rr * .8, rr * 1.2))
+    for i, tp in enumerate(big_tips):
+        for j in range(9):
+            off = r3.normal(0, .6, 3); rr = r3.uniform(.3, .55)
+            s.add('ell', ['t_teal', 't_lime', 't_deep'][(i + j) % 3], tuple(tp + off + np.array([0, .3, 0])), rad=(rr * 1.2, rr * .8, rr * 1.2))
     # 왼쪽 가로등
     g = s.group()
     s.add('cyl', 'iron', (-5.2, 0, 3.0), r=.09, hgt=4.2, oid=g)
@@ -246,7 +269,7 @@ def scene(kind, t, w):
         z = rng.uniform(-30, 8); x = roadx(z) + sg * rng.uniform(5.0, 14)
         for j in range(5):
             r = rng.uniform(.22, .42)
-            s.add('ell', ['leafa', 'leafb', 'leafc'][(k + j) % 3], (x + rng.uniform(-.5, .5), r * .7 + rng.uniform(0, .25), z + rng.uniform(-.4, .4)), rad=(r * 1.2, r * .85, r))
+            s.add('ell', ['t_teal', 't_lime', 't_blossom', 't_deep'][(k + j) % 4], (x + rng.uniform(-.5, .5), r * .7 + rng.uniform(0, .25), z + rng.uniform(-.4, .4)), rad=(r * 1.2, r * .85, r))
     for k in range(10):
         z = rng.uniform(-20, 9); x = roadx(z) + (1 if k % 2 else -1) * rng.uniform(3, 7)
         s.add('ell', 'hillf' if not snow else 'cloud', (x, .1, z), rad=(.4, .25, .35))
@@ -261,6 +284,7 @@ def scene(kind, t, w):
     if e['sk'] > .05: s.lights.append(dict(type='dir', dir=e['sdir'], col=e['scol'], k=.55 * e['sk'], shadow=True, wrap=.15))
     s.lights.append(dict(type='dir', dir=(.2, .6, 1), col=e['hz'] * .5 + .5, k=.3 * e['amb'], shadow=False))
     s.render(ao_n=4, ao_r=1.2, bloom=(.78, 1.6, 6.0, .35), dither=.045)
+    s.out = teal_arr(s.out, 26)
     return s
 
 
