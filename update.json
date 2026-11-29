@@ -1,8 +1,8 @@
 {
- "version": "4.6.1",
+ "version": "4.6.2",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "같이 놀기 다듬기: 빗자루 비행 함께 움직이기, 분홍 찻잔, 이젤, 말런이 그린 로망 그림, 에메랄드 시티 캐릭터 크기 줄임",
+ "notes": "빗자루 데이트: 둘이 한 몸처럼 함께 날기, 로망 자리 넉넉하게",
  "date": "2026-11-29",
  "files": [
   {
@@ -2182,8 +2182,8 @@
   },
   {
    "path": "index.html",
-   "size": 666055,
-   "sha256": "5e0948ab49a4fdaa0dc9954dcf6146e156450c12dc6029f670b6e7a9d5cceaf4"
+   "size": 667351,
+   "sha256": "1fdd8b44876f3c10781da3d8e83ded1e2a3b8e3f985c25478ac7aa3212ae9aad"
   },
   {
    "path": "js/confetti.js",
