@@ -180,3 +180,43 @@ def tufted(c, c2, s=.32):
         alb = np.where(sh & ~line[:, None] & ~btn[:, None], alb * .95, alb)
         return (alb,)
     return f
+
+
+def glinda_wall(base, band, flower, center, gold, s=.9):
+    A, Bd, F, Ce, G = C(base), C(band), C(flower), C(center), C(gold)
+    def f(P, lp, n, p):
+        a = np.abs(n).argmax(1)
+        u = np.where(a == 0, P[:, 2], P[:, 0]); v = P[:, 1]
+        fu = (u / s) % 2
+        onband = fu < 1
+        alb = np.where(onband[:, None], Bd[None], A[None])
+        line = (np.abs(fu - 1) < .035) | (fu < .035) | (np.abs(fu - 1.1) < .02) | (np.abs(fu - 1.9) < .02)
+        # 벚꽃 모양 (띠 위에)
+        cx = np.floor(u / s / 2) * 2 * s + s * .5; cy = np.floor(v / (s * 1.1)) * s * 1.1 + s * .55
+        dx = (u - cx) / s; dy = (v - cy) / s
+        r = np.hypot(dx, dy); th = np.arctan2(dy, dx)
+        petal = r < (.2 + .14 * np.abs(np.cos(2.5 * th)))
+        cen = r < .07
+        # 작은 금 다이아 (바탕 위)
+        ex = ((u / s) % 2) - 1.5; ey = ((v / (s * 1.1)) % 1) - .5
+        dia = (np.abs(ex) + np.abs(ey) * 1.4 < .12) & ~onband
+        alb = np.where((petal & onband)[:, None], F[None], alb)
+        alb = np.where((cen & onband)[:, None], Ce[None], alb)
+        alb = np.where(line[:, None] | dia[:, None], G[None], alb)
+        return (alb,)
+    return f
+
+
+def picture(path, frame_w=.0):
+    from PIL import Image as _I
+    im = np.asarray(_I.open(path).convert('RGBA')).astype(np.float64) / 255
+    H, W = im.shape[:2]
+    bg = C('lp') * .55 + C('pp') * .45
+    def f(P, lp, n, p):
+        h = np.array(p.k['h'])
+        u = (lp[:, 2] / h[2] * .5 + .5); v = 1 - (lp[:, 1] / h[1] * .5 + .5)
+        x = np.clip((u * W).astype(int), 0, W - 1); y = np.clip((v * H).astype(int), 0, H - 1)
+        px = im[y, x]
+        alb = px[:, :3] * px[:, 3:4] + bg[None] * (1 - px[:, 3:4])
+        return (alb, alb * .25)
+    return f

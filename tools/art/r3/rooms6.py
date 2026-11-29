@@ -6,6 +6,7 @@ from engine import *
 from mats import *
 from env import env
 from teal import teal_arr
+from trees import tuft as tuft_mat
 from rooms4 import B, shell, outside, finish, dust, lights_common, RX, RY, RZ0, RZ1
 
 SB, SB2, LAV = np.array([186, 222, 250]) / 255, np.array([146, 196, 240]) / 255, np.array([214, 196, 244]) / 255
@@ -74,11 +75,11 @@ def roman(t, w):
     s.sky = e['sky']; s.skyglow = True; s.skyk = 1.0
     sd = e['sdir']
     s.mats.update({
-        'back': stripes(mixc('lp', 'pk', .25), mixc('lp', 'pp', .25), .45, 0), 'side': stripes(mixc('lp', 'pk', .25), mixc('lp', 'pp', .25), .45, 2),
+        'back': glinda_wall(mixc('lp', 'pp', .45), mixc('lp', 'pk', .3), mixc('pp', 'lp', .2), 'pk', np.array([232, 196, 124]) / 255), 'side': glinda_wall(mixc('lp', 'pp', .45), mixc('lp', 'pk', .3), mixc('pp', 'lp', .2), 'pk', np.array([232, 196, 124]) / 255),
         'floor': floor_mat(sd, e['sk']), 'ceil': sky_ceiling(),
         'wains': panels(mixc('pp', 'lp', .3), mixc('sa', 'cr', .4)), 'gold': solid(mixc('sa', 'cr', .5), .1, 6), 'goldL': solid(mixc('cr', 'pp', .3), .05, 6),
         'stain': stain_mat(.42 if t != 'night' else .2), 'sheer': solid(mixc('pp', 'lp', .3), .02), 'curt': stripes('pk', mixc('pk', 'lp', .4), .2, 0),
-        'pp': solid('pp', .02), 'lpink': solid('lp', .02), 'pink': solid('pk', .03, 4), 'rose': solid('ro', .04, 4),
+        'pp': solid('pp', .02), 'lpink': solid('lp', .02), 'pink': solid(mixc('pk', 'lp', .45), .03, 4), 'rose': solid(mixc('pk', 'ro', .35), .04, 4),
         'blue': emit(SB, .22, alb=SB), 'blue2': emit(SB2, .22, alb=SB2), 'lav': solid(LAV, .03),
         'mirror': emit(mixc('mi', 'pp', .4), .55), 'crys': emit(SB, .9, alb='pp'), 'crysP': emit(C('lp'), .9, alb='pp'),
         'flame': emit('cr', 2.4), 'wax': solid('pp', .02),
@@ -149,7 +150,7 @@ def roman(t, w):
     s.lights.append(dict(type='pt', pos=np.array([0, RY - 1.5, cz_]), col=C('cr'), range=11, k=.8 * (.5 + .5 * e['lamp']), shadow=False))
     s.lights.append(dict(type='pt', pos=np.array([0, RY - 2.2, cz_ + 1]), col=SB, range=6, k=.35, shadow=False))
     # ---- 앤티크 가구 ----
-    s.mats.update({'gold': solid(np.array([226, 186, 110]) / 255, .1, 6), 'goldL': solid(np.array([240, 210, 140]) / 255, .06, 6), 'tuft': tufted(mixc('ro', 'pk', .35), mixc('wi', 'ro', .3)), 'tuftL': tufted(mixc('lp', 'pp', .35), mixc('pk', 'lp', .4)),
+    s.mats.update({'gold': solid(np.array([226, 186, 110]) / 255, .1, 6), 'goldL': solid(np.array([240, 210, 140]) / 255, .06, 6), 'tuft': tufted(mixc('pk', 'lp', .35), mixc('ro', 'pk', .4)), 'tuftL': tufted(mixc('lp', 'pp', .35), mixc('pk', 'lp', .4)),
                    'ivory': emit(np.array([255, 250, 238]) / 255, .2, alb=np.array([255, 250, 238]) / 255), 'ivoryD': emit(np.array([248, 234, 214]) / 255, .15, alb=np.array([248, 234, 214]) / 255), 'quilt': stripes(mixc('pk', 'lp', .2), mixc('lp', 'pp', .4), .16, 2),
                    'ruffle': solid(mixc('lp', 'pp', .25), .03), 'perf1': emit(LAV, .3, alb=LAV), 'perf2': emit(C('pk'), .3, alb=C('pk')), 'perf3': emit(SB, .3, alb=SB),
                    'globe': solid(SB2, .25, 4, c2=mixc('mi', 'gr', .3)), 'harp': solid(mixc('sa', 'cr', .55), .06, 6), 'string': solid('pp', 0)})
@@ -273,9 +274,44 @@ def roman(t, w):
     s.add('ell', 'tuft', (cx_ + .45, 1.5, tz), rad=(.1, .7, .5), oid=g3); s.add('tor', 'goldL', (cx_ + .45, 1.5, tz), R=rot('z', math.pi / 2), RR=.52, r=.04)
     for sg in (-1, 1): s.add('ell', 'pink', (cx_, 1.0, tz + sg * .5), rad=(.5, .1, .09), oid=g3)
     for dx, dz in ((-.4, -.4), (-.4, .4), (.4, -.4), (.4, .4)): leg(cx_ + dx, tz + dz, .6, dx, dz, r=.04, g=g3)
+    # ---- 빈 곳 채우기: 옷 행거 · 구두 상자 · 구두 · 로망 초상화 · 벚꽃 화분 · 꽃 병풍 ----
+    s.mats.update({'portrait': picture('/home/claude/app6/img/pink-c.png'), 'dress1': solid(mixc('pk', 'lp', .3), .05, 5), 'dress2': solid(LAV, .05, 5), 'dress3': solid(SB, .05, 5), 'dress4': solid(mixc('pp', 'lp', .3), .05, 5), 'dress5': solid(mixc('ro', 'pk', .5), .05, 5),
+                   'sbox': stripes(mixc('lp', 'pp', .3), mixc('pk', 'lp', .3), .12, 0), 'shoe': solid(mixc('ro', 'pk', .4), .05, 6), 'shoeG': solid(np.array([236, 200, 130]) / 255, .05, 6),
+                   'scr': glinda_wall(mixc('pp', 'lp', .4), mixc('lp', 'pk', .2), 'pp', 'pk', np.array([232, 196, 124]) / 255, .45),
+                   'sak': tuft_mat(mixc('pk', 'lp', .3), mixc('lp', 'pp', .3), 'pp')})
+    # 로망 초상화 (왼쪽 벽)
+    g = s.group()
+    B(s, 'goldL', (-RX + .1, 4.3, -.4), (.08, .9, .75), oid=g)
+    B(s, 'portrait', (-RX + .16, 4.3, -.4), (.04, .78, .62), oid=g, noline=True)
+    crest(-RX + .14, 5.35, -.4, .18, ax='x')
+    for dz in (-.85, .85): s.add('ell', 'fp', (-RX + .2, 5.1, -.4 + dz), rad=(.1, .14, .14))
+    # 분홍 옷 행거 (왼쪽 벽 앞)
+    hx0, hz0, hz1 = -RX + .7, -1.6, .6
+    for z in (hz0, hz1): s.add('cyl', 'goldL', (hx0, 0, z), r=.05, hgt=3.0); s.add('ell', 'goldL', (hx0, 3.05, z), rad=(.09, .09, .09))
+    s.add('cyl', 'goldL', (hx0, 2.95, hz0), R=rot('x', math.pi / 2), r=.035, hgt=hz1 - hz0)
+    for z in (hz0, hz1): s.add('cyl', 'goldL', (hx0 - .35, .05, z), R=rot('z', math.pi / 2), r=.03, hgt=.7)
+    for k, m in enumerate(['dress1', 'dress3', 'dress4', 'dress2', 'dress5', 'dress1']):
+        z = hz0 + .3 + k * .38
+        s.add('cyl', 'goldL', (hx0, 2.82, z), R=rot('x', math.pi / 2), r=.015, hgt=.3)
+        B(s, m, (hx0, 2.45, z), (.16, .35, .1))
+        s.add('cone', m, (hx0, 1.05, z), r=.32, hgt=1.15)
+        s.add('ell', m, (hx0, 2.05, z), rad=(.17, .12, .12))
+    # 구두 상자 + 구두
+    for k, (x, z, y) in enumerate([(-5.9, 1.6, 0), (-5.9, 1.6, .42), (-5.3, 2.3, 0), (-5.9, 1.6, .84), (-5.3, 2.3, .42)]):
+        B(s, 'sbox', (x, y + .2, z), (.42, .2, .3)); B(s, 'lpink', (x, y + .41, z), (.44, .02, .32))
+    for k, (x, z, m) in enumerate([(-4.6, 2.6, 'shoe'), (-4.35, 2.65, 'shoe'), (-4.0, 1.9, 'shoeG'), (-3.8, 2.0, 'shoeG')]):
+        s.add('ell', m, (x, .1, z), rad=(.09, .08, .2)); s.add('cyl', m, (x, 0, z - .14), r=.025, hgt=.18); s.add('ell', 'fp', (x, .18, z + .1), rad=(.05, .04, .04))
+    # 벚꽃 화분 나무 (왼쪽 안쪽)
+    tx2, tz2 = -2.4, -6.8
+    s.add('cyl', 'lpink', (tx2, 0, tz2), r=.38, hgt=.6); s.add('tor', 'goldL', (tx2, .6, tz2), RR=.38, r=.05)
+    s.add('cyl', 'shoeG', (tx2, .6, tz2), r=.07, hgt=1.4, R=rot('z', .1))
+    rng2 = np.random.default_rng(31)
+    for k in range(26):
+        a = rng2.uniform(0, 6.28); r = rng2.uniform(0, .75); y = 2.2 + rng2.uniform(-.4, .5)
+        s.add('ell', 'sak' if k % 3 else 'fw', (tx2 + math.cos(a) * r, y, tz2 + math.sin(a) * r * .7), rad=(.2, .17, .18))
     # 둥근 러그 (가운데) + 쿠션
     s.add('ell', 'rug', (-.2, .01, 2.3), rad=(3.2, .04, 1.8))
-    s.add('ell', 'tuftL', (-4.3, .3, 3.2), rad=(.55, .28, .45)); s.add('ell', 'rose', (-3.7, .25, 3.7), rad=(.45, .23, .4))
+    s.add('ell', 'tuftL', (-4.0, .3, 3.6), rad=(.55, .28, .45)); s.add('ell', 'rose', (-3.4, .25, 4.1), rad=(.45, .23, .4))
     vase(-5.8, 4.4, .7, 'ivory')
     # 빛: 밝고 맑게
     vol = lights_common(s, e, 0, mixc('lp', 'pp', .45) * .98, mixc('lp', 'pk', .3) * .88, mixc('cr', 'pk', .25), .03, k=.55)
