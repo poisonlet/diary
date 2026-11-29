@@ -1,8 +1,8 @@
 {
- "version": "3.8.0",
+ "version": "3.8.1",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "말런·로망 창과 무대를 크게, 캐릭터도 무대 크기에 맞춰 커져요. 대시보드에선 배너 바로 아래로 옮겼어요.",
+ "notes": "말런 홍조 가운데로 · 말풍선을 말하는 캐릭터 머리 위에, 항상 맨 위로",
  "date": "2026-11-29",
  "files": [
   {
@@ -1727,8 +1727,8 @@
   },
   {
    "path": "index.html",
-   "size": 561287,
-   "sha256": "e567c63bad9709953f51a9f64f35bd5e1b808fc7665e461eba69cfcb98939ff4"
+   "size": 563412,
+   "sha256": "6ac945f39c340fb469d77423e2b1dad559fa39ac929e75ddd1b5a9e4a0f4ef3f"
   },
   {
    "path": "js/confetti.js",

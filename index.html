@@ -2125,6 +2125,12 @@ html body.glass.pix .stage:not(.house) .ch2,html body.glass.pix .stage:not(.hous
 html body.glass.pix .dcl .hello .stage{min-height:310px}
 html body.glass.pix .dcl .hello{margin-top:0}
 .dks .stage .tb1,.dks .stage .tb2{font-size:12px}
+
+/* v3.8.1 홍조 가운데 · 말풍선 머리 위 */
+html body.glass.pix .who-m .b1{left:29%;top:73%;width:14%}
+html body.glass.pix .who-m .b2{left:49.5%;top:73%;width:14%}
+html body.glass.pix :is(.tb1,.tb2).hd{z-index:60!important;max-width:min(62%,260px)}
+html body.glass.pix :is(.tb1,.tb2).hd::after{display:block!important;left:var(--tx,26px)!important;right:auto!important;margin-left:-5px}
 </style>
 </head>
 <body class="glass pix">
@@ -4465,6 +4471,18 @@ houseHTML=function(k){const H=HOUSE2[k];return`<div class="stage house h-${k}"><
 if(DWK==='stage')setTimeout(()=>{try{if(innerWidth<600||innerHeight<430){const w=Math.min(720,screen.availWidth-20),h=Math.min(540,screen.availHeight-20);resizeTo(w,h);
  const x=Math.min(screenX,screen.availLeft+screen.availWidth-w-10),y=Math.min(screenY,screen.availTop+screen.availHeight-h-10);moveTo(Math.max(screen.availLeft,x),Math.max(screen.availTop,y))}}catch(_){}},400);
 
+
+/* v3.8.1 말풍선: 말하는 캐릭터 머리 위에, 항상 맨 위 */
+{const chOfB=b=>{const box=b.parentElement;if(!box)return null;return box.querySelector(':scope>.chw.who-'+(b.classList.contains('tb1')?'m':'r'))};
+ const place=b=>{const ch=chOfB(b),box=b.parentElement;if(!ch||!box)return;const br=box.getBoundingClientRect(),cr=(ch.querySelector('.chimg')||ch).getBoundingClientRect();if(!cr.width)return;
+  const sx=br.width/(box.offsetWidth||br.width)||1,cx=(cr.left+cr.width/2-br.left)/sx-box.clientLeft,top=(cr.top-br.top)/sx-box.clientTop;
+  const w=b.offsetWidth,h=b.offsetHeight,W=box.clientWidth;let x=Math.round(cx-w/2);x=Math.max(8,Math.min(W-w-8,x));
+  let y=Math.round(top-h-16);if(y<8)y=8;if(!b.classList.contains('hd'))b.classList.add('hd');b.style.setProperty('left',x+'px','important');b.style.setProperty('right','auto','important');b.style.setProperty('top',y+'px','important');b.style.setProperty('bottom','auto','important');
+  b.style.setProperty('--tx',Math.max(12,Math.min(w-12,Math.round(cx-x)))+'px')};
+ new MutationObserver(ms=>{for(const m of ms){const t=m.target;if(t.classList&&(t.classList.contains('tb1')||t.classList.contains('tb2'))&&t.classList.contains('on'))place(t)}}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class']});
+ new MutationObserver(ms=>{for(const m of ms){const t=m.target.nodeType===1?m.target:m.target.parentElement;if(t&&t.classList&&(t.classList.contains('tb1')||t.classList.contains('tb2')))place(t)}}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
+ setInterval(()=>{if(document.hidden)return;document.querySelectorAll('.tb1.on,.tb2.on').forEach(place)},300);
+ window.__placeBub=place}
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
  const it={id:uid(),title:v,date:t.dataset.k,done:false};S.todos.push(it);ui.fresh=it.id;save();island.flash('할 일을 저장했어요');
