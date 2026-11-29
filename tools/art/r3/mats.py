@@ -163,3 +163,20 @@ def banner(c, border, emb):
         alb = np.where((crown | heart)[:, None], E[None], alb)
         return (alb,)
     return f
+
+
+def tufted(c, c2, s=.32):
+    A, Bc = C(c), C(c2)
+    def f(P, lp, n, p):
+        a = np.abs(n).argmax(1)
+        u = np.where(a == 0, P[:, 2], P[:, 0]); v = np.where(a == 1, P[:, 2], P[:, 1])
+        uu = (u + v) / s; vv = (u - v) / s
+        fu = uu - np.floor(uu); fv = vv - np.floor(vv)
+        line = (fu < .1) | (fv < .1)
+        btn = (np.abs(fu - .5) < .12) & (np.abs(fv - .5) < .12)
+        alb = np.where(line[:, None], A[None] * .9, A[None])
+        alb = np.where(btn[:, None], Bc[None], alb)
+        sh = (np.minimum(np.minimum(fu, 1 - fu), np.minimum(fv, 1 - fv)) < .22)[:, None]
+        alb = np.where(sh & ~line[:, None] & ~btn[:, None], alb * .95, alb)
+        return (alb,)
+    return f

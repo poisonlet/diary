@@ -1,8 +1,8 @@
 {
- "version": "4.1.0",
+ "version": "4.2.0",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "다양한 나무·타일 길·청록빛 초록, 하렐퀸 배경, 새 개구리(말런과 따로)·말런 방 개구리 등장과 조명, 빗자루 위치, 입자 하나하나 다른 움직임·입체 꽃비·투명한 비, 로망 방 밝은 분홍, 대사 기록 얼굴·색, 시간대 고르기",
+ "notes": "대화별로 묶인 지난 대사, 청록 개구리, 로망 방 파스텔 조명·앤티크 가구, 캘린더에서 날씨·시간 바꾸기, 마법솥 놀이와 개구리 대폭발, 다툼 이벤트(대사 30)와 새 대사 30",
  "date": "2026-11-29",
  "files": [
   {
@@ -1127,88 +1127,88 @@
   },
   {
    "path": "img/house/room-r-eve-clear.png",
-   "size": 45460,
-   "sha256": "20bf1ade5077613de3150279e1eacf276cdcb0d294ca4bae6f537df6222d80f2"
+   "size": 50580,
+   "sha256": "5e041c8473d694090bcdbf16792734b096e2f8efd6592291d2c7fef542fd5487"
   },
   {
    "path": "img/house/room-r-eve-flower.png",
-   "size": 45460,
-   "sha256": "20bf1ade5077613de3150279e1eacf276cdcb0d294ca4bae6f537df6222d80f2"
+   "size": 50580,
+   "sha256": "5e041c8473d694090bcdbf16792734b096e2f8efd6592291d2c7fef542fd5487"
   },
   {
    "path": "img/house/room-r-eve-rain.png",
-   "size": 41154,
-   "sha256": "61588c183958cdf5acbacdef15b26498d427a5910eccc026f385be4e8c59820b"
+   "size": 46070,
+   "sha256": "10653bef52477592de70059883cb781d3cf4a03bfdca0e025cf6626bed4245fc"
   },
   {
    "path": "img/house/room-r-eve-snow.png",
-   "size": 43236,
-   "sha256": "bdcc3b8341091f49c53ee13930d7b90f10976002bd1e728ae30eb408ba7dc3f3"
+   "size": 48798,
+   "sha256": "f40a2fe2fb6b77ff98a8f4babf8756044069a14f7976e26896f3e1230223fa11"
   },
   {
    "path": "img/house/room-r-morn-clear.png",
-   "size": 44876,
-   "sha256": "bd1f53a3a655b0b93084d3b5641d44616ee76eb2452749c357df376f840cb6c8"
+   "size": 49867,
+   "sha256": "88c343a9c49da347ace6d7cb58eb20d026037bda038cbf65a37e9ffc2f3e39b4"
   },
   {
    "path": "img/house/room-r-morn-flower.png",
-   "size": 44876,
-   "sha256": "bd1f53a3a655b0b93084d3b5641d44616ee76eb2452749c357df376f840cb6c8"
+   "size": 49867,
+   "sha256": "88c343a9c49da347ace6d7cb58eb20d026037bda038cbf65a37e9ffc2f3e39b4"
   },
   {
    "path": "img/house/room-r-morn-rain.png",
-   "size": 40859,
-   "sha256": "b68eb216cc1f6c2227f24e17e0dc402bc58e40d12c7f87251ce04b6157dc678a"
+   "size": 46023,
+   "sha256": "4309ebeaa604949984f8e735dbf2fc600dca2fb2a32c1dddd34b32e7d49219ac"
   },
   {
    "path": "img/house/room-r-morn-snow.png",
-   "size": 42164,
-   "sha256": "a3b1aa4acaa92e98707e73743745886384a09d598b67c35c490bda21df2a5ae2"
+   "size": 47086,
+   "sha256": "ff9b79c9c00ee511a618553bd222bedb96a5f89cc7266a3e76fa44d2cc55c838"
   },
   {
    "path": "img/house/room-r-night-clear.png",
-   "size": 42676,
-   "sha256": "1acaa97a1ec51a00e396eb1eb14b9d8fac55c17f45dd920f7a5fff7f3c7458f7"
+   "size": 48678,
+   "sha256": "8c7ac904195e8cba2b9dc6af8525a8c8606605cf00c52e2f001696468d2dbabd"
   },
   {
    "path": "img/house/room-r-night-flower.png",
-   "size": 42676,
-   "sha256": "1acaa97a1ec51a00e396eb1eb14b9d8fac55c17f45dd920f7a5fff7f3c7458f7"
+   "size": 48678,
+   "sha256": "8c7ac904195e8cba2b9dc6af8525a8c8606605cf00c52e2f001696468d2dbabd"
   },
   {
    "path": "img/house/room-r-night-rain.png",
-   "size": 41157,
-   "sha256": "60ad4dc1efc19aa39e0548f5a6a837c0be67b6dd88bf1f9216d3b57b0dc1363d"
+   "size": 46192,
+   "sha256": "ce2e5937678ace2a3dd3b09a5f34443d519e2376cd2c803b31f6edec5d142100"
   },
   {
    "path": "img/house/room-r-night-snow.png",
-   "size": 43104,
-   "sha256": "dc908a93253ecb5270a87ad0ab7174438bee0ca124960f0a95d31b4b324850e1"
+   "size": 48111,
+   "sha256": "8376016fcd573e48e2cb1c035378aaff8346602b26c5251696ef73f649dafbf9"
   },
   {
    "path": "img/house/room-r-noon-clear.png",
-   "size": 42244,
-   "sha256": "00134b1153ede57366c73ef2f925159e2d383969b631524bd5eea47e523ecdb3"
+   "size": 47889,
+   "sha256": "eedfd1e7e42fcb78338b75f325844f3d2ed69aa7e275e25dbe51c5e8691d5248"
   },
   {
    "path": "img/house/room-r-noon-flower.png",
-   "size": 42244,
-   "sha256": "00134b1153ede57366c73ef2f925159e2d383969b631524bd5eea47e523ecdb3"
+   "size": 47889,
+   "sha256": "eedfd1e7e42fcb78338b75f325844f3d2ed69aa7e275e25dbe51c5e8691d5248"
   },
   {
    "path": "img/house/room-r-noon-rain.png",
-   "size": 40571,
-   "sha256": "9d58312026adf5efe7bf6ddeab248a34e8b10f37fb8bc81d50ad54b4bc9a7865"
+   "size": 45687,
+   "sha256": "ee2eb3194152b7fd7657fd3981be38c373090c7435941f08cb53f664437d9b31"
   },
   {
    "path": "img/house/room-r-noon-snow.png",
-   "size": 40963,
-   "sha256": "3cf5e0dc5fb32ba11fcc0ffc6fa373fc0dee882805cf350f6700a78712dea09c"
+   "size": 46263,
+   "sha256": "c68277fc589c227caf0195fb9fd148f2b141123cebba2d7937efc6e5444a28e8"
   },
   {
    "path": "img/house/room-r.png",
-   "size": 42244,
-   "sha256": "00134b1153ede57366c73ef2f925159e2d383969b631524bd5eea47e523ecdb3"
+   "size": 47889,
+   "sha256": "eedfd1e7e42fcb78338b75f325844f3d2ed69aa7e275e25dbe51c5e8691d5248"
   },
   {
    "path": "img/house/rose.png",
@@ -1337,8 +1337,8 @@
   },
   {
    "path": "img/prop/frog.png",
-   "size": 344,
-   "sha256": "7bcc9daa2d02911835d6ce29e5273ce779b77a75b85f4eb9cb61d4f69c4d2648"
+   "size": 345,
+   "sha256": "c8795bbbaf64c8d840bcca20b6fc58d3b660cfd90abcdbe7561c5ae09d2e90a5"
   },
   {
    "path": "img/prop/sm1.png",
@@ -2167,8 +2167,8 @@
   },
   {
    "path": "index.html",
-   "size": 597900,
-   "sha256": "65f9b959fba73eee5c39eaaff4ecfe62e8c51f5d631d20a0c5859f0bb978422a"
+   "size": 618574,
+   "sha256": "733340c5e947a02a6ffd76050cd89aff27c6ef485db31786fba4ce6eef34063b"
   },
   {
    "path": "js/confetti.js",

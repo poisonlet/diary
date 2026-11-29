@@ -2278,6 +2278,43 @@ html body ::-webkit-scrollbar-thumb:hover{background:#f7a0b4;box-shadow:inset 0 
 html body ::-webkit-scrollbar-corner{background:transparent}
 html body ::-webkit-scrollbar-button{display:none}
 .wxpick h4{grid-column:1/-1;margin:6px 0 0;font-size:12px;color:#3f9a7c}
+
+/* v4.2 대화 묶음 · 로망 방 조명 · 마법솥 · 다툼 */
+.tlog{gap:14px!important}
+.tlog .tgrp{display:flex;flex-direction:column;gap:5px;padding:8px 8px 10px;background:#fffdf8;box-shadow:inset 0 0 0 2px #f3d9c4,0 3px 0 #f3d9c4}
+.tlog .tgrp header{display:flex;justify-content:space-between;align-items:center;padding:0 2px 4px;border-bottom:2px dashed #f3d9c4;margin-bottom:2px}
+.tlog .tgrp header span{font-size:12px;color:#c0506f}.tlog .tgrp header i{font-style:normal;font-size:10px;color:#a38a6a}
+.tlog .tl{grid-template-columns:36px 1fr!important}
+html body .stage.h-r .chw>img:not(.emo):not(.blush){filter:brightness(1.1) saturate(.88) contrast(.94) drop-shadow(0 0 2px rgba(255,236,244,.9)) drop-shadow(0 0 8px rgba(255,200,222,.45))!important}
+/* 마법솥 */
+.brew{position:absolute;left:50%;bottom:4%;translate:-50% 0;z-index:9;width:min(92%,420px);padding:10px 12px 12px;background:#f4fff8;box-shadow:inset 0 0 0 3px #3f9a7c,0 4px 0 #24604f;display:flex;flex-direction:column;gap:7px;animation:mpop .25s steps(5)}
+.brew b{color:#24604f;font-size:14px}.brew p{margin:0;font-size:12px;color:#3f7a66}
+.brew .bslot{display:flex;gap:8px}.brew .bslot>*{width:30px;height:30px;box-shadow:inset 0 0 0 2px #7bc5ac;background:#e4f6ec;image-rendering:pixelated;padding:4px;box-sizing:border-box}
+.brew .bings{display:flex;flex-wrap:wrap;gap:5px}.brew .chip[disabled]{opacity:.4;cursor:default}
+.brew .bx{align-self:flex-end}
+.stage.h-m.plop .hlite::before{animation:hlPlop .5s steps(5)}
+@keyframes hlPlop{0%{opacity:1;filter:brightness(1)}40%{opacity:1;filter:brightness(2.2)}100%{opacity:.8;filter:brightness(1)}}
+.stage.h-m.brewing .hlite::before{animation:hlBrew .4s steps(4) infinite}
+@keyframes hlBrew{0%,100%{opacity:1;filter:brightness(1.4)}50%{opacity:1;filter:brightness(2.4) hue-rotate(20deg)}}
+.stage.h-m.brewok::after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(40% 40% at 37.6% 55%,rgba(170,255,200,.8),transparent 70%);animation:flashOk 1.6s steps(8) forwards}
+.stage.h-m.brewbad::after{content:"";position:absolute;inset:0;z-index:8;pointer-events:none;background:radial-gradient(30% 34% at 37.6% 50%,rgba(150,90,190,.75),transparent 70%);animation:flashOk 1.8s steps(9) forwards}
+@keyframes flashOk{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.chw.stir{animation:stir .5s steps(4) infinite!important}
+@keyframes stir{0%,100%{translate:0 0;rotate:0deg}25%{translate:-3px 0;rotate:-3deg}75%{translate:3px 0;rotate:3deg}}
+.hfrogs .hf2{position:absolute;left:37.6%;top:52%;image-rendering:pixelated;filter:drop-shadow(0 0 3px rgba(120,240,190,.9)) drop-shadow(0 0 7px rgba(90,220,170,.4));animation:hfFly 1.1s cubic-bezier(.3,.7,.4,1) both,hfIdle 3s steps(30) infinite;pointer-events:auto;cursor:pointer}
+@keyframes hfFly{0%{left:37.6%;top:52%;transform:scale(.2)}45%{top:var(--pk)}100%{left:var(--ex);top:var(--ey);transform:scale(1)}}
+.hfrogs .hf2:active{translate:0 -14px}
+/* 다툼 */
+.chw.qangry{animation:qShake .32s steps(4) infinite!important;z-index:5}
+@keyframes qShake{0%,100%{translate:0 0}25%{translate:-3px -2px}50%{translate:3px 0}75%{translate:-2px 1px}}
+html body .stage .chw.qangry>img:not(.emo):not(.blush){filter:saturate(1.35) hue-rotate(-10deg) brightness(1.04) drop-shadow(0 0 4px rgba(255,90,120,.7))!important}
+.chw.qsulk{animation:qSulk 2.2s ease-in-out infinite!important}
+@keyframes qSulk{0%,100%{transform:scale(.95,.9) translateY(5%)}50%{transform:scale(.93,.87) translateY(6.5%)}}
+html body .stage .chw.qsulk>img:not(.emo):not(.blush){filter:brightness(.88) saturate(.75)!important}
+.qfx{position:absolute;inset:0;pointer-events:none;z-index:6}
+.qfx b{position:absolute;left:66%;top:40%;width:5%;aspect-ratio:1;background:url(img/fx/smoke.png) center/100% no-repeat;image-rendering:pixelated;filter:hue-rotate(150deg) saturate(2) brightness(1.1);opacity:0;animation:qSteam 1.4s steps(7) infinite}
+.qfx b:nth-child(2){left:72%;animation-delay:.45s}.qfx b:nth-child(3){left:61%;animation-delay:.9s}
+@keyframes qSteam{0%{opacity:0;transform:translateY(0) scale(.5)}30%{opacity:.9}100%{opacity:0;transform:translateY(-160%) scale(1.3)}}
 </style>
 </head>
 <body class="glass pix">
@@ -4691,7 +4728,7 @@ HOUSE2.r.spots=[['mirror','거울 보기',[29.4,46.7,8.4,19.4]],['wardrobe','옷
  const _r=render;render=function(){const r=_r.apply(this,arguments);try{fix()}catch(_){}return r};setTimeout(fix,0)}
 /* v4.0 대사 기록 */
 {const KEY='madiary.tlog';let LOG=[];try{LOG=JSON.parse(localStorage.getItem(KEY)||'[]')}catch(_){}
- const rec=(w,t)=>{t=(t||'').trim();if(!t)return;const last=LOG[LOG.length-1];if(last&&last.t===t&&Date.now()-last.ts<10000)return;LOG.push({w,t,ts:Date.now()});if(LOG.length>300)LOG=LOG.slice(-300);try{localStorage.setItem(KEY,JSON.stringify(LOG))}catch(_){}};
+ const rec=(w,t)=>{t=(t||'').trim();if(!t)return;const last=LOG[LOG.length-1];if(last&&last.t===t&&Date.now()-last.ts<10000)return;LOG.push({w,t,ts:Date.now(),c:window.__cv||0});if(LOG.length>300)LOG=LOG.slice(-300);try{localStorage.setItem(KEY,JSON.stringify(LOG))}catch(_){}};
  new MutationObserver(ms=>{for(const m of ms){const el=m.target;if(!el.classList||!(el.classList.contains('tb1')||el.classList.contains('tb2')))continue;if(el.classList.contains('on')&&!/(^|\s)on(\s|$)/.test(m.oldValue||''))rec(el.classList.contains('tb1')?'m':'r',el.textContent)}}).observe(document.documentElement,{subtree:true,attributes:true,attributeFilter:['class'],attributeOldValue:true});
  const _a=act;act=function(el,e){const a=el&&el.dataset&&el.dataset.act;
   if(a==='talklog'){const rows=LOG.slice().reverse().map(x=>{const d=new Date(x.ts);return`<div class="tl ${x.w}"><b>${x.w==='m'?'말런':'로망'}</b><span>${esc(x.t)}</span><i>${d.getMonth()+1}.${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}</i></div>`}).join('');modal('지난 대사',`<div class="tlog">${rows||'<div class="none">아직 나눈 대사가 없어요.</div>'}</div>`);return}
@@ -4724,7 +4761,7 @@ HOUSE2.r.spots=[['mirror','거울 보기',[29.4,46.7,8.4,19.4]],['wardrobe','옷
  const _r=render;render=function(){const r=_r.apply(this,arguments);setTimeout(out,50);return r};setTimeout(out,400);addEventListener('resize',()=>{document.querySelectorAll('.stage>.sfrog').forEach(f=>f.remove());render()})}
 /* v4.1 말런 방: 조명 + 반짝이 개구리들 */
 {const _h=houseHTML;houseHTML=function(k){let h=_h(k);if(k!=='m')return h;
-  const F=[[12,78,6.5],[24,88,4.2],[70,86,5.4],[82,76,3.6],[90,90,7],[60,92,3.2],[30,70,3]];
+  const F=[];
   let fx='<i class="hlite"><i></i></i><i class="hfrogs">'+F.map(([x,y,w],i)=>`<img class="hf" src="img/prop/frog.png" alt="" style="left:${x}%;top:${y-w*.7}%;width:${w}%;animation-delay:${(.15+i*.22).toFixed(2)}s,${(1+i*.4).toFixed(2)}s"><i class="spk" style="left:${x+w*.6}%;top:${y-w*1.1}%;animation-delay:-${(i*.3).toFixed(1)}s"></i>`).join('')+'</i>';
   return h.replace(/(<div class="hroom[^"]*"[^>]*>)/,'$1'+fx)}}
 /* v4.1 자유 입자: 하나하나 다른 길·속도 */
@@ -4741,6 +4778,116 @@ HOUSE2.r.spots=[['mirror','거울 보기',[29.4,46.7,8.4,19.4]],['wardrobe','옷
   document.querySelectorAll('.wxl').forEach(b=>fill(b,['rain','snow','flower'].includes(w)?w:''));
   document.querySelectorAll('.dustfx').forEach(b=>{const st=b.closest('.stage');const kind=st&&st.classList.contains('h-m')?'bubm':st&&st.classList.contains('h-r')?'spark':(w==='rain'||w==='snow')?'':n?'dustn':'dust';fill(b,kind)})};
  const _r=render;render=function(){const r=_r.apply(this,arguments);setTimeout(upd,30);return r};const _s=applySky;applySky=function(){const r=_s.apply(this,arguments);setTimeout(upd,30);return r};setTimeout(upd,600);setInterval(upd,3000)}
+
+/* v4.2 대화 묶음 번호 */
+{const _p=playTalk;playTalk=function(){window.__cv=(window.__cv||0)+1;return _p.apply(this,arguments)}}
+/* v4.2 꽃비 탭 대사 */
+TAPX.m.flower=['꽃잎이 모자에 쌓이네요. 털지 않겠습니다.','꽃비 오는 날은 조금 쉬어 가도 됩니다.','로망이 좋아하겠네요. …저도 좋습니다.'];
+TAPX.r.flower=['꽃잎이 저를 따라오는 거 보셨어요? 당연하죠.','꽃비엔 제가 제일 잘 어울려요.','한 장 잡아서 말로한테 줄게요. 아끼세요.'];
+/* v4.2 다툼 대사 30 */
+const QUAR=[
+'r:말로! 제 찻잔에 또 개구리를 넣었죠?#angry|m:…제가 넣은 게 아니라 스스로 들어간 겁니다.#sweat|r:그걸 지금 변명이라고 해요?#angry',
+'r:어제 제가 한 말 기억 안 나죠?#angry|m:기억합니다. …대부분은요.#sweat|r:대부분! 말로, 대부분이요?#boom',
+'r:제 왕관 어디다 뒀어요?#angry|m:…가마솥 옆에요. 반짝여서 그만.#sweat|r:제 왕관은 국자 받침대가 아니에요!#angry',
+'r:말로는 왜 맨날 무뚝뚝해요?#angry|m:…무뚝뚝한 게 아니라 생각 중이었습니다.#sweat|r:생각을 소리 내서 하세요!#angry',
+'r:제 머리 젖었잖아요! 우산을 왜 말로 쪽으로 기울여요?#angry|m:…로망 쪽으로 기울였는데요.#sweat|r:그러니까 더 화나는 거예요. 말로가 젖잖아요!#angry',
+'r:방금 한숨 쉬었죠?#angry|m:아닙니다. 숨을 길게 쉰 겁니다.#sweat|r:그게 한숨이에요!#boom',
+'r:말로, 제 거울에 손자국!#angry|m:…로망이 잘 보이나 확인하느라.#sweat|r:…그런 말로 넘어갈 줄 알아요?#shy',
+'r:약속 시간 10분 지났어요.#angry|m:빗자루가 고장 나서….#sweat|r:빗자루 탓하지 마세요. 마녀 체면이 있지.#angry',
+'r:말로는 저보다 개구리가 더 좋죠?#angry|m:…그런 비교는 개구리한테 실례입니다.#sweat|r:지금 개구리 편 든 거예요?#boom',
+'r:또 밤새웠죠! 눈 밑이 초록색이에요.#angry|m:…원래 초록색입니다.#sweat|r:더 진한 초록이에요! 자요, 당장!#angry',
+'r:제가 고른 옷 별로라고 했죠?#angry|m:별로라고 한 적은 없습니다. 반짝인다고 했죠.#sweat|r:그 말투가 별로라는 거잖아요!#angry',
+'r:말로, 제 케이크 한 입 먹었죠?#angry|m:…한 입은 아니고 반 입입니다.#sweat|r:반 입도 입이에요!#boom',
+'r:대답할 때 제 눈을 보세요.#angry|m:…보면 말을 못 합니다.#shy|r:…그건 반칙이에요.#shy',
+'r:왜 제 편지에 답장이 세 줄이에요?#angry|m:세 줄에 전부 담았습니다.#sweat|r:제 편지는 세 장이었어요!#angry',
+'r:비눗방울 터뜨린 거 말로죠!#angry|m:…모자 끝이 뾰족해서.#sweat|r:모자 탓하지 말고 사과해요.#angry|m:…미안합니다.#tear',
+'r:말로, 또 혼자 무리했죠?#angry|m:괜찮습니다. 조금 피곤할 뿐이에요.#sweat|r:안 괜찮아요! 저한테 말을 했어야죠.#tear',
+'r:제가 부를 때 왜 못 들은 척해요?#angry|m:…진짜 못 들었습니다. 물약이 끓어서요.#sweat|r:물약이 저보다 중요해요?#angry',
+'r:제 꽃병에 이상한 풀 꽂았죠?#angry|m:약초입니다. 몸에 좋습니다.#sweat|r:꽃병은 몸 챙기는 곳이 아니에요!#angry',
+'r:말로 목소리가 너무 작아요. 화났어요?#angry|m:…로망이 화난 것 같아서 작아졌습니다.#sweat|r:…그럼 제가 작게 말할게요.#shy',
+'r:어제 제 노래 들으면서 잤죠?#angry|m:…편안해서 그만.#sweat|r:칭찬인지 욕인지 헷갈리잖아요!#boom',
+'r:말로, 마감 하루 남았는데 왜 웃어요?#angry|m:로망이 화내는 게 귀여워서….#shy|r:지금 그 말 할 때예요?#angry',
+'r:개구리가 제 침대에 올라왔어요!#angry|m:따뜻한 곳을 좋아해서요.#sweat|r:그럼 말로 침대로 데려가요!#angry',
+'r:말로가 준 선물, 포장이 신문지예요.#angry|m:…안에 든 게 중요합니다.#sweat|r:포장도 마음이에요!#angry',
+'r:제 왕관 비뚤어졌다고 왜 말 안 했어요?#angry|m:…비뚤어져도 예뻐서요.#shy|r:…다음엔 말해요. 꼭이요.#shy',
+'r:말로, 또 같은 옷이에요?#angry|m:…같은 옷이 일곱 벌 있습니다.#sweat|r:그게 더 문제예요!#boom',
+'r:제가 그린 그림 보고 아무 말도 안 했죠?#angry|m:…너무 좋아서 말이 안 나왔습니다.#shy|r:그럼 지금이라도 해요. 열 줄로.#angry',
+'r:말로 빗자루 뒤에 안 태워 줄 거예요?#angry|m:…무서워할까 봐요.#sweat|r:제가 언제 무서워했어요! …조금만 천천히 가요.#shy',
+'r:가마솥 연기 때문에 제 머리에서 개구리 냄새 나요!#angry|m:…향긋한 개구리 냄새입니다.#sweat|r:그런 향은 없어요!#boom',
+'r:말로, 저한테 숨기는 거 있죠?#angry|m:…없습니다.#sweat|r:눈이 흔들려요!#angry|m:…생일 선물 준비 중이었습니다.#shy',
+'r:왜 말로는 미안하단 말을 안 해요?#angry|m:…미안합니다. 정말로요.#tear|r:…그렇게 바로 하면 더 못 화내잖아요.#shy'
+].map(c=>c.split('|').map(x=>[x[0],x.slice(2)]));
+/* v4.2 다툼 애니메이션 */
+function quarrel(snd){if(talkBusy||!$('#tb1'))return false;const sc=pick(QUAR);const R=chOf('r'),M=chOf('m');
+ document.querySelectorAll('.chw.who-r').forEach(e=>e.classList.add('qangry'));document.querySelectorAll('.chw.who-m').forEach(e=>e.classList.add('qsulk'));
+ document.querySelectorAll('.stage').forEach(st=>{if(!st.querySelector('.qfx'))st.insertAdjacentHTML('beforeend','<i class="qfx"><b></b><b></b><b></b></i>')});
+ try{sfx('boing')}catch(_){}playTalk(sc,{},!!snd);
+ const t0=Date.now(),end=()=>{document.querySelectorAll('.qangry,.qsulk').forEach(e=>e.classList.remove('qangry','qsulk'));document.querySelectorAll('.qfx').forEach(e=>e.remove())};
+ const iv=setInterval(()=>{if(!talkBusy||Date.now()-t0>30000){clearInterval(iv);end()}},400);return true}
+{const _st=startTalk;startTalk=function(f){if(!f&&!talkBusy&&$('#tb1')&&!document.querySelector('.stage.house')&&Math.random()<.1&&quarrel(false))return;return _st.apply(this,arguments)}}
+/* v4.2 새 대사 30 */
+{const P=s=>s.split('|').map(x=>[x[0],x.slice(2)]);
+ const add=(k,a)=>{(TALKX[k]=TALKX[k]||[]).push(...a.map(P))};
+ TALK.any.push(...[
+ 'r:말로, 오늘 제 기분 맞혀 보세요.#question|m:…좋음 반, 심심함 반.|r:정답이에요. 상으로 제 옆자리.#love',
+ 'm:손목 한 번 돌리세요. 그림 오래 그리면 굳습니다.|r:말로가 돌려 주면 돌릴게요.#shy',
+ 'r:오늘 그린 선, 저처럼 예뻐요.|m:…그건 칭찬입니까, 자랑입니까.#sweat|r:둘 다요.',
+ 'm:물 마실 시간입니다.|r:말로는 알람보다 정확해요.',
+ 'r:말로, 제 이름 백 번 불러 볼래요?#love|m:…일은요?#sweat|r:일하면서 불러요.',
+ 'm:로망, 어깨에 먼지가….|r:털어 주세요. 천천히요.#shy',
+ 'r:개구리가 저한테 윙크했어요.#surprise|m:…그 녀석은 원래 한쪽 눈을 잘 감습니다.',
+ 'm:오늘은 컷 몇 개 하실 겁니까?|r:말로가 정해 줘요. 대신 다 하면 칭찬 세 번.',
+ 'r:말로 모자 안에 뭐 들었어요?|m:…비밀입니다.#sweat|r:제 사진이죠?#love|m:…….#shy',
+ 'm:쉬는 것도 작업입니다.|r:멋진 말이에요. 어디서 베꼈어요?#question|m:로망한테서요.',
+ 'r:지금 이 장면, 그림으로 남기고 싶어요.|m:남겨 두세요. 저도 같이 그리죠.',
+ 'm:로망, 오늘도 반짝이네요.#shy|r:어제보다요?|m:…조금 더요.'
+ ].map(P));
+ add('morn',['m:아침 햇살이 로망 머리에 걸렸습니다.|r:왕관 대신 햇살이요? 나쁘지 않네요.','r:일어나자마자 말로 얼굴 보니까 오늘 운 좋겠어요.#love|m:…그런 말은 아침에 위험합니다.#shy','m:아침은 가볍게라도 드세요.|r:말로가 만든 수프면 먹을게요.','r:아침 공기에 개구리 냄새가 섞여 있어요.#question|m:…가마솥 덕분입니다.#sweat']);
+ add('noon',['r:점심 먹고 졸리면 제 노래 들려줄게요.|m:…그럼 더 졸릴 텐데요.#sweat','m:해가 높습니다. 눈 쉬게 창밖 한 번 보세요.','r:말로, 도시락 반찬 바꿔 먹어요.|m:…제 건 개구리 모양 주먹밥입니다.','m:점심 지나면 집중이 잘 됩니다. 지금이에요.|r:말로가 옆에 있으면 더 잘 돼요.']);
+ add('eve',['r:노을이 분홍이에요. 저를 따라 했나 봐요.|m:…노을이 먼저 아니었습니까.#sweat','m:오늘 수고 많았습니다.|r:말로도요. 오늘은 제가 쓰다듬어 줄게요.#love','r:저녁엔 제 방 와서 차 마셔요.|m:…초대 감사합니다. 신발은 벗고요.','m:하늘이 어두워지면 등불을 켜 둘게요.|r:말로 등불이 제일 따뜻해요.']);
+ add('night',['m:별이 많네요. 소원 하나 비세요.|r:벌써 빌었어요. 말로가 오래 옆에 있기.#shy','r:말로, 이 시간까지 안 자면 혼나요.|m:…로망도 안 잤잖습니까.#sweat','m:새벽엔 선이 흔들립니다. 내일 고치죠.|r:말로 말 들을게요. 오늘만요.','r:밤에 보는 말로는 더 초록색이에요.|m:…달빛 때문입니다.']);
+ add('rain',['r:빗소리 들으면서 그리면 집중 잘 돼요.|m:우산은 제가 들겠습니다.']);
+ add('snow',['m:눈 위에 발자국 두 개.|r:하나는 말로, 하나는 저. 나란히요.#love']);
+}
+/* v4.2 마법솥 놀이 → 개구리 대폭발 */
+{const ING=[['herb','허브잎'],['mushroom','버섯'],['rose','장미'],['crescent-moon','달가루'],['glowing-star','별설탕'],['frog','개구리 침']];
+ const recipe=()=>{const h=[...T()].reduce((a,c)=>a*31+c.charCodeAt(0)>>>0,7);const ids=[0,1,2,3,4,5].sort((a,b)=>((h>>a)&7)-((h>>b)&7)||a-b);return ids.slice(0,3)};
+ let pickd=[];
+ const panel=()=>`<div class="brew"><b>마법 물약 끓이기</b><p>재료 세 가지를 넣어요. 오늘의 조합을 맞히면…?</p><div class="bslot">${[0,1,2].map(i=>pickd[i]!=null?`<img src="img/px/${ING[pickd[i]][0]}.png" alt="">`:'<i></i>').join('')}</div><div class="bings">${ING.map(([i,n],k)=>`<button type="button" class="chip g" data-act="brewin" data-i="${k}" ${pickd.includes(k)?'disabled':''}><img src="img/px/${i}.png" alt="">${n}</button>`).join('')}</div><button type="button" class="chip c bx" data-act="brewx">그만하기</button></div>`;
+ const open=()=>{const st=document.querySelector('.stage.h-m');if(!st)return;pickd=[];st.querySelector('.brew')?.remove();st.insertAdjacentHTML('beforeend',panel());playTalk([['m','재료를 세 가지 골라 주세요. 오늘은 무슨 개구리가 나올지.']],{},false)};
+ const redraw=()=>{const b=document.querySelector('.stage.h-m .brew');if(b)b.outerHTML=panel()};
+ const burst=(n)=>{const st=document.querySelector('.stage.h-m .hroom')||document.querySelector('.stage.h-m');if(!st)return;let box=st.querySelector('.hfrogs');if(!box){st.insertAdjacentHTML('beforeend','<i class="hfrogs"></i>');box=st.querySelector('.hfrogs')}
+  let h='';for(let i=0;i<n;i++){const ex=(4+Math.random()*92).toFixed(1),ey=(66+Math.random()*28).toFixed(1),w=(2.2+Math.random()*4.6).toFixed(1),pk=(20+Math.random()*30).toFixed(0),d=(i*.04).toFixed(2);
+   h+=`<img class="hf2" src="img/prop/frog.png" alt="" style="--ex:${ex}%;--ey:${ey}%;--pk:${pk}%;width:${w}%;animation-delay:${d}s,${(1.4+Math.random()*2).toFixed(2)}s">`}
+  box.insertAdjacentHTML('beforeend',h);for(let i=0;i<10;i++)setTimeout(()=>{try{sfx('pop')}catch(_){}},i*90)};
+ const finish=()=>{const R=recipe(),ok=pickd.filter(k=>R.includes(k)).length,st=document.querySelector('.stage.h-m');if(!st)return;
+  st.classList.add('brewing');document.querySelectorAll('.chw.who-m').forEach(e=>e.classList.add('stir'));st.querySelector('.brew')?.remove();
+  playTalk([['m','저어 보겠습니다. 시계 방향으로 세 번.'],['r','두근거려요. 말로, 터지면 저 지켜 줘요.#shy']],{},false);
+  setTimeout(()=>{st.classList.remove('brewing');document.querySelectorAll('.stir').forEach(e=>e.classList.remove('stir'));
+   if(ok>=2){st.classList.add('brewok');setTimeout(()=>st.classList.remove('brewok'),1600);burst(ok===3?52:30);try{gainXP('house',ok===3?10:6)}catch(_){}
+    playTalk(pick(ok===3?[[['r','말로! 개구리가… 끝도 없이 나와요!#surprise'],['m','완벽한 조합입니다. 오늘은 개구리 잔치네요.#joy'],['r','…한 마리만 제 방에 데려갈래요.#love']],[['m','대성공입니다.#joy'],['r','방이 초록 개구리로 꽉 찼어요! 이게 성공이에요?#surprise'],['m','마녀 기준으로는요.']]]:
+     [[['r','개구리가 퐁퐁 나와요!#surprise'],['m','두 가지는 맞았네요. 그래도 귀엽습니다.']],[['m','성공… 인 것 같습니다.#sweat'],['r','개구리들이 저한테만 몰려와요! 말로, 얘네 좀!#surprise']]]),{},false)}
+   else{st.classList.add('brewbad');setTimeout(()=>st.classList.remove('brewbad'),1800);
+    playTalk(pick([[['r','콜록! 말로, 보라색 연기예요!#angry'],['m','…재료를 잘못 넣은 것 같습니다.#sweat']],[['m','부글부글… 펑.#dizzy'],['r','제 앞머리! 말로, 다시 해요. 이번엔 제가 골라 줄게요.#angry']],[['r','냄새가 이상해요.#question'],['m','오늘은 개구리들이 쉬고 싶은가 봅니다.#tear']]]),{},false)}},2600)};
+ const _a=act;act=function(el,e){const a=el&&el.dataset&&el.dataset.act;
+  if(a==='hdo'&&el.dataset.k==='cauldron'&&document.querySelector('.stage.h-m')){try{sfx('pop')}catch(_){}open();return}
+  if(a==='brewin'){const k=+el.dataset.i;if(pickd.length>=3||pickd.includes(k))return;pickd.push(k);try{sfx('blip')}catch(_){}
+   const st=document.querySelector('.stage.h-m');if(st){st.classList.remove('plop');void st.offsetWidth;st.classList.add('plop')}
+   const R=recipe();playTalk([['m',R.includes(k)?pick(['…좋은 향이 납니다.','물약이 반짝였습니다. 괜찮은 선택이에요.','오, 거품 색이 예쁘네요.']):pick(['음, 이건 아닌 것 같기도 하고요.','…연기가 살짝 탁해졌습니다.','개구리가 고개를 저었습니다.#sweat'])]],{},false);
+   if(pickd.length>=3)setTimeout(finish,900);else redraw();return}
+  if(a==='brewx'){document.querySelector('.stage.h-m .brew')?.remove();pickd=[];return}
+  if(a==='talk'&&el.dataset.k==='r'){const n=Date.now();act._rc=(act._rc||[]).filter(t=>n-t<5000);act._rc.push(n);if(act._rc.length>=3){act._rc=[];clearTimeout(talkT);talkBusy=false;if(quarrel(true))return}}
+  if(a==='wxtalk'&&DWK!=='stage'&&!(el.closest&&el.closest('.modal'))){const cw=S.prefs.wx||'auto',ct=S.prefs.tod||'auto';
+   modal('날씨 · 시간 바꾸기',`<div class="wxpick"><h4>날씨</h4>${[['auto','자동 (랜덤)','sparkles'],['clear','맑음','sun-with-face'],['rain','비','bubbles'],['snow','눈','glowing-star'],['flower','꽃비','cherry-blossom']].map(([v,l,i])=>`<button type="button" class="btn ${cw===v?'r':''}" data-act="wxpick" data-v="${v}"><img src="img/px/${i}.png" alt=""> ${l}</button>`).join('')}<h4>시간</h4>${[['auto','실제 시각','alarm-clock'],['morn','아침','sun-with-face'],['noon','점심','sun-with-face'],['eve','저녁','tulip'],['night','새벽','crescent-moon']].map(([v,l,i])=>`<button type="button" class="btn ${ct===v?'r':''}" data-act="todpick" data-v="${v}"><img src="img/px/${i}.png" alt=""> ${l}</button>`).join('')}</div><div class="btns"><button type="button" class="btn" data-act="wxhear">날씨 이야기 듣기</button></div>`);return}
+  if(a==='wxhear'){try{closeModal()}catch(_){}if($('#tb1'))wxTalk('tap');return}
+  return _a.apply(this,arguments)}}
+/* v4.2 지난 대사: 대화별로 묶기 */
+{const _a=act;act=function(el,e){const a=el&&el.dataset&&el.dataset.act;if(a!=='talklog')return _a.apply(this,arguments);
+  let L=[];try{L=JSON.parse(localStorage.getItem('madiary.tlog')||'[]')}catch(_){}
+  const G=[];let cur=null,last=null;for(const x of L){const key=x.c!=null?'c'+x.c:null;if(!cur||(key?cur.key!==key:(x.ts-last>12000))||x.ts-last>60000){cur={key,ts:x.ts,l:[]};G.push(cur)}cur.l.push(x);last=x.ts}
+  const row=x=>`<div class="tl ${x.w}"><i class="tav"></i><div class="tx"><b>${x.w==='m'?'말런':'로망'}</b><span>${esc(x.t)}</span></div></div>`;
+  const html=G.reverse().map((g,i)=>{const d=new Date(g.ts);return`<section class="tgrp"><header><span>대화 ${G.length-i}</span><i>${d.getMonth()+1}.${d.getDate()} ${pad(d.getHours())}:${pad(d.getMinutes())}</i></header>${g.l.map(row).join('')}</section>`}).join('');
+  modal('지난 대사',`<div class="tlog">${html||'<div class="none">아직 나눈 대사가 없어요.</div>'}</div>`)}}
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
  const it={id:uid(),title:v,date:t.dataset.k,done:false};S.todos.push(it);ui.fresh=it.id;save();island.flash('할 일을 저장했어요');
