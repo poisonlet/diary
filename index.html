@@ -2131,6 +2131,25 @@ html body.glass.pix .who-m .b1{left:29%;top:73%;width:14%}
 html body.glass.pix .who-m .b2{left:49.5%;top:73%;width:14%}
 html body.glass.pix :is(.tb1,.tb2).hd{z-index:60!important;max-width:min(62%,260px)}
 html body.glass.pix :is(.tb1,.tb2).hd::after{display:block!important;left:var(--tx,26px)!important;right:auto!important;margin-left:-5px}
+
+/* v3.9 새 비 · 방 시간/날씨 · 연기 · 비눗방울 */
+html body[data-wx=rain] .wxl::before{background:url(img/fx/rainA.png) 0 0/256px 256px!important;top:-256px!important;right:0!important;animation:wxR 1.2s steps(24) infinite!important;opacity:.75}
+html body[data-wx=rain] .wxl::after{background:url(img/fx/rainC.png) 70px 30px/256px 256px,url(img/fx/rainB.png) 0 0/256px 256px!important;top:-256px!important;right:0!important;animation:wxR .62s steps(16) infinite!important}
+@keyframes wxR{to{transform:translateY(256px)}}
+.wxl .spl,.wxl .mst{display:none;position:absolute;left:0;right:0;bottom:0;pointer-events:none;image-rendering:pixelated}
+html body[data-wx=rain] .wxl .spl{display:block;height:40%;background:url(img/fx/splash.png) 0 0/256px 1024px;animation:wxSp .5s steps(4) infinite}
+html body[data-wx=rain] .wxl .mst{display:block;height:48%;background:url(img/fx/mist.png) 0 100%/512px 128px repeat-x;opacity:.55;animation:wxMs 40s linear infinite}
+@keyframes wxSp{to{background-position:0 -1024px}}
+@keyframes wxMs{to{background-position:512px 100%}}
+.hwin{position:absolute;overflow:hidden;pointer-events:none;z-index:1}
+.hwin .wxl{display:none}
+html body[data-wx=rain] .stage.house .hwin .wxl,html body[data-wx=snow] .stage.house .hwin .wxl{display:block!important}
+.hwin .spl,.hwin .mst{display:none!important}
+.hsmk{position:absolute;width:4.2%;aspect-ratio:1;background:url(img/fx/smoke.png) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none;z-index:1;opacity:0;animation:hSmk 5s steps(20) infinite}
+@keyframes hSmk{0%{transform:translate(-50%,-30%) scale(.45);opacity:0}12%{opacity:.7}70%{opacity:.4}100%{transform:translate(calc(-50% + var(--dx,0%)),-560%) scale(1.7);opacity:0}}
+.hbbl{position:absolute;width:3%;aspect-ratio:1;background:url(img/fx/bubble.png) 0 0/100% 100%;image-rendering:pixelated;pointer-events:none;z-index:1;opacity:0;animation:hBbl 11s linear infinite}
+@keyframes hBbl{0%{transform:translate(0,0) scale(.6);opacity:0}8%{opacity:.95}25%{transform:translate(var(--dx,20%),-180%) scale(.9)}50%{transform:translate(calc(var(--dx,20%) * -1),-400%) scale(1)}75%{transform:translate(var(--dx,20%),-620%) scale(1.05);opacity:.9}92%{opacity:.8}100%{transform:translate(0,-800%) scale(1.1);opacity:0}}
+body.still .hsmk,body.still .hbbl,body.still .wxl .spl,body.still .wxl .mst{animation:none!important}
 </style>
 </head>
 <body class="glass pix">
@@ -4383,7 +4402,7 @@ function houseHTML(k){const H=HOUSE[k];return`<div class="stage house h-${k}" st
  <div class="tb1" id="tb1"></div><div class="tb2" id="tb2"></div>${chibi('m','ch1','data-act="talk" data-k="m" title="말런"')}${chibi('r','ch2','data-act="talk" data-k="r" title="로망"')}<span class="heartfx" id="heartfx"></span></div>`}
 {const _s=stageHTML;stageHTML=function(){return ui.house?houseHTML(ui.house):_s()}}
 {const _tc=talkCtx;talkCtx=function(){if(ui.house)return{pool:HTP(ui.house),v:{}};return _tc()}}
-function houseModal(){modal('누구 집에 놀러 갈까요?',`<div class="hpick"><button type="button" data-act="hgo" data-k="m"><img src="img/house/room-m.png" alt=""><b>말런의 집</b><small>초록 마녀의 오두막 · 물약, 책, 개굴이</small></button><button type="button" data-act="hgo" data-k="r"><img src="img/house/room-r.png" alt=""><b>로망의 집</b><small>분홍 공주 궁전 · 거울, 피아노, 티파티</small></button></div><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`)}
+function houseModal(){modal('누구 집에 놀러 갈까요?',`<div class="hpick"><button type="button" data-act="hgo" data-k="m"><img src="img/house/room-m-noon-clear.png" alt=""><b>말런의 집</b><small>초록 마녀의 오두막 · 물약, 책, 개굴이</small></button><button type="button" data-act="hgo" data-k="r"><img src="img/house/room-r-noon-clear.png" alt=""><b>로망의 집</b><small>분홍 공주 궁전 · 거울, 피아노, 티파티</small></button></div><div class="btns"><button type="button" class="btn" data-act="mclose">닫기</button></div>`)}
 function goHouse(k){try{closeModal()}catch(_){}ui.house=k;sfx('page');render();gainXP('house',3);setTimeout(()=>{const p=HTP(k);playTalk(k==='m'?p[1]:p[0],{},false)},500)}
 /* --- 편지: 일요일 밤 10시, 작업 시간 포함 --- */
 let trkLines=function(t,who){if(!(APP&&APP.trkGet)&&!t.tot)return[];const days=t.worked;
@@ -4483,6 +4502,17 @@ if(DWK==='stage')setTimeout(()=>{try{if(innerWidth<600||innerHeight<430){const w
  new MutationObserver(ms=>{for(const m of ms){const t=m.target.nodeType===1?m.target:m.target.parentElement;if(t&&t.classList&&(t.classList.contains('tb1')||t.classList.contains('tb2')))place(t)}}).observe(document.documentElement,{subtree:true,childList:true,characterData:true});
  setInterval(()=>{if(document.hidden)return;document.querySelectorAll('.tb1.on,.tb2.on').forEach(place)},300);
  window.__placeBub=place}
+
+/* v3.9 방도 시간·날씨 · 연기 · 비눗방울 · 새 비 */
+{const _a=applySky;applySky=function(){const r=_a.apply(this,arguments);const st=$('#skycss');if(st){const t=todNow(),w=wxNow();st.textContent+=`html body.glass.pix .stage.house .hroom.rm-m{background-image:url(img/house/room-m-${t}-${w}.png)!important}html body.glass.pix .stage.house .hroom.rm-r{background-image:url(img/house/room-r-${t}-${w}.png)!important}`}return r}}
+HOUSE2.m.spots=[['books','책 읽기',[4,12,20,66]],['cauldron','물약 끓이기',[28,54,18.4,22]],['moon','창밖 보기',[43.4,32,14,24]],['teapot','차 마시기',[72,55,18,22]],['broom','빗자루 손질',[75.5,28,6,48]],['frog','개굴이 밥 주기',[16,84,17,15.6]]];
+HOUSE2.r.spots=[['mirror','거울 보기',[84,24,10,30]],['wardrobe','옷 고르기',[71.5,27,10,40]],['piano','피아노 치기',[24.7,50,15,13]],['tea','티파티',[81.5,62,18,36]],['flower','꽃 꽂기',[62,44,8,26]],['bed','낮잠',[3,21,34,60]]];
+{const _h=houseHTML;houseHTML=function(k){let h=_h(k);const win=k==='m'?[43.1,32.4,13.7,23]:[40.8,34.8,18.3,33.8];
+ let fx=`<i class="hwin" style="left:${win[0]}%;top:${win[1]}%;width:${win[2]}%;height:${win[3]}%"><i class="wxl" aria-hidden="true"></i></i>`;
+ if(k==='m'){for(let i=0;i<7;i++)fx+=`<i class="hsmk" style="left:${35.5+(i%3)*2.2}%;top:52%;--dx:${(i%2?1:-1)*(40+i*12)}%;animation-delay:-${(i*.72).toFixed(2)}s"></i>`}
+ else{const P=[[14,80],[30,72],[47,86],[63,78],[78,70],[22,60],[56,64],[88,84],[38,90]];P.forEach(([x,y],i)=>fx+=`<i class="hbbl" style="left:${x}%;top:${y}%;--dx:${30+(i%3)*25}%;animation-delay:-${(i*1.25).toFixed(2)}s;animation-duration:${10+(i%4)*1.5}s;width:${2.2+(i%3)*.8}%"></i>`)}
+ return h.replace(/(<div class="hroom)("[^>]*>)/,'$1 rm-'+k+'$2'+fx)}}
+{const fill=()=>document.querySelectorAll('.wxl:not(.wf)').forEach(e=>{e.classList.add('wf');e.innerHTML='<b class="spl"></b><b class="mst"></b>'});const _r=render;render=function(){const r=_r.apply(this,arguments);try{fill()}catch(_){}return r};setTimeout(fill,0);setInterval(fill,2000)}
 /* 할 일 칸: Enter 없이 다른 데를 눌러도 저장 */
 document.addEventListener('focusout',e=>{const t=e.target;if(window.__tdSkip||!t||!t.dataset||t.dataset.add!=='daytodo')return;const v=t.value.trim();if(!v)return;t.value='';
  const it={id:uid(),title:v,date:t.dataset.k,done:false};S.todos.push(it);ui.fresh=it.id;save();island.flash('할 일을 저장했어요');
