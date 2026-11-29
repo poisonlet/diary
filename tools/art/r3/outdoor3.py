@@ -146,21 +146,87 @@ def scene(kind, t, w):
         x = sg * rng.uniform(2.8, 13.5); z = cz + rng.uniform(7.0, 10.5)
         s.add('ell', 'bed1' if k % 3 else 'bed2', (x, .25 if z > cz + 8.6 else 1.15, z), rad=(.22, .2, .22), noline=True)
     s.lights.append(dict(type='pt', pos=np.array([0, b0 + 6, cz + 8]), col=C('cr'), range=22, k=.9 * e['lamp'], shadow=False))
-    # 나무들
-    spots = [(-7, -8), (-11, -14), (-6.5, -20), (-15, -24), (7.5, -10), (12, -16), (6.8, -22), (16, -26), (-20, -36), (20, -40), (-16, -30), (16, -30)]
-    for i, (x, z) in enumerate(spots):
-        sc = rng.uniform(.8, 1.2)
-        g = s.group()
-        s.add('cyl', 'trunk', (x, 0, z), r=.16 * sc, hgt=1.5 * sc, oid=g)
-        m = ['leaf', 'leaf2', 'leafd'][i % 3]
-        s.add('ell', m, (x, 2.0 * sc, z), rad=(1.1 * sc, 1.0 * sc, 1.1 * sc), oid=g)
-        s.add('ell', m, (x + .45 * sc, 2.5 * sc, z + .2), rad=(.7 * sc, .65 * sc, .7 * sc), oid=g)
-    # 오른쪽 앞 큰 나무
+    # 가지가 뻗은 나무
+    s.mats.update({'leafa': MS(solid('mo', .5, 5, c2='gr')), 'leafb': MS(solid('gr', .5, 5, c2='lg')), 'leafc': MS(solid('fo', .45, 5, c2='mo')),
+                   'bark': solid(mixc('br', 'dk', .2), .3, 6, c2=mixc('br', 'sa', .3))})
+    def tree(x, z, sc, seed, kind='round'):
+        r2 = np.random.default_rng(seed)
+        g = s.group(); lm = ['leafa', 'leafb', 'leafc']
+        if kind == 'pine':
+            s.add('cyl', 'bark', (x, 0, z), r=.12 * sc, hgt=1.2 * sc, oid=g)
+            for k in range(4):
+                s.add('cone', lm[(k + seed) % 3], (x, (.8 + k * .9) * sc, z), r=(1.3 - k * .25) * sc, hgt=1.6 * sc, oid=g)
+            return
+        H = r2.uniform(2.2, 2.8) * sc
+        lean = r2.uniform(-.08, .08)
+        s.add('cyl', 'bark', (x, 0, z), R=rot('z', lean), r=.13 * sc, hgt=H, oid=g)
+        top = np.array([x - math.sin(lean) * H, H, z])
+        nb = r2.integers(4, 6)
+        tips = [top + np.array([0, .3 * sc, 0])]
+        for k in range(nb):
+            ay = k * 2 * math.pi / nb + r2.uniform(-.4, .4); tilt = r2.uniform(.5, .95); L = r2.uniform(.9, 1.4) * sc
+            hb = H * r2.uniform(.55, .9)
+            base = np.array([x - math.sin(lean) * hb, hb, z])
+            R = rot('y', ay) @ rot('z', tilt)
+            s.add('cyl', 'bark', tuple(base), R=R, r=.06 * sc, hgt=L, oid=g)
+            tip = base + R @ np.array([0, L, 0]); tips.append(tip)
+            # 잔가지
+            R2 = rot('y', ay + .7) @ rot('z', tilt * .6)
+            s.add('cyl', 'bark', tuple(base + R @ np.array([0, L * .5, 0])), R=R2, r=.035 * sc, hgt=L * .6, oid=g)
+            tips.append(base + R @ np.array([0, L * .5, 0]) + R2 @ np.array([0, L * .6, 0]))
+        for tp in tips:
+            for j in range(3):
+                off = r2.normal(0, .28 * sc, 3); rr = r2.uniform(.32, .52) * sc
+                s.add('ell', lm[(j + seed) % 3], tuple(tp + off + np.array([0, .1 * sc, 0])), rad=(rr * 1.15, rr * .8, rr * 1.15), oid=g)
+    # 길 양쪽 가로수 (원근으로 줄지어)
+    k = 0
+    for z in np.arange(-6, -36, -4.2):
+        for sg in (-1, 1):
+            x = roadx(z) + sg * (4.2 + rng.uniform(-.3, .3))
+            tree(x, z, 1.0 - (abs(z) / 80), 100 + k); k += 1
+    # 바깥쪽 숲 (겹겹이)
+    for i in range(26):
+        sg = -1 if i % 2 else 1
+        z = rng.uniform(-44, -8); x = sg * rng.uniform(9, 26)
+        tree(x, z, rng.uniform(.9, 1.4), 200 + i, 'pine' if i % 3 == 0 else 'round')
+    # 마을: 고깔 지붕 집들 · 작은 탑 · 성벽 (양옆 중경)
+    s.mats.update({'hwall': MS(winpat(wl2, mixc(gl2, 'dp', .3), .5, .8, 1.1, 1.6)), 'hroof': MS(solid(roof2 if em else 'ro', .05, 1, c2=roof)),
+                   'swall': MS(bricks(mixc(wl2, 'sa', .25), mixc(wl, 'dp', .35), .8, .4, c2=wl2))})
+    for sg in (-1, 1):
+        # 성벽 + 망루
+        s.add('box', 'swall', (sg * 16, 1.4, cz + 4), h=(7.5, 1.4, .5))
+        for k in range(-7, 8): s.add('box', 'swall', (sg * 16 + k, 3.0, cz + 4), h=(.3, .25, .5))
+        for dx in (-7.5, 0, 7.5):
+            tx = sg * 16 + dx
+            s.add('cyl', 'hwall', (tx, 0, cz + 4), r=.9, hgt=4.6); s.add('tor', 'gold', (tx, 4.6, cz + 4), RR=.95, r=.08)
+            s.add('cone', 'hroof', (tx, 4.6, cz + 4), r=1.15, hgt=2.6); s.add('ell', 'gold', (tx, 7.3, cz + 4), rad=(.1, .2, .1))
+        # 집들 (앞으로 올수록 크고 드문드문)
+        for k in range(9):
+            z = cz + 9 + k * 2.6; x = sg * (9.5 + rng.uniform(0, 7) + k * .4)
+            sc = .8 + k * .06
+            hh = rng.uniform(1.6, 2.6) * sc; rr = rng.uniform(.8, 1.2) * sc
+            g = s.group()
+            if k % 2:
+                s.add('cyl', 'hwall', (x, 0, z), r=rr, hgt=hh, oid=g); s.add('cone', 'hroof', (x, hh, z), r=rr * 1.25, hgt=rr * 2.0, oid=g)
+            else:
+                s.add('box', 'hwall', (x, hh / 2, z), h=(rr * 1.2, hh / 2, rr), oid=g)
+                for sg2 in (-1, 1): s.add('box', 'hroof', (x + sg2 * rr * .55, hh + rr * .45, z), h=(rr * .8, .1, rr * 1.1), R=rot('z', -sg2 * .75), oid=g)
+            s.add('ell', 'gold', (x, hh + rr * (2.0 if k % 2 else 1.1) + .1, z), rad=(.07, .14, .07))
+    # 오른쪽 앞 큰 나무 (가지 뻗은)
+    r3 = np.random.default_rng(77)
     g = s.group()
-    s.add('cyl', 'trunk', (6.4, 0, 4.0), r=.38, hgt=6.5, R=rot('z', .05), oid=g)
-    s.add('cyl', 'trunk', (6.3, 3.8, 4.0), r=.18, hgt=2.2, R=rot('z', .8), oid=g)
-    for dx, dy, dz, r, m in [(5.6, 7.0, 3.8, 1.9, 'leafd'), (7.3, 6.4, 4.2, 1.7, 'leaf'), (4.4, 6.0, 3.8, 1.4, 'leaf2'), (6.4, 8.2, 3.9, 1.4, 'leaf'), (7.8, 7.8, 3.8, 1.3, 'leafd'), (4.9, 7.9, 4.2, 1.2, 'leaf2')]:
-        s.add('ell', m, (dx, dy, dz), rad=(r, r * .85, r))
+    s.add('cyl', 'bark', (6.6, 0, 4.0), r=.42, hgt=5.2, R=rot('z', .05), oid=g)
+    big_tips = []
+    for ay, tilt, L, hb in [(0.3, .7, 2.6, 3.6), (2.0, .8, 2.4, 4.2), (3.4, .6, 2.8, 4.8), (4.6, .9, 2.2, 3.2), (5.5, .4, 2.6, 5.1)]:
+        base = np.array([6.6 - .25, hb, 4.0]); R = rot('y', ay) @ rot('z', tilt)
+        s.add('cyl', 'bark', tuple(base), R=R, r=.16, hgt=L, oid=g); tip = base + R @ np.array([0, L, 0]); big_tips.append(tip)
+        R2 = rot('y', ay + .8) @ rot('z', tilt * .7); mid = base + R @ np.array([0, L * .55, 0])
+        s.add('cyl', 'bark', tuple(mid), R=R2, r=.09, hgt=L * .7, oid=g); big_tips.append(mid + R2 @ np.array([0, L * .7, 0]))
+    big_tips.append(np.array([6.35, 6.0, 4.0]))
+    for tp in big_tips:
+        for j in range(8):
+            off = r3.normal(0, .6, 3); rr = r3.uniform(.32, .58)
+            s.add('ell', ['leafa', 'leafb', 'leafc'][j % 3], tuple(tp + off + np.array([0, .3, 0])), rad=(rr * 1.2, rr * .8, rr * 1.2))
     # 왼쪽 가로등
     g = s.group()
     s.add('cyl', 'iron', (-5.2, 0, 3.0), r=.09, hgt=4.2, oid=g)
@@ -175,11 +241,12 @@ def scene(kind, t, w):
             s.add('ell', m, (x0 + rng.uniform(-.8, .8), .2, z0 + rng.uniform(-.6, .6)), rad=(.14, .14, .14))
         for k in range(5): s.add('ell', 'leaf2', (x0 + rng.uniform(-.9, .9), .1, z0 + rng.uniform(-.7, .7)), rad=(.28, .14, .2))
     # 덤불 · 바위 · 풀포기 (밀도)
-    for k in range(40):
+    for k in range(34):
         sg = -1 if k % 2 else 1
-        z = rng.uniform(-40, 8); x = roadx(z) + sg * rng.uniform(3.2, 14)
-        r = rng.uniform(.35, .8)
-        s.add('ell', ['leaf', 'leaf2', 'leafd'][k % 3], (x, r * .4, z), rad=(r * 1.3, r, r))
+        z = rng.uniform(-30, 8); x = roadx(z) + sg * rng.uniform(5.0, 14)
+        for j in range(5):
+            r = rng.uniform(.22, .42)
+            s.add('ell', ['leafa', 'leafb', 'leafc'][(k + j) % 3], (x + rng.uniform(-.5, .5), r * .7 + rng.uniform(0, .25), z + rng.uniform(-.4, .4)), rad=(r * 1.2, r * .85, r))
     for k in range(10):
         z = rng.uniform(-20, 9); x = roadx(z) + (1 if k % 2 else -1) * rng.uniform(3, 7)
         s.add('ell', 'hillf' if not snow else 'cloud', (x, .1, z), rad=(.4, .25, .35))

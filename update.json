@@ -1,8 +1,8 @@
 {
- "version": "3.9.2",
+ "version": "3.9.3",
  "shell": "2.4.0",
  "giftShell": "1.0.0",
- "notes": "외곽선을 밑색에 맞춘 색으로(검정 없음), 에메랄드 시티 화려하게, 로망 방 공주방으로 새로(분홍·금장·격자 천장), 캐릭터 밝기를 주변 그림 밝기에 맞춤",
+ "notes": "에메랄드 시티 양옆에 마을·성벽·가로수·숲을 원근으로 채우고, 나무를 가지 뻗은 모양으로",
  "date": "2026-11-29",
  "files": [
   {
@@ -1547,123 +1547,123 @@
   },
   {
    "path": "img/sky2/gl-eve-clear.png",
-   "size": 60406,
-   "sha256": "05336e857d745ea7505c9da8cf498fe498a87e010aacb67a0eb7f2cc73970730"
+   "size": 72625,
+   "sha256": "c2336c6ef3f5260388f435bbbdf74065154dc19b08529243586201866c424827"
   },
   {
    "path": "img/sky2/gl-eve-rain.png",
-   "size": 65588,
-   "sha256": "1944b0b875abe3108b38abad0cf2396c88a7f330348bfe6954856566a683c332"
+   "size": 79233,
+   "sha256": "a2281bd4c4c6cb4410148f5e36e95344bea8bd3316ac0eaa80ad1e42197a60b1"
   },
   {
    "path": "img/sky2/gl-eve-snow.png",
-   "size": 60170,
-   "sha256": "5d3572dc6c784b65dd0f04a1f7188286c3ab6e6c386f616c6f16a433c8e71793"
+   "size": 74655,
+   "sha256": "054f9068531aa3292f8317db8975a819a0367fed08d660fec1a10edf3286a0b1"
   },
   {
    "path": "img/sky2/gl-morn-clear.png",
-   "size": 63759,
-   "sha256": "8608029cf9777535c75cd43412bb7723ebdcfd923fd7b8f7b4bea14cf309e886"
+   "size": 75045,
+   "sha256": "5a46f1d911920b60d76811e40e156a64ee229c87a29b5d8bc05bb258ef8eb05d"
   },
   {
    "path": "img/sky2/gl-morn-rain.png",
-   "size": 65137,
-   "sha256": "507787a88d1c21b18dd46e9f99296d436d36b464a7a66b02ba233503e005ee86"
+   "size": 79765,
+   "sha256": "4cd6a5b70a036f436a4e6c0cf3ea5d3526a7a363cce7acba4f1597160886c0c9"
   },
   {
    "path": "img/sky2/gl-morn-snow.png",
-   "size": 60711,
-   "sha256": "2995a8ae0cb58d6b32cfe0703a8913ec5297a06a8066a6ef053e561bcacd39f7"
+   "size": 73740,
+   "sha256": "089af02ff0e4263f7c3843f48e09b5c536bbeedca8861f9d22053aa6f6bed1ad"
   },
   {
    "path": "img/sky2/gl-night-clear.png",
-   "size": 53234,
-   "sha256": "c91159631bca132fc3fe94702d0daeafde40604a6320c5aa7cd730b9dfb9d4a6"
+   "size": 63909,
+   "sha256": "e62c7bc0497b3da26e025f1e24c836e35b174a277e79c8ce01f7a0729211d6ea"
   },
   {
    "path": "img/sky2/gl-night-rain.png",
-   "size": 56810,
-   "sha256": "343819a771aaf47958e5769c64020356019b237a20bb715fe019a25a51c443fc"
+   "size": 65544,
+   "sha256": "0963bac2d39b8d3e161601ac5193845f42bb461a8889ecb71801a6d2fe52a12f"
   },
   {
    "path": "img/sky2/gl-night-snow.png",
-   "size": 52906,
-   "sha256": "ed7682cebbaede36b37c2ded120c4c954ab07346bc3f96fab3f56490139382d4"
+   "size": 65204,
+   "sha256": "e97a946afd507b438c3597e6b482d091070c840c92b19c08206aa222a4270b77"
   },
   {
    "path": "img/sky2/gl-noon-clear.png",
-   "size": 59011,
-   "sha256": "c56bae6b8daade6428e9511539c8081cacdf35937978e482c8291707dfd410eb"
+   "size": 72494,
+   "sha256": "371aa1671aca55d81c916e2448e484f27e50611369995e27fc42e4793ae3c9fd"
   },
   {
    "path": "img/sky2/gl-noon-rain.png",
-   "size": 66454,
-   "sha256": "f8a82153f42a6900b58ea34df08c53ccde952f087c11559aacdf12e76f2a06c5"
+   "size": 81709,
+   "sha256": "a4b95f67985e046248f5c1eae479ad44bbbc609b2548ebbe91c88b7753d12493"
   },
   {
    "path": "img/sky2/gl-noon-snow.png",
-   "size": 57736,
-   "sha256": "ea42a946f46b710712cee1dfabb77e7c6d05d5f2eb03ac154b30ba7bcc5e162a"
+   "size": 71312,
+   "sha256": "508bfaf09bcd185f2aa7cd881954215de9ec7587c819232427627c55cf69b7a0"
   },
   {
    "path": "img/sky2/oz-eve-clear.png",
-   "size": 61122,
-   "sha256": "b24e7be4b1748b222b2c6ca87c252a97e9e2955ca61a6e47cdfb1b0eab69c958"
+   "size": 71788,
+   "sha256": "8fcce92567cda753110a773b60cd3c8a59287abc32b5ab14f3885c7bc2b99c61"
   },
   {
    "path": "img/sky2/oz-eve-rain.png",
-   "size": 66714,
-   "sha256": "1c2dc06fa786687c07e5258cce65361bd06c2a743099711356d3aa701743cecf"
+   "size": 77373,
+   "sha256": "e50ccca34effe452d48b6f29a0832e337ed0cbaf1558138c4a0c26e3d14f663b"
   },
   {
    "path": "img/sky2/oz-eve-snow.png",
-   "size": 60374,
-   "sha256": "67e2df7e8c2d2e5b236a3be0950ec6190d9f9a0b7036d01c3eedca56090270eb"
+   "size": 73369,
+   "sha256": "1c7e0a3a67db19ad5a286a87d95724d95e1cc5c0a8e36faf6f592a9722032896"
   },
   {
    "path": "img/sky2/oz-morn-clear.png",
-   "size": 63390,
-   "sha256": "5ed755b6c8a5861ff93ef3201ed5bd8801c780b0c485cdf8c9776eb9d304d551"
+   "size": 73652,
+   "sha256": "9b55d6a0ae42ee09ec4c7b331091032efaf40ebfdb60db2ea892423adc853d44"
   },
   {
    "path": "img/sky2/oz-morn-rain.png",
-   "size": 65120,
-   "sha256": "c3f6288c42f6416b8a3b55840cd9ac1cad785b230f0a295466461f4f281fda67"
+   "size": 78310,
+   "sha256": "c4cd99bce57737893c0e7ed3d5e8d6d66b4a8c3d25fd22c105509c74888644d5"
   },
   {
    "path": "img/sky2/oz-morn-snow.png",
-   "size": 60695,
-   "sha256": "24947fc8bd1a17a7fc51f6bcc6bffd4ec54b32315a4f30251580fa8f4c24a4d7"
+   "size": 71897,
+   "sha256": "3db41d5e5b50f7eb9a40f5cf96f8078f67e607a2df3a622f2e7e59d7b5e71d98"
   },
   {
    "path": "img/sky2/oz-night-clear.png",
-   "size": 52271,
-   "sha256": "4597e4ade8322c322271a5ae9b7f362c88113e4206d1291ab5c93396f106609b"
+   "size": 62388,
+   "sha256": "f90cfbc3a6c79315e34b8b7c407d686cd3f2d7a90ef62ed82a763de45d818144"
   },
   {
    "path": "img/sky2/oz-night-rain.png",
-   "size": 55530,
-   "sha256": "a447b5561b4cf5ea97d8e0c8c916fa52dcc6eb50eaf23877b3607cc615ab7cd2"
+   "size": 63332,
+   "sha256": "f5474d96cb546522a5e4f09e01dbbfae15e6c66ddc23a4e48f3ce0d50c62d45a"
   },
   {
    "path": "img/sky2/oz-night-snow.png",
-   "size": 52996,
-   "sha256": "70fd6243e6bf7cde73a3c467de01da15fe9376503785cea33784ade6c27f10ff"
+   "size": 63667,
+   "sha256": "71833f78787d62a011fb35e21d4a650bce45bb3671b301dab9ac64b1c631a895"
   },
   {
    "path": "img/sky2/oz-noon-clear.png",
-   "size": 58610,
-   "sha256": "581ee0094f4f8c9f710e60ffd0e5d8dbf0bd1468e6ae9e7ae0ca8d1104223264"
+   "size": 69306,
+   "sha256": "b7494e7532a4d13f5ee689be52c85f9da09b7bdb5f43b768dbf03ce124742281"
   },
   {
    "path": "img/sky2/oz-noon-rain.png",
-   "size": 67611,
-   "sha256": "7fcc3ea4464e7c915eeaa314f9f95d297999ebc323525c3ca6d5ac182de233b6"
+   "size": 79548,
+   "sha256": "285f06047b7c6d9d8d43f45ee3f307874d2faf5204745fa063422f59dc023d69"
   },
   {
    "path": "img/sky2/oz-noon-snow.png",
-   "size": 57353,
-   "sha256": "0f41f042921bdd185e20348bac71382f9443dd317b3a66a476b38b58e51fd518"
+   "size": 68978,
+   "sha256": "39397b6961d03878718c2bccc84ed34c32bc8ba03bdbf2877aac7ca2e556c09e"
   },
   {
    "path": "img/stage-icon.png",
