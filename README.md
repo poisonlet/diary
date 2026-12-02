@@ -31,3 +31,13 @@ Pretendard (OFL) · 갈무리 Galmuri (OFL) · Fluent Emoji (MIT) · pixelartico
 3. 커밋하고 `main`에 올리면, 켜져 있는 Diary가 6시간 안에(또는 설정 → 업데이트 확인을 누르면 바로) 새 화면을 받아요.
 
 `main.js`·`preload.js`처럼 프로그램 뼈대를 고친 경우에는 `SHELL_MIN=새버전`으로 만들고, GitHub Releases에 새 Windows zip을 올려 주세요. 프로그램이 "새로 받아 주세요" 안내와 함께 받으러 가기 버튼을 띄워요.
+
+## Claude Code로 이어서 작업하기
+
+```bash
+git clone https://github.com/poisonlet/diary.git
+cd diary
+claude
+```
+
+`CLAUDE.md`에 캐릭터 설정, 코드 구조, 확인·배포 방법이 정리돼 있어서 Claude Code가 처음부터 이어서 작업할 수 있어요. `/release 4.9.0 바뀐 점`, `/preview 로망 방` 명령도 쓸 수 있어요.

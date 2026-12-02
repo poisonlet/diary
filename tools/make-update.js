@@ -6,8 +6,8 @@ const pkg = JSON.parse(fs.readFileSync(path.join(root, 'package.json'), 'utf8'))
 const version = process.argv[2] || pkg.version;
 const notes = process.argv[3] || '';
 // 프로그램 뼈대 파일(이게 바뀌면 새 exe가 필요) — 화면 업데이트 목록에서 빼요
-const SKIP = new Set(['main.js', 'preload.js', 'package.json', 'package-lock.json', 'update.json', 'README.md', '.gitignore', 'icon.ico']);
-const SKIPDIR = new Set(['node_modules', 'dist', 'tools', '.git', '.github']);
+const SKIP = new Set(['main.js', 'preload.js', 'package.json', 'package-lock.json', 'update.json', 'README.md', 'CLAUDE.md', '.gitignore', 'icon.ico']);
+const SKIPDIR = new Set(['node_modules', 'dist', 'tools', '.git', '.github', '.claude', 'gift']);
 const files = [];
 (function walk(dir, rel) {
   for (const n of fs.readdirSync(dir).sort()) {
